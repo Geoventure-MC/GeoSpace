@@ -39,17 +39,37 @@ if (propOrNull("feature.de_space_import") == "true") {
     sourceSets["main"].resources.srcDir(rootProject.file("src/despaceimport/resources"))
 }
 tasks.register("despaceimportBoundary") {
-    description = "Fails if anything outside its own root names the DE: Space importer or HBM's DE importer."
+    description = "Fails if anything outside its own root names the DE: Space importer or HBM's importers."
     val roots = listOf("src/main", "src/probe").map { rootProject.file(it) }.filter { it.exists() }
     inputs.files(roots.map { fileTree(it) })
     doLast {
-        val names = listOf("com.ntmspace.despaceimport", "ntmspace_deimport", "com.hbm.deimport", "com.hbm.delegacy")
+        val names = listOf("com.ntmspace.despaceimport", "ntmspace_deimport", "com.hbm.deimport", "com.hbm.delegacy", "com.hbm.portimport")
         val hits = roots.flatMap { root -> root.walkTopDown().filter { it.isFile }
             .filter { file -> file.readText().let { text -> names.any { text.contains(it) } } }.toList() }
         if (hits.isNotEmpty()) throw GradleException("DE: Space importer named outside src/despaceimport: $hits")
     }
 }
 tasks.named("check") { dependsOn("despaceimportBoundary") }
+
+// The importer for Reinhardt's HBM NeoforgePort space content (1.21.1 NeoForge only), an addon of HBM's Reinhardt importer
+// found by its service file: src/reinhardtspaceimport (com.ntmspace.reinhardtspaceimport), added only where
+// `feature.reinhardt_space_import=true`; `reinhardtspaceimportBoundary` fails the build if anything else names it.
+if (propOrNull("feature.reinhardt_space_import") == "true") {
+    sourceSets["main"].java.srcDir(rootProject.file("src/reinhardtspaceimport/java"))
+    sourceSets["main"].resources.srcDir(rootProject.file("src/reinhardtspaceimport/resources"))
+}
+tasks.register("reinhardtspaceimportBoundary") {
+    description = "Fails if anything outside its own root names the Reinhardt space importer."
+    val roots = listOf("src/main", "src/probe", "src/despaceimport").map { rootProject.file(it) }.filter { it.exists() }
+    inputs.files(roots.map { fileTree(it) })
+    doLast {
+        val names = listOf("com.ntmspace.reinhardtspaceimport", "ntmspace_reinhardtimport", "com.hbm.portimport.source.reinhardt")
+        val hits = roots.flatMap { root -> root.walkTopDown().filter { it.isFile }
+            .filter { file -> file.readText().let { text -> names.any { text.contains(it) } } }.toList() }
+        if (hits.isNotEmpty()) throw GradleException("Reinhardt space importer named outside src/reinhardtspaceimport: $hits")
+    }
+}
+tasks.named("check") { dependsOn("reinhardtspaceimportBoundary") }
 
 // The opt-in imported suite shares the real mod and has no native probe content.
 val importedTests = sourceSets.findByName("upstreamTests")

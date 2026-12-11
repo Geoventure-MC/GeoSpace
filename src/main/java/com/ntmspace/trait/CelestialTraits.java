@@ -12,6 +12,7 @@ import com.ntmspace.world.SpaceDimensions;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -186,6 +187,11 @@ public final class CelestialTraits {
     /** 1.7 {@code hasDefaultTrait}. */
     public static boolean hasDefaultTrait(String body, Class<? extends CelestialBodyTrait> trait) {
         return defaults().getOrDefault(body, Map.of()).containsKey(trait);
+    }
+
+    /** The body's default traits, in 1.7's order; don't modify them. */
+    public static Collection<CelestialBodyTrait> defaultTraits(String body) {
+        return defaults().getOrDefault(body, Map.of()).values();
     }
 
     /** 1.7 {@code getDefaultTrait}: a copy of the body's default trait, or null. */

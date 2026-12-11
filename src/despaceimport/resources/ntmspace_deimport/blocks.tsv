@@ -51,6 +51,7 @@ hbmspace:laythe_coral_bubble	ntmspace:laythe_coral[type=bubble]
 hbmspace:laythe_coral_fire	ntmspace:laythe_coral[type=fire]
 hbmspace:laythe_coral_horn	ntmspace:laythe_coral[type=horn]
 hbmspace:laythe_coral_tube	ntmspace:laythe_coral[type=tube]
+hbmspace:machine_htrf4	refund
 hbmspace:multiblock_cell_h10_r12_m6_l15	cell
 hbmspace:multiblock_cell_h1_r1_m6	cell
 hbmspace:multiblock_cell_h5_r18_m6	cell

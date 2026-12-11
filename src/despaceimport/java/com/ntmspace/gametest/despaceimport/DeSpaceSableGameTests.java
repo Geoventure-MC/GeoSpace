@@ -1,16 +1,15 @@
 package com.ntmspace.gametest.despaceimport;
 
-import com.hbm.deimport.engine.Ctx;
-import com.hbm.deimport.engine.PackedSection;
-import com.hbm.deimport.engine.RegionIo;
-import com.hbm.deimport.engine.Pipeline;
-import com.hbm.deimport.engine.Report;
-import com.hbm.deimport.engine.Step;
-import com.hbm.deimport.gate.ImportState;
-import com.hbm.deimport.steps.BackupStep;
+import com.hbm.deimport.DeImport;
+import com.hbm.deimport.engine.DeCtx;
 import com.hbm.deimport.steps.Steps;
 import com.hbm.gametest.deimport.DeFixtures;
 import com.hbm.gametest.deimport.DeSableGameTests;
+import com.hbm.portimport.engine.ImportState;
+import com.hbm.portimport.engine.PackedSection;
+import com.hbm.portimport.engine.Pipeline;
+import com.hbm.portimport.engine.RegionIo;
+import com.hbm.portimport.engine.Step;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,8 +42,8 @@ final class DeSpaceSableGameTests {
             // a storage file Sable cannot open: a folder in its place
             Files.createDirectories(world.resolve("sublevels/r.0.0.0.slvls"));
             ImportState state = late(world, backup);
-            Pipeline pipeline = new Pipeline(Steps.all().stream().filter(s -> s.id().startsWith("space")).toList(), ModList.get()::isLoaded);
-            Ctx ctx = DeSpaceImportGameTests.ctx(world);
+            Pipeline pipeline = new Pipeline<>(Steps.all().stream().filter(s -> s.id().startsWith("space")).toList(), ModList.get()::isLoaded);
+            DeCtx ctx = DeSpaceImportGameTests.ctx(world);
             for (Step.Phase phase : Step.Phase.values()) pipeline.run(phase, state, ctx, null);
             String waits = state.deferredOn("spaceairships@1");
             helper.assertTrue(waits != null && waits.contains("could not be read or written") && !state.stepDone("spaceairships@1"),
@@ -54,7 +53,7 @@ final class DeSpaceSableGameTests {
             CompoundTag now = DeFixtures.ship(DeFixtures.emptyChunk(0, 0));
             now.putUUID("uuid", id);
             Path liveFile = DeSableGameTests.write(world.resolve("sublevels"), now);
-            Ctx next = DeSpaceImportGameTests.ctx(world);
+            DeCtx next = DeSpaceImportGameTests.ctx(world);
             for (Step.Phase phase : Step.Phase.values()) pipeline.run(phase, state, next, null);
             CompoundTag out = DeSableGameTests.read(liveFile, 0);
             CompoundTag section = out.getCompound("plot").getCompound("chunks").getCompound(Long.toString(ChunkPos.asLong(0, 0)))
@@ -113,8 +112,8 @@ final class DeSpaceSableGameTests {
                 DeSpaceImportGameTests.writeChunk((then ? backup : world).resolve("entities/r." + (framed >> 5) + "." + (yard >> 5) + ".mca"), chunk);
             }
             ImportState state = late(world, backup);
-            Pipeline pipeline = new Pipeline(Steps.all().stream().filter(s -> s.id().startsWith("space")).toList(), ModList.get()::isLoaded);
-            Ctx ctx = DeSpaceImportGameTests.ctx(world);
+            Pipeline pipeline = new Pipeline<>(Steps.all().stream().filter(s -> s.id().startsWith("space")).toList(), ModList.get()::isLoaded);
+            DeCtx ctx = DeSpaceImportGameTests.ctx(world);
             for (Step.Phase phase : Step.Phase.values()) pipeline.run(phase, state, ctx, null);
             CompoundTag back, beside;
             try (RegionFile region = RegionIo.open(world.resolve("entities/r." + (framed >> 5) + "." + (yard >> 5) + ".mca"))) {
@@ -150,16 +149,16 @@ final class DeSpaceSableGameTests {
             DeSableGameTests.write(backup.resolve("sublevels"), de);
             Files.createDirectories(world.resolve("sublevels/r.0.0.0.slvls"));
             ImportState state = late(world, backup);
-            Pipeline pipeline = new Pipeline(Steps.all().stream().filter(s -> s.id().startsWith("space")).toList(), ModList.get()::isLoaded);
+            Pipeline pipeline = new Pipeline<>(Steps.all().stream().filter(s -> s.id().startsWith("space")).toList(), ModList.get()::isLoaded);
             for (int start = 1; start <= 3; start++) {
-                Ctx ctx = DeSpaceImportGameTests.ctx(world);
+                DeCtx ctx = DeSpaceImportGameTests.ctx(world);
                 for (Step.Phase phase : Step.Phase.values()) pipeline.run(phase, state, ctx, null);
                 helper.assertTrue(state.deferredOn("spaceairships@1") != null, "start " + start + " waits for the next");
             }
-            Ctx last = DeSpaceImportGameTests.ctx(world);
+            DeCtx last = DeSpaceImportGameTests.ctx(world);
             for (Step.Phase phase : Step.Phase.values()) pipeline.run(phase, state, last, null);
-            last.report.append(world, "test");
-            String report = Files.readString(world.resolve(Report.FILE));
+            last.report.append(last.reportFile(), "test");
+            String report = Files.readString(world.resolve(DeImport.NAMES.report()));
             helper.assertTrue(state.stepDone("spaceairships@1") && report.contains("could not be done in three starts"),
                     "the fourth start leaves them and finishes: " + state.deferredOn("spaceairships@1"));
             helper.succeed();
@@ -175,8 +174,8 @@ final class DeSpaceSableGameTests {
         Files.createDirectories(backup.resolve("dimensions/hbmspace/mun"));
         Files.createDirectories(world.resolve("dimensions/hbmspace/mun/data"));
         Files.writeString(world.resolve("dimensions/hbmspace/mun/data/raids.dat"), "de: space");
-        Files.writeString(world.resolve(BackupStep.RECORD), backup.getFileName().toString());
-        ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "1.0.3");
+        Files.writeString(world.resolve(DeImport.NAMES.backupRecord()), backup.getFileName().toString());
+        ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "1.0.3");
         for (String step : List.of("backup@1", "regions@1", "players@1", "saveddata@1")) state.markDone(step);
         state.status("done");
         state.save();

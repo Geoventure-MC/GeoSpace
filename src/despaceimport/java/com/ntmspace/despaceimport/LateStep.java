@@ -1,22 +1,24 @@
 package com.ntmspace.despaceimport;
 
-import com.hbm.deimport.engine.Ctx;
-import com.hbm.deimport.engine.Dimensions;
-import com.hbm.deimport.engine.RegionIo;
-import com.hbm.deimport.engine.Step;
-import com.hbm.deimport.engine.Unit;
-import com.hbm.deimport.gate.ImportState;
+import com.hbm.deimport.DeImport;
+import com.hbm.deimport.engine.DeCtx;
 import com.hbm.deimport.source.de7.Airships;
 import com.hbm.deimport.source.de7.BackupMerge;
 import com.hbm.deimport.source.de7.ChunkConverter;
 import com.hbm.deimport.source.de7.Players;
-import com.hbm.deimport.steps.PlayersStep;
-import com.hbm.deimport.steps.RegionsStep;
+import com.hbm.deimport.steps.Steps;
 import com.hbm.deimport.steps.SubLevelsStep;
-import com.hbm.delegacy.AtomicNbt;
 import com.hbm.delegacy.DeAddons;
 import com.hbm.delegacy.de7.Entities;
 import com.hbm.delegacy.de7.Walker;
+import com.hbm.portimport.engine.AtomicNbt;
+import com.hbm.portimport.engine.Dimensions;
+import com.hbm.portimport.engine.ImportState;
+import com.hbm.portimport.engine.RegionIo;
+import com.hbm.portimport.engine.Step;
+import com.hbm.portimport.engine.Unit;
+import com.hbm.portimport.steps.PlayersStep;
+import com.hbm.portimport.steps.RegionsStep;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -50,7 +52,7 @@ import org.jetbrains.annotations.Nullable;
  * After DE's terrain and player steps, the bodies {@link DimensionsStep} moved convert, where that import left them or
  * as its backup has them, and the players and blocks outside them follow the renamed dimensions.
  */
-final class LateStep implements Step {
+final class LateStep implements Step<DeCtx> {
     private static final String ATTACHMENTS = "neoforge:attachments";
     static final Predicate<String> ADDON = id -> DeAddons.bySource(id) != null;
 
@@ -62,14 +64,14 @@ final class LateStep implements Step {
     }
 
     @Override
-    public boolean applies(Ctx ctx) throws IOException {
-        ImportState state = ImportState.read(ctx.world);
+    public boolean applies(DeCtx ctx) throws IOException {
+        ImportState state = ImportState.read(ctx.world, DeImport.NAMES);
         return state != null && withoutAddon(state) && ctx.journal.done("spacedimensions@1", ctx.world, DimensionsStep.target(ctx.world));
     }
 
     @Override
-    public boolean run(Ctx ctx, @Nullable MinecraftServer server) throws IOException {
-        ImportState state = ImportState.read(ctx.world);
+    public boolean run(DeCtx ctx, @Nullable MinecraftServer server) throws IOException {
+        ImportState state = ImportState.read(ctx.world, DeImport.NAMES);
         if (state != null && state.get("addons") == null) staleAirships(ctx);
         players(ctx, server);
         links(ctx);
@@ -90,7 +92,7 @@ final class LateStep implements Step {
      * its waiting records place cells and cables 64 blocks too low. The ships convert again from the backup, or stay
      * unconverted; either way those records go to the leftovers.
      */
-    private static void staleAirships(Ctx ctx) throws IOException {
+    private static void staleAirships(DeCtx ctx) throws IOException {
         for (Path body : DimensionsStep.moved(ctx)) {
             String dim = SpaceAddon.SOURCE + ":" + body.getFileName();
             int stale = ctx.dropEarlier((kind, t) -> t.getString("dim").equals(dim)
@@ -100,7 +102,7 @@ final class LateStep implements Step {
     }
 
     /** Moved bodies {@link DimensionsStep} found in DE's shape or brought back from the backup, not converted yet. */
-    private Map<String, Path> late(Ctx ctx) throws IOException {
+    private Map<String, Path> late(DeCtx ctx) throws IOException {
         Map<String, Path> out = new LinkedHashMap<>();
         for (Path live : DimensionsStep.moved(ctx)) {
             if (ctx.journal.done(id(), ctx.world, live)) continue;
@@ -109,7 +111,7 @@ final class LateStep implements Step {
         return out;
     }
 
-    private static boolean moving(Ctx ctx, Path body, String mark) {
+    private static boolean moving(DeCtx ctx, Path body, String mark) {
         return ctx.journal.done("spacedimensions@1", ctx.world, body.resolve(mark));
     }
 
@@ -117,7 +119,7 @@ final class LateStep implements Step {
      * Terrain and airships, each once. DE's terrain step may have converted a body already, in a start that resumed an
      * import; its stamps and journal keep this from doing it twice.
      */
-    private void convertLate(Ctx ctx, Map<String, Path> late) throws IOException {
+    private void convertLate(DeCtx ctx, Map<String, Path> late) throws IOException {
         for (Map.Entry<String, Path> body : late.entrySet()) {
             Path live = body.getValue();
             if (moving(ctx, live, DimensionsStep.RESTORED)) {
@@ -125,14 +127,14 @@ final class LateStep implements Step {
             } else {
                 ctx.report.count("dimensions converted where they were left");
             }
-            new RegionsStep().convert(ctx, Map.of(body.getKey(), live));
+            Steps.regions().convert(ctx, Map.of(body.getKey(), live));
             airships(ctx, body.getKey(), live);
             ctx.journal.mark(id(), ctx.world, live);
         }
     }
 
     /** A body's DE: Space airships: converted now, or while Sable is missing kept where it cannot load them. */
-    static void airships(Ctx ctx, String dim, Path live) throws IOException {
+    static void airships(DeCtx ctx, String dim, Path live) throws IOException {
         Path folder = live.resolve("sublevels"), pending = live.resolve(SubLevelsStep.PENDING);
         if (!ModList.get().isLoaded("sable")) {
             if (Files.isDirectory(folder) && !Files.exists(pending)) Files.move(folder, pending);
@@ -149,11 +151,11 @@ final class LateStep implements Step {
     }
 
     /** Moved bodies with terrain that nothing could convert: no backup has them in DE's shape. */
-    private void unconverted(Ctx ctx) throws IOException {
+    private void unconverted(DeCtx ctx) throws IOException {
         int count = 0;
         for (Path live : DimensionsStep.moved(ctx)) {
             if (ctx.journal.done(id(), ctx.world, live) || !DimensionsStep.hasTerrain(live)) continue;
-            ctx.report.lineNow(ctx.world, SpaceAddon.TARGET + ":" + live.getFileName() + " was imported before NTM: Space was installed and no "
+            ctx.report.lineNow(ctx.reportFile(), SpaceAddon.TARGET + ":" + live.getFileName() + " was imported before NTM: Space was installed and no "
                     + "import backup has it: its DE: Space ids stay unconverted");
             ctx.journal.mark(id(), ctx.world, live);
             count++;
@@ -166,7 +168,7 @@ final class LateStep implements Step {
      * mark and is converted again from the backup; anyone else keeps what Continuum saved and follows the renamed
      * dimensions, with what vanilla dropped of DE: Space's back from the backup.
      */
-    private void players(Ctx ctx, @Nullable MinecraftServer server) throws IOException {
+    private void players(DeCtx ctx, @Nullable MinecraftServer server) throws IOException {
         Path backup = DimensionsStep.backup(ctx.world);
         Walker walker = new Walker(ctx);
         Path folder = ctx.world.resolve("playerdata");
@@ -180,16 +182,16 @@ final class LateStep implements Step {
                 String name = file.getFileName().toString(), where = "player " + name;
                 boolean old = name.endsWith(".dat_old");
                 CompoundTag player = read(file), original = backup == null ? null : read(backup.resolve("playerdata").resolve(name));
-                boolean untouched = player != null && player.getBoolean(PlayersStep.CONVERTED);
+                boolean untouched = player != null && player.getBoolean(DeImport.NAMES.converted());
                 // vanilla's save shifts the first import's file to .dat_old: it is that import's only while the .dat is too
                 if (untouched && old) {
                     CompoundTag current = read(file.resolveSibling(name.substring(0, name.length() - "_old".length())));
-                    untouched = current != null && current.getBoolean(PlayersStep.CONVERTED);
+                    untouched = current != null && current.getBoolean(DeImport.NAMES.converted());
                 }
-                if (untouched && original != null && !original.getBoolean(PlayersStep.CONVERTED)) {
+                if (untouched && original != null && !original.getBoolean(DeImport.NAMES.converted())) {
                     Unit unit = ctx.begin("player again " + name);
                     Players.convert(original, walker, ctx, where);
-                    original.putBoolean(PlayersStep.CONVERTED, true);
+                    original.putBoolean(DeImport.NAMES.converted(), true);
                     ctx.commit(unit);
                     AtomicNbt.write(original, file);
                     ctx.report.count("players converted again from the backup");
@@ -205,10 +207,10 @@ final class LateStep implements Step {
         CompoundTag original = backup == null ? null : read(backup.resolve("level.dat"));
         CompoundTag originalHost = original == null ? null : original.getCompound("Data").getCompound("Player");
         // the server loads the owner from this tag, so it changes in place
-        if (host.getBoolean(PlayersStep.CONVERTED) && originalHost != null && !originalHost.isEmpty() && !originalHost.getBoolean(PlayersStep.CONVERTED)) {
+        if (host.getBoolean(DeImport.NAMES.converted()) && originalHost != null && !originalHost.isEmpty() && !originalHost.getBoolean(DeImport.NAMES.converted())) {
             for (String key : List.copyOf(host.getAllKeys())) host.remove(key);
             host.merge(originalHost);
-            PlayersStep.host(ctx, walker, host);
+            PlayersStep.host(ctx, Steps.player(ctx, walker), host);
             ctx.report.count("players converted again from the backup");
         } else if (player(ctx, host, originalHost, walker, "level.dat player")) {
             CompoundTag root = NbtIo.readCompressed(level, NbtAccounter.unlimitedHeap());
@@ -222,7 +224,7 @@ final class LateStep implements Step {
      * Only the dimensions, links to them and the addon's own data: the rest is Continuum's own by now. The addon's
      * attachments and stacks vanilla dropped on that player's last load come back from {@code original}, the backup's.
      */
-    private static boolean player(Ctx ctx, CompoundTag player, @Nullable CompoundTag original, Walker walker, String where) throws IOException {
+    private static boolean player(DeCtx ctx, CompoundTag player, @Nullable CompoundTag original, Walker walker, String where) throws IOException {
         CompoundTag before = player.copy();
         Unit unit = ctx.begin("player dimensions " + where);
         if (original != null) {
@@ -250,7 +252,7 @@ final class LateStep implements Step {
     }
 
     /** The addon's stacks in the backup's list, which vanilla dropped as unknown: back in their slot, else the first free one. */
-    private static void stacks(Ctx ctx, Walker walker, CompoundTag original, CompoundTag player, String key, int size, String where) {
+    private static void stacks(DeCtx ctx, Walker walker, CompoundTag original, CompoundTag player, String key, int size, String where) {
         ListTag live = player.getList(key, Tag.TAG_COMPOUND);
         Set<Integer> taken = new HashSet<>();
         Set<String> held = new HashSet<>();
@@ -286,7 +288,7 @@ final class LateStep implements Step {
      * entities the first import left in DE's shape, and from the backup what the game dropped of them since: blocks,
      * block entities, stacks in containers and entities, and whole entities.
      */
-    private void links(Ctx ctx) throws IOException {
+    private void links(DeCtx ctx) throws IOException {
         Path backup = DimensionsStep.backup(ctx.world), target = DimensionsStep.target(ctx.world), source = DimensionsStep.source(ctx.world);
         Map<Path, String> files = new LinkedHashMap<>();
         for (Map.Entry<String, Path> dim : Dimensions.all(ctx.world).entrySet()) {
@@ -325,7 +327,7 @@ final class LateStep implements Step {
             throw e.getCause();
         }
         if (backup == null) {
-            ctx.report.lineNow(ctx.world, "no import backup was found, so DE: Space content outside its own dimensions that the game "
+            ctx.report.lineNow(ctx.reportFile(), "no import backup was found, so DE: Space content outside its own dimensions that the game "
                     + "dropped before NTM: Space was installed cannot come back");
             return;
         }
@@ -351,7 +353,7 @@ final class LateStep implements Step {
     }
 
     /** What the game dropped of the addon's in a chunk it loaded since the first import: stacks in kept containers, then blocks. */
-    private static boolean restore(Ctx ctx, String dim, CompoundTag chunk, CompoundTag before, String where) {
+    private static boolean restore(DeCtx ctx, String dim, CompoundTag chunk, CompoundTag before, String where) {
         int stacks = BackupMerge.containers(ctx, chunk, before, new Walker(ctx), ADDON, where);
         int blocks = BackupMerge.blocks(ctx, dim, chunk, before, ADDON);
         ctx.report.count("addon stacks brought back from the backup", stacks);
@@ -374,7 +376,7 @@ final class LateStep implements Step {
     }
 
     /** DE: Space entities outside the bodies that the first import left in DE's shape. */
-    private static boolean addonEntities(Ctx ctx, CompoundTag chunk, String where) {
+    private static boolean addonEntities(DeCtx ctx, CompoundTag chunk, String where) {
         Walker walker = new Walker(ctx, ADDON);
         ListTag entities = chunk.getList("Entities", Tag.TAG_COMPOUND);
         boolean changed = false;
@@ -409,7 +411,7 @@ final class LateStep implements Step {
      * plot grid {@code aboard} only, which wait for Sable to tell its ships apart, else the others. False when Sable's
      * storage could not be read now, so that a later start does those files.
      */
-    static boolean dropped(Ctx ctx, Path target, Path source, Path backup, boolean aboard) throws IOException {
+    static boolean dropped(DeCtx ctx, Path target, Path source, Path backup, boolean aboard) throws IOException {
         Walker walker = new Walker(ctx);
         boolean complete = true;
         for (Path dim : Dimensions.all(ctx.world).values()) {

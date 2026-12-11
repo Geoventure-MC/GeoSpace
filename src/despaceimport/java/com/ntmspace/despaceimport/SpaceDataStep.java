@@ -1,14 +1,15 @@
 package com.ntmspace.despaceimport;
 
-import com.hbm.deimport.engine.Ctx;
-import com.hbm.deimport.engine.Dimensions;
-import com.hbm.deimport.engine.Step;
-import com.hbm.deimport.engine.Unit;
-import com.hbm.deimport.gate.ImportState;
+import com.hbm.deimport.DeImport;
+import com.hbm.deimport.engine.DeCtx;
 import com.hbm.deimport.steps.SavedDataStep;
-import com.hbm.delegacy.AtomicNbt;
 import com.hbm.delegacy.DeAddons;
 import com.hbm.delegacy.de7.Tables;
+import com.hbm.portimport.engine.AtomicNbt;
+import com.hbm.portimport.engine.Dimensions;
+import com.hbm.portimport.engine.ImportState;
+import com.hbm.portimport.engine.Step;
+import com.hbm.portimport.engine.Unit;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,7 +35,7 @@ import org.jetbrains.annotations.Nullable;
  * Runs after DE's saved data step, so the satellites it reshaped carry their orbits already; DE's files that step
  * could not reach in a world imported before NTM: Space convert here.
  */
-final class SpaceDataStep implements Step {
+final class SpaceDataStep implements Step<DeCtx> {
     private static final String[] STATION_STATES = {"ORBIT", "LEAVING", "TRANSFER", "ARRIVING"};
 
     @Override
@@ -43,14 +44,14 @@ final class SpaceDataStep implements Step {
     }
 
     @Override
-    public boolean applies(Ctx ctx) throws IOException {
+    public boolean applies(DeCtx ctx) throws IOException {
         for (Path dim : Dimensions.withData(ctx.world).values()) if (!files(dim).isEmpty()) return true;
         return !maps(ctx.world).isEmpty() || Files.isDirectory(ctx.world.resolve("dimensions").resolve(SpaceAddon.TARGET));
     }
 
     /** Each file is a unit, parked and committed before its NTM: Space files are written and the original removed. */
     @Override
-    public boolean run(Ctx ctx, @Nullable MinecraftServer server) throws IOException {
+    public boolean run(DeCtx ctx, @Nullable MinecraftServer server) throws IOException {
         Map<String, Path> folders = Dimensions.without(Dimensions.withData(ctx.world), ctx.deferredAddons);
         SavedDataStep.convert(ctx, folders);
         for (Path dim : folders.values()) satellites(ctx, dim);
@@ -126,7 +127,7 @@ final class SpaceDataStep implements Step {
      * DE: Space's satellites in a file DE's step already flattened without NTM: Space: their bare type names, which
      * Continuum cannot read, make the level's whole list empty.
      */
-    private static void satellites(Ctx ctx, Path dim) throws IOException {
+    private static void satellites(DeCtx ctx, Path dim) throws IOException {
         Path file = dim.resolve("data/hbm_satellites.dat");
         if (!Files.isRegularFile(file)) return;
         String where = ctx.world.relativize(file).toString();
@@ -151,8 +152,8 @@ final class SpaceDataStep implements Step {
      * type, or in a world 1.0.3 imported a level's whole list holding such a type, which Continuum could not read and
      * saved over (1.0.3 kept it flattened). One removed in Continuum since stays removed, a frequency in use stays.
      */
-    private void restoreSatellites(Ctx ctx, Map<String, Path> folders) throws IOException {
-        ImportState state = ImportState.read(ctx.world);
+    private void restoreSatellites(DeCtx ctx, Map<String, Path> folders) throws IOException {
+        ImportState state = ImportState.read(ctx.world, DeImport.NAMES);
         String addons = state == null ? null : state.get("addons");
         if (state == null || addons != null && List.of(addons.split(",")).contains(SpaceAddon.SOURCE)) return;
         Map<Path, ListTag> lost = new LinkedHashMap<>();
@@ -220,7 +221,7 @@ final class SpaceDataStep implements Step {
     }
 
     /** NTM: Space's own satellites of a body DE: Space's replaced, added by frequency; one whose frequency is taken is parked. */
-    private static void ownSatellites(Ctx ctx, Path dim) throws IOException {
+    private static void ownSatellites(DeCtx ctx, Path dim) throws IOException {
         Path own = dim.resolve(DimensionsStep.OWN_SATELLITES), file = dim.resolve("data/hbm_satellites.dat");
         if (!Files.isRegularFile(own)) return;
         if (!Files.isRegularFile(file)) {
@@ -291,13 +292,13 @@ final class SpaceDataStep implements Step {
      * NTM: Space's file beside DE's; one NTM: Space saved in an earlier start is set aside under {@code hbm_de_kept}.
      * Each written file is journaled, so a crash before DE's file goes writes it again and keeps nothing of its own.
      */
-    private void write(CompoundTag deRoot, CompoundTag content, Path file, Ctx ctx, String where) throws IOException {
+    private void write(CompoundTag deRoot, CompoundTag content, Path file, DeCtx ctx, String where) throws IOException {
         if (Files.exists(file) && !ctx.journal.done(id(), ctx.world, file)) {
             Path aside = ctx.world.resolve(DimensionsStep.KEPT).resolve(ctx.world.relativize(file).toString());
             for (int i = 2; Files.exists(aside); i++) aside = aside.resolveSibling(file.getFileName() + "_" + i);
             Files.createDirectories(aside.getParent());
             Files.move(file, aside);
-            ctx.report.lineNow(ctx.world, where + ": NTM: Space's own " + file.getFileName() + " moved to " + ctx.world.relativize(aside));
+            ctx.report.lineNow(ctx.reportFile(), where + ": NTM: Space's own " + file.getFileName() + " moved to " + ctx.world.relativize(aside));
         }
         CompoundTag root = new CompoundTag();
         if (deRoot.contains("DataVersion")) root.put("DataVersion", deRoot.get("DataVersion"));
@@ -316,7 +317,7 @@ final class SpaceDataStep implements Step {
         }
     }
 
-    private static @Nullable CompoundTag read(Ctx ctx, Path file, String where) throws IOException {
+    private static @Nullable CompoundTag read(DeCtx ctx, Path file, String where) throws IOException {
         try {
             return NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
         } catch (IOException | RuntimeException e) {

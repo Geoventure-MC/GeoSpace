@@ -1,10 +1,11 @@
 package com.ntmspace.despaceimport;
 
-import com.hbm.deimport.engine.Ctx;
-import com.hbm.deimport.engine.Dimensions;
-import com.hbm.deimport.engine.Step;
-import com.hbm.deimport.gate.ImportState;
+import com.hbm.deimport.DeImport;
+import com.hbm.deimport.engine.DeCtx;
 import com.hbm.deimport.steps.SubLevelsStep;
+import com.hbm.portimport.engine.Dimensions;
+import com.hbm.portimport.engine.ImportState;
+import com.hbm.portimport.engine.Step;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -22,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
  * installed. Airships outside the bodies that an import without NTM: Space converted get back DE: Space's blocks and
  * the entities aboard from the backup, which Sable dropped when it loaded them, or which that import left unconverted.
  */
-final class AirshipsStep implements Step {
+final class AirshipsStep implements Step<DeCtx> {
     /** Folders whose airships Sable could not write this start. */
     private final Set<String> unwritten = new LinkedHashSet<>();
 
@@ -37,13 +38,13 @@ final class AirshipsStep implements Step {
     }
 
     @Override
-    public boolean applies(Ctx ctx) throws IOException {
+    public boolean applies(DeCtx ctx) throws IOException {
         for (Path body : DimensionsStep.moved(ctx)) if (Files.isDirectory(body.resolve(SubLevelsStep.PENDING))) return true;
         return !outside(ctx).isEmpty();
     }
 
     @Override
-    public boolean run(Ctx ctx, @Nullable MinecraftServer server) throws IOException {
+    public boolean run(DeCtx ctx, @Nullable MinecraftServer server) throws IOException {
         for (Path body : DimensionsStep.moved(ctx)) {
             if (Files.isDirectory(body.resolve(SubLevelsStep.PENDING))) LateStep.airships(ctx, SpaceAddon.TARGET + ":" + body.getFileName(), body);
         }
@@ -73,14 +74,14 @@ final class AirshipsStep implements Step {
     }
 
     @Override
-    public @Nullable String waitsFor(Ctx ctx) {
+    public @Nullable String waitsFor(DeCtx ctx) {
         return unwritten.isEmpty() ? null : "airships that could not be read or written now: " + String.join(", ", unwritten);
     }
 
     /** Dimensions outside the bodies whose airships a world imported without NTM: Space has in the backup too. */
-    private Map<String, Path> outside(Ctx ctx) throws IOException {
+    private Map<String, Path> outside(DeCtx ctx) throws IOException {
         Map<String, Path> out = new LinkedHashMap<>();
-        ImportState state = ImportState.read(ctx.world);
+        ImportState state = ImportState.read(ctx.world, DeImport.NAMES);
         Path backup = DimensionsStep.backup(ctx.world);
         if (state == null || !LateStep.withoutAddon(state) || backup == null
                 || !ctx.journal.done("spacedimensions@1", ctx.world, DimensionsStep.target(ctx.world))) return out;

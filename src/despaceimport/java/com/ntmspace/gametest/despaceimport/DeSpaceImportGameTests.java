@@ -1,21 +1,11 @@
 package com.ntmspace.gametest.despaceimport;
 
 import com.hbm.deimport.DeImport;
-import com.hbm.deimport.engine.ChunkBlocks;
-import com.hbm.deimport.engine.Ctx;
-import com.hbm.deimport.engine.Journal;
-import com.hbm.deimport.engine.Parking;
-import com.hbm.deimport.engine.RegionIo;
-import com.hbm.deimport.engine.Report;
-import com.hbm.deimport.engine.Step;
-import com.hbm.deimport.gate.ImportState;
+import com.hbm.deimport.engine.DeCtx;
 import com.hbm.deimport.gate.Signature;
 import com.hbm.deimport.source.de7.Airships;
 import com.hbm.deimport.source.de7.BlockEntities;
 import com.hbm.deimport.source.de7.ChunkConverter;
-import com.hbm.deimport.steps.BackupStep;
-import com.hbm.deimport.steps.PlayersStep;
-import com.hbm.deimport.steps.RegionsStep;
 import com.hbm.deimport.steps.Steps;
 import com.hbm.deimport.target.ContinuumTarget;
 import com.hbm.delegacy.ContinuumStacks;
@@ -25,6 +15,13 @@ import com.hbm.delegacy.de7.Walker;
 import com.hbm.delegacy.legacy.DeLegacy;
 import com.hbm.delegacy.legacy.LegacyStacks;
 import com.hbm.gametest.deimport.DeFixtures;
+import com.hbm.portimport.engine.ChunkBlocks;
+import com.hbm.portimport.engine.ImportState;
+import com.hbm.portimport.engine.Journal;
+import com.hbm.portimport.engine.Parking;
+import com.hbm.portimport.engine.RegionIo;
+import com.hbm.portimport.engine.Report;
+import com.hbm.portimport.engine.Step;
 import com.hbm.saveddata.SatelliteSavedData;
 import com.hbm.saveddata.satellites.Satellite;
 import com.ntmspace.NtmSpace;
@@ -134,7 +131,7 @@ public final class DeSpaceImportGameTests {
             biomePalette.add(StringTag.valueOf("hbmspace:duna_polar"));
             biomes.put("palette", biomePalette);
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             CompoundTag out = new ChunkConverter(ctx, "ntmspace:duna").convert(chunk);
             ListTag outBiomes = out.getList("sections", Tag.TAG_COMPOUND).getCompound(8).getCompound("biomes").getList("palette", Tag.TAG_STRING);
             helper.assertTrue(outBiomes.getString(0).equals("ntmspace:orbit") && outBiomes.getString(1).equals("ntmspace:duna_polar"),
@@ -177,7 +174,7 @@ public final class DeSpaceImportGameTests {
     private static void stacksAndEntities(GameTestHelper helper) {
         Path world = tempWorld();
         try {
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             Walker walker = new Walker(ctx);
             CompoundTag rocketItem = DeFixtures.stack("hbmspace:rp_c_20", 1);
             CompoundTag design = new CompoundTag();
@@ -310,8 +307,8 @@ public final class DeSpaceImportGameTests {
             writeDe(world.resolve("dimensions/hbmspace/duna/data/hbmspace_duna_dust_storm.dat"), storm);
             writeDe(world.resolve("data/hbmspace_chunk_loader.dat"), new CompoundTag());
 
-            Ctx ctx = ctx(world);
-            List<Step> space = Steps.all().stream().filter(s -> s.id().startsWith("space")).toList();
+            DeCtx ctx = ctx(world);
+            List<Step<? super DeCtx>> space = Steps.all().stream().filter(s -> s.id().startsWith("space")).toList();
             helper.assertTrue(space.size() == 4, "NTM: Space added its four steps: " + Steps.all().stream().map(Step::id).toList());
             for (Step step : space) if (step.applies(ctx)) step.run(ctx, null);
 
@@ -392,7 +389,7 @@ public final class DeSpaceImportGameTests {
             scoreboard.put("data", scores);
             NbtIo.writeCompressed(scoreboard, world.resolve("data/scoreboard.dat"));
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             Steps.all().stream().filter(s -> s.id().startsWith("saveddata@")).findFirst().orElseThrow().run(ctx, null);
             CompoundTag out = read(world.resolve("data/hbm_satellites.dat")).getCompound("data");
             SatelliteSavedData loaded = SatelliteSavedData.CODEC.parse(NbtOps.INSTANCE, out).getOrThrow();
@@ -420,7 +417,7 @@ public final class DeSpaceImportGameTests {
     private static void players(GameTestHelper helper) {
         Path world = tempWorld();
         try {
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             CompoundTag player = new CompoundTag();
             player.putString("Dimension", "hbmspace:mun");
             player.putString("SpawnDimension", "hbmspace:orbit");
@@ -476,11 +473,11 @@ public final class DeSpaceImportGameTests {
             Files.createDirectories(world.resolve("dimensions/hbmspace/mun/region"));
             helper.assertTrue(Signature.addons(world, DeAddons.KNOWN.keySet()).equals(List.of("hbmspace")), "the world holds DE: Space's data");
             helper.assertTrue(DeAddons.has("hbmspace"), "NTM: Space converts it, so the importer does not refuse the world");
-            ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "test");
+            ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "test");
             state.put("addons", "hbmspace");
             state.put("deferred_addons", "hbmspace");
             helper.assertTrue(DeImport.missingAddon(state) == null, "an import begun with NTM: Space goes on with it");
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             DeImport.deferred(state, ctx);
             helper.assertTrue(ctx.deferredAddons.isEmpty() && "".equals(state.get("deferred_addons")) && "hbmspace".equals(state.get("converting_addons")),
                     "DE: Space left for later converts now that NTM: Space is here, and a start without it is refused until done");
@@ -529,7 +526,7 @@ public final class DeSpaceImportGameTests {
     private static void linksOresLoot(GameTestHelper helper) {
         Path world = tempWorld();
         try {
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             CompoundTag pad = DeFixtures.blockEntity("hbmspace:transporter_rocket", BlockPos.ZERO);
             pad.putString("dimension", "hbmspace:duna");
             BlockEntities.convert(pad, "ntmspace:transporter_rocket", ctx, null, "test pad");
@@ -642,7 +639,7 @@ public final class DeSpaceImportGameTests {
             mapRoot.put("data", map);
             NbtIo.writeCompressed(mapRoot, world.resolve("data/map_3.dat"));
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             for (Step step : Steps.all()) if (step.id().startsWith("space") && step.applies(ctx)) step.run(ctx, null);
             helper.assertTrue(Files.isRegularFile(world.resolve("dimensions/ntmspace/duna/data/ntmspace_dust_storm.dat")),
                     "Duna's storm converts though Duna has no terrain");
@@ -678,16 +675,16 @@ public final class DeSpaceImportGameTests {
             DeFixtures.setBlock(decoy, pos, DeFixtures.block("hbmspace:ore_iron_duna"));
             writeChunk(parent.resolve("world_DE_backup_20261029-000000/dimensions/hbmspace/mun/region/r.0.0.mca"), decoy);
             Files.createDirectories(world);
-            Files.writeString(world.resolve(BackupStep.RECORD), backup.getFileName().toString());
+            Files.writeString(world.resolve(DeImport.NAMES.backupRecord()), backup.getFileName().toString());
             CompoundTag unstamped = chunk.copy();
             unstamped.remove(ChunkConverter.STAMP);
             writeChunk(world.resolve("dimensions/hbmspace/mun/region/r.0.0.mca"), unstamped);
-            ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "test");
+            ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "test");
             state.markDone("regions@1");
             state.status("done");
             state.save();
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             Step dims = Steps.all().stream().filter(s -> s.id().startsWith("spacedimensions")).findFirst().orElseThrow();
             for (Step step : Steps.all()) if (step.id().startsWith("space") && step.applies(ctx)) step.run(ctx, null);
             CompoundTag out;
@@ -733,7 +730,7 @@ public final class DeSpaceImportGameTests {
             ownedRoot.put("data", ownedData);
             NbtIo.writeCompressed(ownedRoot, world.resolve("dimensions/ntmspace/eve/data/hbm_satellites.dat"));
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             for (Step step : Steps.all())
                 if ((step.id().startsWith("space") || step.id().startsWith("saveddata@")) && step.applies(ctx)) step.run(ctx, null);
             SatelliteSavedData eve = SatelliteSavedData.CODEC.parse(NbtOps.INSTANCE,
@@ -797,12 +794,12 @@ public final class DeSpaceImportGameTests {
             player.put("neoforge:attachments", attachments);
             Files.createDirectories(world.resolve("playerdata"));
             NbtIo.writeCompressed(player, world.resolve("playerdata/00000000-0000-0000-0000-000000000001.dat"));
-            ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "test");
+            ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "test");
             for (String id : List.of("backup@1", "regions@1", "players@1", "saveddata@1")) state.markDone(id);
             state.status("done");
             state.save();
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             for (Step step : Steps.all()) if (step.id().startsWith("space") && step.applies(ctx)) step.run(ctx, null);
             CompoundTag out;
             try (RegionFile region = RegionIo.open(world.resolve("dimensions/ntmspace/duna/region/r.0.0.mca"))) {
@@ -819,7 +816,7 @@ public final class DeSpaceImportGameTests {
                     read(world.resolve("dimensions/ntmspace/mun/data/hbm_satellites.dat")).getCompound("data")).getOrThrow();
             helper.assertTrue(mun.getSatFromFreq(9) != null, "the relay on Mun, which nobody landed on, loads");
             helper.assertTrue(ctx.report.get("dimensions not converted") == 0, "NTM: Space's own Eve is not reported: " + ctx.report.summary());
-            String report = Files.readString(world.resolve(Report.FILE));
+            String report = Files.readString(world.resolve(DeImport.NAMES.report()));
             helper.assertTrue(report.contains("no import backup was found"), "a world without its backup says what cannot come back: " + report);
             helper.succeed();
         } catch (IOException e) {
@@ -839,7 +836,7 @@ public final class DeSpaceImportGameTests {
             writeChunk(backup.resolve("dimensions/hbmspace/mun/entities/r.0.0.mca"), entityChunk(raw));
             writeChunk(backup.resolve("dimensions/hbmspace/mun/region/r.0.0.mca"), DeFixtures.emptyChunk(0, 0));
             Files.createDirectories(world);
-            Files.writeString(world.resolve(BackupStep.RECORD), backup.getFileName().toString());
+            Files.writeString(world.resolve(DeImport.NAMES.backupRecord()), backup.getFileName().toString());
             CompoundTag converted = entity("ntmspace:entity_scrapfish");
             converted.putString("variant", "PINK");
             CompoundTag done = entityChunk(converted);
@@ -849,11 +846,11 @@ public final class DeSpaceImportGameTests {
             CompoundTag terrain = DeFixtures.emptyChunk(0, 0);
             terrain.remove(ChunkConverter.STAMP);
             writeChunk(live.resolve("region/r.0.0.mca"), terrain);
-            ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "test");
+            ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "test");
             state.markDone("regions@1");
             state.status("done");
             state.save();
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             ctx.journal.mark("spacedimensions@1", world, world.resolve("dimensions/ntmspace"));
             ctx.journal.mark("spacedimensions@1", world, live.resolve("moved"));
             ctx.journal.mark("spacedimensions@1", world, live.resolve("from_backup"));
@@ -898,7 +895,7 @@ public final class DeSpaceImportGameTests {
     private static void componentsAndLegacy(GameTestHelper helper) {
         Path world = tempWorld();
         try {
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             CompoundTag plss = DeFixtures.stack("hbmspace:oxy_plss", 1);
             CompoundTag oxygen = new CompoundTag();
             oxygen.putString("type", "hbm:oxygen");
@@ -993,10 +990,10 @@ public final class DeSpaceImportGameTests {
             Files.createDirectories(backup.resolve("dimensions/hbmspace/mun"));
             NbtIo.writeCompressed(original, backup.resolve("playerdata/" + fresh));
             Files.createDirectories(world.resolve("playerdata"));
-            Files.writeString(world.resolve(BackupStep.RECORD), backup.getFileName().toString());
+            Files.writeString(world.resolve(DeImport.NAMES.backupRecord()), backup.getFileName().toString());
             CompoundTag stripped = new CompoundTag();
             stripped.putString("Dimension", "hbmspace:mun");
-            stripped.putBoolean(PlayersStep.CONVERTED, true);
+            stripped.putBoolean(DeImport.NAMES.converted(), true);
             NbtIo.writeCompressed(stripped, world.resolve("playerdata/" + fresh));
             CompoundTag linker = DeFixtures.stack("hbm:linker", 1);
             CompoundTag link = new CompoundTag();
@@ -1027,7 +1024,7 @@ public final class DeSpaceImportGameTests {
             NbtIo.writeCompressed(before, backup.resolve("playerdata/" + played));
             CompoundTag shifted = new CompoundTag();
             shifted.putInt("XpLevel", 7);
-            shifted.putBoolean(PlayersStep.CONVERTED, true);
+            shifted.putBoolean(DeImport.NAMES.converted(), true);
             NbtIo.writeCompressed(shifted, world.resolve("playerdata/" + played + "_old"));
             CompoundTag older = new CompoundTag();
             older.putInt("XpLevel", 42);
@@ -1183,13 +1180,13 @@ public final class DeSpaceImportGameTests {
             single.putString("id", "dyson_relay");
             single.put("nbt", deSatellite(4, "dyson_relay"));
             records.add(single);
-            NbtIo.writeCompressed(leftovers, world.resolve(Parking.FILE));
-            ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "1.0.3");
+            NbtIo.writeCompressed(leftovers, world.resolve(DeImport.NAMES.leftovers()));
+            ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "1.0.3");
             for (String id : List.of("backup@1", "regions@1", "players@1", "saveddata@1")) state.markDone(id);
             state.status("done");
             state.save();
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             for (Step step : Steps.all()) if (step.id().startsWith("space") && step.applies(ctx)) step.run(ctx, null);
             CompoundTag again = read(world.resolve("playerdata/" + fresh));
             CompoundTag plssOut = find(items(again), "ntmspace:oxy_plss");
@@ -1294,15 +1291,15 @@ public final class DeSpaceImportGameTests {
             Files.createDirectories(backup.resolve("dimensions/hbmspace/mun/sublevels"));
             Files.writeString(backup.resolve("dimensions/hbmspace/mun/sublevels/r.0.0.0.slvls"), "de: space ships");
             Files.createDirectories(world);
-            Files.writeString(world.resolve(BackupStep.RECORD), backup.getFileName().toString());
+            Files.writeString(world.resolve(DeImport.NAMES.backupRecord()), backup.getFileName().toString());
             Path live = world.resolve("dimensions/ntmspace/mun");
             writeChunk(live.resolve("region/r.0.0.mca"), first.copy());
             Files.createDirectories(world.resolve("hbm_de_kept/hbmspace/mun/region"));
-            ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "1.0.3");
+            ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "1.0.3");
             for (String id : List.of("backup@1", "sublevels@1", "regions@1", "players@1", "saveddata@1")) state.markDone(id);
             state.status("done");
             state.save();
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             ctx.journal.mark("spacedimensions@1", world, world.resolve("dimensions/ntmspace"));
             ctx.journal.mark("spacedimensions@1", world, live.resolve("from_backup"));
             ctx.journal.mark("spacedimensions@1", world, live.resolve("region.cleared"));
@@ -1350,20 +1347,20 @@ public final class DeSpaceImportGameTests {
             writeChunk(backed, first);
             writeChunk(backed, second);
             Files.createDirectories(world);
-            Files.writeString(world.resolve(BackupStep.RECORD), backup.getFileName().toString());
+            Files.writeString(world.resolve(DeImport.NAMES.backupRecord()), backup.getFileName().toString());
             Path old = world.resolve("dimensions/hbmspace/mun/region/r.0.0.mca");
             writeChunk(old, first.copy());
             CompoundTag reached = second.copy();
             reached.remove(ChunkConverter.STAMP);
             writeChunk(old, reached);
-            ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "1.0.3");
+            ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "1.0.3");
             state.markDone("backup@1");
             state.save();
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
 
             Step dims = Steps.all().stream().filter(s -> s.id().startsWith("spacedimensions")).findFirst().orElseThrow();
             dims.run(ctx, null);
-            new RegionsStep().run(ctx, null);
+            Steps.regions().run(ctx, null);
             Step late = Steps.all().stream().filter(s -> s.id().startsWith("spacelate")).findFirst().orElseThrow();
             if (late.applies(ctx)) late.run(ctx, null);
             CompoundTag out;
@@ -1409,14 +1406,14 @@ public final class DeSpaceImportGameTests {
             records.add(record("satellite", "minecraft:overworld hbm_satellites freq 7", "dyson_relay", deSatellite(7, "dyson_relay")));
             CompoundTag leftovers = new CompoundTag();
             leftovers.put("records", records);
-            NbtIo.writeCompressed(leftovers, world.resolve(Parking.FILE));
-            ImportState state = ImportState.create(world, DeFixtures.DE_VERSION, 7, "test");
+            NbtIo.writeCompressed(leftovers, world.resolve(DeImport.NAMES.leftovers()));
+            ImportState state = ImportState.create(world, DeImport.NAMES, DeFixtures.DE_VERSION, 7, "test");
             state.put("addons", "");
             state.put("deferred_addons", "");
             state.status("done");
             state.save();
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             for (Step step : Steps.all()) if (step.id().startsWith("space") && step.applies(ctx)) step.run(ctx, null);
             SatelliteSavedData sats = SatelliteSavedData.CODEC.parse(NbtOps.INSTANCE, read(world.resolve("data/hbm_satellites.dat")).getCompound("data")).getOrThrow();
             helper.assertTrue(sats.getSatFromFreq(5) == null && sats.getSatFromFreq(6) == null && sats.getSatFromFreq(7) != null,
@@ -1462,7 +1459,7 @@ public final class DeSpaceImportGameTests {
             built.remove(ChunkConverter.STAMP);
             writeChunk(world.resolve("dimensions/ntmspace/orbit/region/r.0.0.mca"), built);
 
-            Ctx ctx = ctx(world);
+            DeCtx ctx = ctx(world);
             for (Step step : Steps.all()) if (step.id().startsWith("space") && step.applies(ctx)) step.run(ctx, null);
             helper.assertTrue(Files.isRegularFile(world.resolve("hbm_de_kept/ntmspace/orbit/region/r.0.0.mca")), "NTM: Space's orbit was set aside");
             ListTag stations = read(world.resolve("data/ntmspace_stations.dat")).getCompound("data").getList("stations", Tag.TAG_COMPOUND);
@@ -1586,8 +1583,8 @@ public final class DeSpaceImportGameTests {
         return NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
     }
 
-    static Ctx ctx(Path world) throws IOException {
-        return new Ctx(world, new ContinuumTarget(null), new Parking(world), new Report(), new Journal(world));
+    static DeCtx ctx(Path world) throws IOException {
+        return new DeCtx(world, new ContinuumTarget(null), new Parking(world, DeImport.NAMES), new Report(), new Journal(world, DeImport.NAMES));
     }
 
     static Path tempWorld() {

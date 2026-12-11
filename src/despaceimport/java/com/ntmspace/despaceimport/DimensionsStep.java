@@ -1,12 +1,11 @@
 package com.ntmspace.despaceimport;
 
-import com.hbm.deimport.engine.Ctx;
-import com.hbm.deimport.engine.RegionIo;
-import com.hbm.deimport.engine.Report;
-import com.hbm.deimport.engine.Step;
-import com.hbm.deimport.gate.ImportState;
+import com.hbm.deimport.DeImport;
+import com.hbm.deimport.engine.DeCtx;
 import com.hbm.deimport.source.de7.ChunkConverter;
-import com.hbm.deimport.steps.BackupStep;
+import com.hbm.portimport.engine.ImportState;
+import com.hbm.portimport.engine.RegionIo;
+import com.hbm.portimport.engine.Step;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.channels.FileChannel;
@@ -30,7 +29,7 @@ import org.jetbrains.annotations.Nullable;
  * that only saved data moves its files into NTM: Space's. In a world imported without the addon, a body that import
  * converted comes back from its backup here, before DE's terrain step, and {@link LateStep} goes on.
  */
-final class DimensionsStep implements Step {
+final class DimensionsStep implements Step<DeCtx> {
     static final String KEPT = "hbm_de_kept";
     /** NTM: Space's own satellites of a body DE: Space's replaces, merged by {@link SpaceDataStep}. */
     static final String OWN_SATELLITES = "data/hbm_satellites_ntmspace.dat";
@@ -46,12 +45,12 @@ final class DimensionsStep implements Step {
     }
 
     @Override
-    public boolean applies(Ctx ctx) throws IOException {
+    public boolean applies(DeCtx ctx) throws IOException {
         return Files.isDirectory(source(ctx.world)) || moved(ctx).stream().anyMatch(body -> unrestored(ctx, body));
     }
 
     @Override
-    public boolean run(Ctx ctx, @Nullable MinecraftServer server) throws IOException {
+    public boolean run(DeCtx ctx, @Nullable MinecraftServer server) throws IOException {
         Path target = target(ctx.world);
         List<Path> bodies = List.of();
         if (Files.isDirectory(source(ctx.world))) {
@@ -59,7 +58,7 @@ final class DimensionsStep implements Step {
                 bodies = list.filter(Files::isDirectory).toList();
             }
         }
-        ImportState state = ImportState.read(ctx.world);
+        ImportState state = ImportState.read(ctx.world, DeImport.NAMES);
         boolean late = state != null && LateStep.withoutAddon(state);
         Path backup = late ? backup(ctx.world) : null;
         // 1.0.3 knew no addons and may have converted any store of a body, airships first; an import that left the
@@ -79,7 +78,7 @@ final class DimensionsStep implements Step {
             if (Files.exists(to)) {
                 keepSatellites(to, body);
                 Path aside = setAside(ctx.world, to, SpaceAddon.TARGET + "/" + name);
-                ctx.report.lineNow(ctx.world, "NTM: Space's own " + SpaceAddon.TARGET + ":" + name + " moved to " + ctx.world.relativize(aside));
+                ctx.report.lineNow(ctx.reportFile(), "NTM: Space's own " + SpaceAddon.TARGET + ":" + name + " moved to " + ctx.world.relativize(aside));
                 ctx.report.count("dimensions set aside");
             }
             Files.createDirectories(target);
@@ -105,7 +104,7 @@ final class DimensionsStep implements Step {
     }
 
     /** Bodies an import without the addon converted come back from its backup: refused before anything moves. */
-    private static void checkSpace(Ctx ctx, List<Path> bodies, @Nullable Path backup, boolean earlier) throws IOException {
+    private static void checkSpace(DeCtx ctx, List<Path> bodies, @Nullable Path backup, boolean earlier) throws IOException {
         long needed = 0;
         for (Path body : bodies) if (fromBackup(body, backup, earlier)) needed += size(backed(backup, body));
         if (needed > 0 && Files.getFileStore(ctx.world).getUsableSpace() < needed + (64L << 20))
@@ -118,7 +117,7 @@ final class DimensionsStep implements Step {
     }
 
     /** The bodies moved from DE: Space's folder, in this start or an earlier one; the choice is journaled before the move. */
-    static List<Path> moved(Ctx ctx) throws IOException {
+    static List<Path> moved(DeCtx ctx) throws IOException {
         Path target = target(ctx.world);
         if (!Files.isDirectory(target)) return List.of();
         try (Stream<Path> list = Files.list(target)) {
@@ -127,7 +126,7 @@ final class DimensionsStep implements Step {
         }
     }
 
-    private static boolean unrestored(Ctx ctx, Path body) {
+    private static boolean unrestored(DeCtx ctx, Path body) {
         return ctx.journal.done("spacedimensions@1", ctx.world, body.resolve(FROM_BACKUP))
                 && !ctx.journal.done("spacedimensions@1", ctx.world, body.resolve(RESTORED));
     }
@@ -136,7 +135,7 @@ final class DimensionsStep implements Step {
      * Brings one folder of a body back from the backup, once. What the first import left is set aside first; a copy
      * a crash interrupted is only the backup's, and goes.
      */
-    private void restore(Ctx ctx, Path from, Path live, String sub) throws IOException {
+    private void restore(DeCtx ctx, Path from, Path live, String sub) throws IOException {
         Path to = live.resolve(sub), cleared = live.resolve(sub + ".cleared");
         if (!Files.isDirectory(from.resolve(sub)) || ctx.journal.done(id(), ctx.world, to)) return;
         if (ctx.journal.done(id(), ctx.world, cleared)) {
@@ -144,7 +143,7 @@ final class DimensionsStep implements Step {
         } else {
             if (Files.exists(to)) {
                 Path aside = setAside(ctx.world, to, SpaceAddon.SOURCE + "/" + live.getFileName() + "/" + sub);
-                ctx.report.lineNow(ctx.world, sub + " of " + SpaceAddon.TARGET + ":" + live.getFileName() + " as the first import left it moved to "
+                ctx.report.lineNow(ctx.reportFile(), sub + " of " + SpaceAddon.TARGET + ":" + live.getFileName() + " as the first import left it moved to "
                         + ctx.world.relativize(aside));
             }
             ctx.journal.mark(id(), ctx.world, cleared);
@@ -189,7 +188,7 @@ final class DimensionsStep implements Step {
     }
 
     /** Where both have a file, NTM: Space's stays in use and DE: Space's is set aside; satellites merge. */
-    private void merge(Ctx ctx, Path body, Path to, String name) throws IOException {
+    private void merge(DeCtx ctx, Path body, Path to, String name) throws IOException {
         // once DE: Space's file has moved in, the one there is DE: Space's
         if (Files.isRegularFile(body.resolve("data/hbm_satellites.dat"))) keepSatellites(to, to);
         try (Stream<Path> files = Files.walk(body)) {
@@ -202,7 +201,7 @@ final class DimensionsStep implements Step {
                     continue;
                 }
                 Path aside = setAside(ctx.world, file, SpaceAddon.SOURCE + "/" + name + "/" + rel);
-                ctx.report.lineNow(ctx.world, "DE: Space's " + name + " " + rel + " moved to " + ctx.world.relativize(aside) + "; NTM: Space's own stays");
+                ctx.report.lineNow(ctx.reportFile(), "DE: Space's " + name + " " + rel + " moved to " + ctx.world.relativize(aside) + "; NTM: Space's own stays");
             }
         }
         try (Stream<Path> dirs = Files.walk(body)) {
@@ -220,10 +219,10 @@ final class DimensionsStep implements Step {
         Path parent = world.getParent();
         if (parent == null) return null;
         String name = null;
-        if (Files.isRegularFile(world.resolve(BackupStep.RECORD))) {
-            name = Files.readString(world.resolve(BackupStep.RECORD), StandardCharsets.UTF_8).trim();
-        } else if (Files.isRegularFile(world.resolve(Report.FILE))) {
-            for (String line : Files.readAllLines(world.resolve(Report.FILE), StandardCharsets.UTF_8))
+        if (Files.isRegularFile(world.resolve(DeImport.NAMES.backupRecord()))) {
+            name = Files.readString(world.resolve(DeImport.NAMES.backupRecord()), StandardCharsets.UTF_8).trim();
+        } else if (Files.isRegularFile(world.resolve(DeImport.NAMES.report()))) {
+            for (String line : Files.readAllLines(world.resolve(DeImport.NAMES.report()), StandardCharsets.UTF_8))
                 if (line.startsWith("backup: ")) name = Path.of(line.substring("backup: ".length()).trim()).getFileName().toString();
         }
         if (name != null) {
