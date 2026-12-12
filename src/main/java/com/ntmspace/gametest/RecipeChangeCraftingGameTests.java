@@ -7,6 +7,7 @@ import com.hbm.inventory.material.NTMMaterial;
 import com.hbm.items.ModAutogenItems;
 import com.hbm.items.machine.ItemScraps;
 import com.ntmspace.NtmSpace;
+import com.ntmspace.registry.BedrockOreItems;
 import dev.golem.core.Ids;
 import dev.golem.core.data.DataFiles;
 import dev.golem.core.gametest.GameTests;
@@ -45,6 +46,9 @@ public final class RecipeChangeCraftingGameTests {
 
     public static final GameTests.Function ROWS = TESTS.function("recipe_change_crafting_rows", 40,
             () -> RecipeChangeCraftingGameTests::rows);
+
+    public static final GameTests.Function FRAGMENTS = TESTS.function("recipe_change_fragment_compression", 40,
+            () -> RecipeChangeCraftingGameTests::fragments);
 
     private RecipeChangeCraftingGameTests() {}
 
@@ -173,6 +177,29 @@ public final class RecipeChangeCraftingGameTests {
         smelt(level, errors, "ntmspace:duna_cobble", "ntmspace:duna_rock", 1);
         smelt(level, errors, "ntmspace:flesh_wafer", "ntmspace:grilled_flesh", 1);
         smelt(level, errors, "hbm:moon_turf", "minecraft:glass", 1);
+        RecipeChangeGameTests.finish(helper, errors);
+    }
+
+    /** Every fragment this addon registers crafts nine to one (hbm-space {@code OreDictManager}), as the 1.7 lookup picks. */
+    private static void fragments(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        List<String> errors = new ArrayList<>();
+        List<NTMMaterial> materials = BedrockOreItems.fragmentMaterials();
+        if (materials.isEmpty()) errors.add("no fragment registered by ntmspace");
+        for (NTMMaterial mat : materials) {
+            Item fragment = ModAutogenItems.get(MaterialShapes.FRAGMENT, mat);
+            Optional<ItemStack> made = fragment == null ? Optional.empty()
+                    : Recipes.craftingResult(level, 3, 3, Collections.nCopies(9, new ItemStack(fragment)));
+            if (made.isEmpty() || made.get().isEmpty()) errors.add("bedrock_ore_fragment_" + mat.name + " x9: no recipe");
+        }
+        String[][] expected = {{"glowstone", "minecraft:glowstone_dust"}, {"lapis", "hbm:powder_lapis"},
+                {"white_phosphorus", "hbm:ingot_phosphorus"}, {"quartz", "hbm:powder_quartz"},
+                {"bromine", "hbm:powder_bromine"}, {"iodine", "hbm:powder_iodine"}, {"semtex", "hbm:ingot_semtex"},
+                {"polymer", "hbm:powder_polymer"}, {"rubber", "ntmspace:powder_rubber"}, {"pvc", "ntmspace:powder_pvc"}};
+        for (String[] row : expected) {
+            craft(level, errors, "bedrock_ore_fragment_" + row[0] + " x9", 3, 3,
+                    Collections.nCopies(9, stack("ntmspace:bedrock_ore_fragment_" + row[0])), row[1], 1);
+        }
         RecipeChangeGameTests.finish(helper, errors);
     }
 

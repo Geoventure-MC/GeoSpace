@@ -13,6 +13,7 @@ import com.ntmspace.trait.CelestialBodyTrait;
 import com.ntmspace.trait.CelestialTraits;
 import com.ntmspace.weather.BodyWeather;
 import com.ntmspace.weather.DustStorm;
+import com.ntmspace.world.Altitude;
 import com.ntmspace.world.SolarSystem;
 import dev.golem.core.gametest.GameTests;
 import dev.golem.core.hook.Hook;
@@ -60,6 +61,10 @@ public final class SkyWeatherGameTests {
     public static final GameTests.Function OBJECTS = TESTS.function("sky_objects_satellites_stations", 20,
             () -> SkyWeatherGameTests::objects);
 
+    /** In a world of vanilla height hbm-space's leaving-the-atmosphere heights are its own ({@code Altitude}). */
+    public static final GameTests.Function ALTITUDE = TESTS.function("sky_altitude_vanilla_heights", 20,
+            () -> SkyWeatherGameTests::altitude);
+
     /** The level a test forces its weather on, and the weather (test provider while this fixture is active). */
     private static volatile ServerLevel forcedLevel;
     private static volatile Weathers.State forced;
@@ -95,6 +100,15 @@ public final class SkyWeatherGameTests {
                 finish(helper, errors);
             });
         });
+    }
+
+    private static void altitude(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        List<String> errors = new ArrayList<>();
+        for (double y : new double[] {200D, 300D, 600D, 1000D}) {
+            if (Altitude.of(level, y) != y) errors.add("y " + y + " reads as " + Altitude.of(level, y));
+        }
+        finish(helper, errors);
     }
 
     private static void eve(GameTestHelper helper) {

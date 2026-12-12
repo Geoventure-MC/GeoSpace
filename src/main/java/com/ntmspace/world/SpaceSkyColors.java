@@ -106,8 +106,9 @@ public final class SpaceSkyColors {
         b += thatmo;
 
         // SkyProviderCelestial: diminish the sky colour when leaving the atmosphere
-        if (position.y > 300) {
-            double curvature = Mth.clamp((800.0F - (float) position.y) / 500.0F, 0.0F, 1.0F);
+        double y = Altitude.of(level, position.y);
+        if (y > 300) {
+            double curvature = Mth.clamp((800.0F - (float) y) / 500.0F, 0.0F, 1.0F);
             r *= curvature;
             g *= curvature;
             b *= curvature;
@@ -188,8 +189,9 @@ public final class SpaceSkyColors {
         g *= pressureFactor;
         b *= pressureFactor;
 
-        if (position.y > 600) {
-            double curvature = Mth.clamp((1000.0F - (float) position.y) / 400.0F, 0.0F, 1.0F);
+        double y = Altitude.of(level, position.y);
+        if (y > 600) {
+            double curvature = Mth.clamp((1000.0F - (float) y) / 400.0F, 0.0F, 1.0F);
             r *= curvature;
             g *= curvature;
             b *= curvature;

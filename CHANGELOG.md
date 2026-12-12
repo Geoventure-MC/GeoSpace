@@ -3,6 +3,17 @@
 Each release has a `## <version>` section; the release workflow uploads only the section matching
 `mod.version` in gradle.properties.
 
+## 1.0.5
+
+### Added
+- Bedrock ore fragments Space adds craft nine to one into their dust or ingot, as in hbm-space (issue 12).
+
+### Changed
+- Planets and orbit are 320 blocks tall (y 0 to 319, was 256), as in NTM - Next. Terrain is unchanged; existing
+  worlds keep their chunks and can build above y 256 (issue 13).
+- The planet view, sky thinning and reentry flames start higher in worlds taller than vanilla, such as Lithosphere's
+  (issue 11).
+
 ## 1.0.4
 
 Requires Golem Core 1.0.7 and NTM - Continuum 1.0.7. Use GemRender 0.1.22; older versions are refused. Fabric needs

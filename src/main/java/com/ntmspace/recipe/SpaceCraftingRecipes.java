@@ -3,6 +3,7 @@ package com.ntmspace.recipe;
 
 import static dev.golem.core.dejson.Crafting.anyOf;
 import static dev.golem.core.dejson.Crafting.blast;
+import static dev.golem.core.dejson.Crafting.compress;
 import static dev.golem.core.dejson.Crafting.componentShaped;
 import static dev.golem.core.dejson.Crafting.componentShapeless;
 import static dev.golem.core.dejson.Crafting.fluid;
@@ -50,6 +51,7 @@ public final class SpaceCraftingRecipes {
         rodRecipes();
         craftingManager();
         smeltingRecipes();
+        fragmentRecipes();
     }
 
     // ------------------------------------------------------------------------------------------------ MineralRecipes
@@ -406,6 +408,28 @@ public final class SpaceCraftingRecipes {
 
     private static void oreSmelt(String ore, String result, double experience) {
         smelt(NS, "smelting/" + ore, "#ntmspace:ores/" + ore, result, experience);
+    }
+
+    /** hbm-space {@code OreDictManager}: nine fragments make one dust, else gem, crystal, ingot or ore of the material. */
+    private static void fragmentRecipes() {
+        String[][] outputs = {
+                {"arsenic", "hbm:ingot_arsenic"}, {"au198", "hbm:powder_au198"},
+                {"australium", "hbm:powder_australium"}, {"ayerite", ns("ingot_australium_greater")},
+                {"bromine", "hbm:powder_bromine"}, {"cadmium", "hbm:powder_cadmium"}, {"co60", "hbm:powder_co60"},
+                {"gallium", ns("powder_gallium")}, {"gh336", "hbm:ingot_gh336"},
+                {"glowstone", "minecraft:glowstone_dust"}, {"hafnium", ns("ingot_hafnium")},
+                {"iodine", "hbm:powder_iodine"}, {"lapis", "hbm:powder_lapis"}, {"neptunium", "hbm:powder_neptunium"},
+                {"nickel_pure", ns("powder_nickel")}, {"pb209", "hbm:ingot_pb209"},
+                {"plutonium", "hbm:powder_plutonium"}, {"polymer", "hbm:powder_polymer"}, {"pu239", "hbm:ingot_pu239"},
+                {"pvc", ns("powder_pvc")}, {"quartz", "hbm:powder_quartz"}, {"rubber", ns("powder_rubber")},
+                {"schrabidium", "hbm:powder_schrabidium"}, {"semtex", "hbm:ingot_semtex"},
+                {"solinium", "hbm:ingot_solinium"}, {"tasmanite", ns("ingot_australium_lesser")},
+                {"u233", "hbm:ingot_u233"}, {"u235", "hbm:ingot_u235"},
+                {"white_phosphorus", "hbm:ingot_phosphorus"}, {"zinc", ns("powder_zinc")},
+        };
+        for (String[] row : outputs) {
+            compress(NS, "crafting/bedrock_ore_fragment_" + row[0] + "_compression", "#c:fragments/" + row[0], row[1]);
+        }
     }
 
     private static String ns(String path) {

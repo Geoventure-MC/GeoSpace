@@ -3,6 +3,7 @@ package com.ntmspace.handler;
 import com.hbm.handler.SpecialPlayers;
 import com.hbm.particle.helper.HbmEffectNT;
 import com.ntmspace.trait.CBT_Atmosphere;
+import com.ntmspace.world.Altitude;
 import com.ntmspace.trait.CelestialTraits;
 import java.util.Random;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +31,7 @@ public final class ReentryFlames {
         double x = player.getX() - 1D + 3D * RANDOM.nextDouble();
         var level = player.level();
         var atmosphere = CelestialTraits.getTrait(level, CBT_Atmosphere.class);
-        if (!eligible(y, atmosphere == null ? 0D : atmosphere.getPressure(),
+        if (!eligible(Altitude.of(level, y), atmosphere == null ? 0D : atmosphere.getPressure(),
                 player.isPassenger(), player.getDeltaMovement())) return;
 
         double z = player.getZ();

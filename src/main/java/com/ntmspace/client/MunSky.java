@@ -5,6 +5,7 @@ import net.minecraft.world.level.Level;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.ntmspace.NtmSpace;
+import com.ntmspace.world.Altitude;
 import com.ntmspace.world.Atmospheres;
 import com.ntmspace.world.SolarSystem;
 import com.ntmspace.world.SpaceDimensions;
@@ -149,7 +150,7 @@ public final class MunSky implements Skyboxes.Skybox {
         SolarSystem.Body body = SpaceSkies.body(level);
         net.minecraft.world.entity.Entity camera = net.minecraft.client.Minecraft.getInstance().getCameraEntity();
         if (body == null || camera == null) return;
-        double y = camera.getEyeY();
+        double y = Altitude.of(level, camera.getEyeY());
         float alpha = ((float) y - 200.0F) / 300.0F;
         if (alpha <= 0.0F) return;
         double sc = 1 / (y / 1000);
