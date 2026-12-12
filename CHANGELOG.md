@@ -5,14 +5,22 @@ Each release has a `## <version>` section; the release workflow uploads only the
 
 ## 1.0.5
 
+Requires Golem Core 1.0.8 and NTM - Continuum 1.0.8. Use GemRender 0.2.0; older versions are refused.
+
 ### Added
 - Bedrock ore fragments Space adds craft nine to one into their dust or ingot, as in hbm-space (issue 12).
+- Worlds from Reinhardt's NeoForge port convert on 1.21.1 NeoForge with NTM - Continuum 1.0.8's importer: its planets
+  move to Space's, with their environments, Dyson swarms, invasions, stations and celestial ores. Install NTM: Space
+  before opening such a world; without it the importer refuses worlds that have space content.
+- The mod icon shows on newer NeoForge versions too.
 
 ### Changed
 - Planets and orbit are 320 blocks tall (y 0 to 319, was 256), as in NTM - Next. Terrain is unchanged; existing
   worlds keep their chunks and can build above y 256 (issue 13).
 - The planet view, sky thinning and reentry flames start higher in worlds taller than vanilla, such as Lithosphere's
   (issue 11).
+- DE: Space world import follows DE: Space 0.1.0-beta.6-hotfix (with NTM - Continuum 1.0.8's DE beta.16 import). An
+  HTR-F4 placed in a DE: Space world is refunded as its steel, and its item is kept aside.
 
 ## 1.0.4
 

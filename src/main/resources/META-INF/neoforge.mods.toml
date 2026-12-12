@@ -37,6 +37,14 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
+modId = "gemrender"
+type = "incompatible"
+reason = "GemRender before 0.2.0 is not supported; install 0.2.0 or later."
+versionRange = "(,0.2.0)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"
 versionRange = "${minecraft_range}"

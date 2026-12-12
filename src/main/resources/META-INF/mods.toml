@@ -33,6 +33,14 @@ versionRange = "[${hbm_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
+# GemRender before 0.2.0 is refused.
+[[dependencies.${mod_id}]]
+modId = "gemrender"
+mandatory = false
+versionRange = "[0.2.0,)"
+ordering = "NONE"
+side = "CLIENT"
+
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 mandatory = true

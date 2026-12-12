@@ -38,5 +38,8 @@
         "hbm": ">=${hbm_version}",
         "minecraft": "${minecraft_range}",
         "java": ">=${java_version}"
+    },
+    "breaks": {
+        "gemrender": "<0.2.0"
     }
 }
