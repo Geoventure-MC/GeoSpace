@@ -805,5 +805,6 @@
   "entity.geospace.entity_antimatter": "反物質爆発",
   "item.geospace.bomb_caller_airliner": "空爆指示装置",
   "block.geospace.hydrobay_lamp": "工業用温室",
-  "item.geospace.atmosphere_editor": "大気編集器"
+  "item.geospace.atmosphere_editor": "大気編集器",
+  "itemGroup.geospace.main": "GeoSpace"
 }

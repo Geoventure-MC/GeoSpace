@@ -765,5 +765,6 @@
   "entity.geospace.entity_antimatter": "Explosão de antimatéria",
   "item.geospace.bomb_caller_airliner": "Designador de Ataque Aéreo",
   "block.geospace.hydrobay_lamp": "Estufa Industrial",
-  "item.geospace.atmosphere_editor": "Editor de Atmosfera"
+  "item.geospace.atmosphere_editor": "Editor de Atmosfera",
+  "itemGroup.geospace.main": "GeoSpace"
 }

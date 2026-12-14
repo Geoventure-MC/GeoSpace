@@ -763,5 +763,6 @@
   "entity.geospace.entity_antimatter": "Antimaterie-Explosion",
   "item.geospace.bomb_caller_airliner": "Luftschlag Zielmarker",
   "block.geospace.hydrobay_lamp": "Industrielles Gewächshaus",
-  "item.geospace.atmosphere_editor": "Atmosphärenbearbeiter"
+  "item.geospace.atmosphere_editor": "Atmosphärenbearbeiter",
+  "itemGroup.geospace.main": "GeoSpace"
 }

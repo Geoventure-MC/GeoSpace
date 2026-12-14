@@ -818,5 +818,6 @@
   "entity.geospace.entity_antimatter": "Antimatter Explosion",
   "item.geospace.bomb_caller_airliner": "Airstrike Designator",
   "block.geospace.hydrobay_lamp": "Industrial Greenhouse",
-  "item.geospace.atmosphere_editor": "Atmosphere Editor"
+  "item.geospace.atmosphere_editor": "Atmosphere Editor",
+  "itemGroup.geospace.main": "GeoSpace"
 }

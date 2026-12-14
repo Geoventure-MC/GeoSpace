@@ -768,5 +768,6 @@
   "entity.geospace.entity_antimatter": "Eksplozja antymaterii",
   "item.geospace.bomb_caller_airliner": "Wyznaczacz Nalotu",
   "block.geospace.hydrobay_lamp": "Przemysłowa Szklarnia",
-  "item.geospace.atmosphere_editor": "Edytor Atmosfery"
+  "item.geospace.atmosphere_editor": "Edytor Atmosfery",
+  "itemGroup.geospace.main": "GeoSpace"
 }

@@ -761,5 +761,6 @@
   "entity.geospace.entity_antimatter": "Esplosione di antimateria",
   "item.geospace.bomb_caller_airliner": "Designatore di attacco aereo",
   "block.geospace.hydrobay_lamp": "Serra industriale",
-  "item.geospace.atmosphere_editor": "Editor dell'Atmosfera"
+  "item.geospace.atmosphere_editor": "Editor dell'Atmosfera",
+  "itemGroup.geospace.main": "GeoSpace"
 }

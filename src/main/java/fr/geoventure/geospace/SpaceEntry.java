@@ -135,6 +135,7 @@ public final class SpaceEntry implements ModEntry {
         OverworldFloraData.init();
         SteelScrapsRecipe.init();
         SpaceCreativeOrder.init();
+        fr.geoventure.geospace.registry.SpaceCreativeTab.init();
         fr.geoventure.geospace.trait.TraitSync.init();
         V1ArmorEffects.init();
         fr.geoventure.geospace.breathing.OxygenSync.init();

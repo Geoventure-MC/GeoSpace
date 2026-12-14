@@ -779,5 +779,6 @@
   "item.geospace.bomb_caller_airliner": "空袭指示器",
   "block.geospace.hydrobay_lamp": "工业温室",
   "item.geospace.atmosphere_editor": "大气编辑器",
-  "geospace.rename.item.geontm.upgrade_speed_1": "一级红色机器升级"
+  "geospace.rename.item.geontm.upgrade_speed_1": "一级红色机器升级",
+  "itemGroup.geospace.main": "GeoSpace"
 }

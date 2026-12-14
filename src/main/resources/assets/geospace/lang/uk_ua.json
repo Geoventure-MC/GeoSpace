@@ -794,5 +794,6 @@
   "entity.geospace.entity_antimatter": "Вибух антиматерії",
   "item.geospace.bomb_caller_airliner": "Позначник авіаудару",
   "block.geospace.hydrobay_lamp": "Промислова теплиця",
-  "item.geospace.atmosphere_editor": "Редактор атмосфери"
+  "item.geospace.atmosphere_editor": "Редактор атмосфери",
+  "itemGroup.geospace.main": "GeoSpace"
 }

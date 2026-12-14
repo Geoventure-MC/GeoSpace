@@ -806,5 +806,6 @@
   "item.geospace.bomb_caller_airliner": "Устройство для обозначения авиаудара",
   "block.geospace.hydrobay_lamp": "Промышленная теплица",
   "item.geospace.atmosphere_editor": "Редактор атмосферы",
-  "geospace.rename.block.geontm.refueler": "Станция заправки"
+  "geospace.rename.block.geontm.refueler": "Станция заправки",
+  "itemGroup.geospace.main": "GeoSpace"
 }

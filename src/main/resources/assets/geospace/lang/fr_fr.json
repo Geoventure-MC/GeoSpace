@@ -818,5 +818,6 @@
   "geospacefluid.conglomera": "Congloméra",
   "geospacefluid.hydrazine": "Hydrazine",
   "geospacefluid.magma": "Magma",
-  "wavelengths.waveRange.xray": "10nm-10pm"
+  "wavelengths.waveRange.xray": "10nm-10pm",
+  "itemGroup.geospace.main": "GeoSpace"
 }
