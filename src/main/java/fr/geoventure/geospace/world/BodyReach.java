@@ -16,6 +16,6 @@ public final class BodyReach {
 
     /** 1.7 ItemBobmazonPacket.Handler: delivery drones reach dimension zero alone. */
     public static @Nullable Component bobmazonRefusal(ResourceKey<Level> dimension) {
-        return dimension.equals(Level.OVERWORLD) ? null : Component.translatable("chat.hbmspace.bobmazon.outOfRange");
+        return dimension.equals(Level.OVERWORLD) ? null : Component.translatable("chat.geospace.bobmazon.outOfRange");
     }
 }

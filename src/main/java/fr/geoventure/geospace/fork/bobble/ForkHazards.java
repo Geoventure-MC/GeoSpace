@@ -58,7 +58,7 @@ public final class ForkHazards {
 
         @Override
         public void addHazardInformation(Player player, List<Component> list, double level, ItemStack stack, List<IHazardModifier> modifiers) {
-            list.add(Component.literal("[").append(Component.translatable("trait.ntmspace.confusion")).append("]")
+            list.add(Component.literal("[").append(Component.translatable("trait.geospace.confusion")).append("]")
                     .withStyle(ChatFormatting.GOLD));
         }
     }

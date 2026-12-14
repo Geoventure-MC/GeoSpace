@@ -15,7 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
 /** Edits the held satellite's orbit and sends those edits through its server-authorized menu. */
 public final class SatelliteSettingsScreen extends CompatContainerScreen<SatelliteSettingsMenu> {
 
-    private static final String PREFIX = "gui.ntmspace.satellite_settings.";
+    private static final String PREFIX = "gui.geospace.satellite_settings.";
     private static final String[] LABELS = {"owner", "altitude", "inclination", "phase", "period", "red", "green", "blue"};
     private final EditBox[] values = new EditBox[LABELS.length];
     private boolean blinking;

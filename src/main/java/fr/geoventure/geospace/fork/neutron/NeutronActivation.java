@@ -317,7 +317,7 @@ public final class NeutronActivation {
         double neut = ((int) (getActivation(player) * 10)) / 10D;
         double env = ((int) (GeoNtmLivingProps.getRadBuf(player) * 10D)) / 10D;
         // 1.7 coloured the value with the environment's prefix, not the activation's own
-        out.accept(Component.translatable("geiger.ntmspace.playerAct")
+        out.accept(Component.translatable("geiger.geospace.playerAct")
                 .append(Component.literal(" " + ContaminationUtil.getPreffixFromRad(env) + neut + " RAD/s"))
                 .withStyle(ChatFormatting.YELLOW));
     }
@@ -359,12 +359,12 @@ public final class NeutronActivation {
                 List<IHazardModifier> modifiers) {
             float level = (float) IHazardModifier.evalAllModifiers(stack, player, hazardLevel, modifiers);
             if (level < 1e-5 || !enabled()) return;
-            list.add(Component.literal("[").append(Component.translatable("trait.ntmspace.neutron")).append("]")
+            list.add(Component.literal("[").append(Component.translatable("trait.geospace.neutron")).append("]")
                     .withStyle(ChatFormatting.BLUE));
-            list.add(Component.translatable("desc.ntmspace.neutron.rate", Math.floor(level * 1000) / 1000)
+            list.add(Component.translatable("desc.geospace.neutron.rate", Math.floor(level * 1000) / 1000)
                               .withStyle(ChatFormatting.LIGHT_PURPLE));
             if (stack.getCount() > 1) {
-                list.add(Component.translatable("desc.ntmspace.neutron.stack_rate",
+                list.add(Component.translatable("desc.geospace.neutron.stack_rate",
                                           Math.floor(level * 1000 * stack.getCount()) / 1000)
                         .withStyle(ChatFormatting.LIGHT_PURPLE));
             }

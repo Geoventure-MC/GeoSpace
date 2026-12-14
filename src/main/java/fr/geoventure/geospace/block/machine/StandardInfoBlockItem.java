@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * A block item with 1.7 {@code ITooltipProvider.addStandardInfo}'s description: the {@code "$"}-separated lines of
- * {@code block.ntmspace.<id>.desc}, yellow. 1.7 hid them behind a held shift (read on the client); like GEONTM's
+ * {@code block.geospace.<id>.desc}, yellow. 1.7 hid them behind a held shift (read on the client); like GEONTM's
  * {@code DescBlockItem} they are always shown.
  */
 public class StandardInfoBlockItem extends CompatBlockItem {
@@ -20,7 +20,7 @@ public class StandardInfoBlockItem extends CompatBlockItem {
 
     public StandardInfoBlockItem(Block block, Properties properties, String id) {
         super(block, properties);
-        this.key = "block.ntmspace." + id + ".desc";
+        this.key = "block.geospace." + id + ".desc";
     }
 
     @Override

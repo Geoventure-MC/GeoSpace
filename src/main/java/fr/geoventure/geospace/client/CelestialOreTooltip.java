@@ -27,7 +27,7 @@ public final class CelestialOreTooltip {
     public static void append(ItemStack stack, List<Component> lines) {
         if (!SpaceConfig.showOreLocations) return;
         if (stack.is(Items.COAL_ORE)) {
-            lines.add(Component.translatable("desc.ntmspace.ore.foundOn").withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("desc.geospace.ore.foundOn").withStyle(ChatFormatting.GOLD));
             lines.add(body(DriveBody.KERBIN, ChatFormatting.AQUA));
             return;
         }
@@ -37,18 +37,18 @@ public final class CelestialOreTooltip {
         var bodies = DriveBody.values().length;
         if (on.isEmpty()) return;
         if (on.size() == bodies) {
-            lines.add(Component.translatable("desc.ntmspace.ore.anywhere").withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("desc.geospace.ore.anywhere").withStyle(ChatFormatting.GOLD));
         } else if (on.size() == bodies - 1) {
-            lines.add(Component.translatable("desc.ntmspace.ore.anywhereExcept").withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("desc.geospace.ore.anywhereExcept").withStyle(ChatFormatting.GOLD));
             for (var body : DriveBody.values()) if (!on.contains(body)) lines.add(body(body, ChatFormatting.RED));
         } else {
-            lines.add(Component.translatable("desc.ntmspace.ore.foundOn").withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("desc.geospace.ore.foundOn").withStyle(ChatFormatting.GOLD));
             for (var body : on) lines.add(body(body, ChatFormatting.AQUA));
         }
     }
 
     private static Component body(DriveBody body, ChatFormatting colour) {
-        return Component.translatable("desc.ntmspace.ore.body", Component.translatable("body." + body.name)).withStyle(colour);
+        return Component.translatable("desc.geospace.ore.body", Component.translatable("body." + body.name)).withStyle(colour);
     }
 
     private static Map<Item, CelestialOre> ores() {

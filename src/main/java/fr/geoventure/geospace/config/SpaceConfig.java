@@ -77,7 +77,7 @@ public final class SpaceConfig {
     private static boolean loaded;
 
     public static Path file() {
-        return fr.geoventure.geocore.platform.ConfigFiles.configDir().resolve("ntmspace.cfg");
+        return fr.geoventure.geocore.platform.ConfigFiles.configDir().resolve("geospace.cfg");
     }
 
     public static synchronized void load() {

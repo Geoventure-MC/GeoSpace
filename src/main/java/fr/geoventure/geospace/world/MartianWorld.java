@@ -30,7 +30,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * </ul>
  * The overworld is vanilla's. The world type is GeoCore's {@link WorldTypes} {@code geospace:martian}: the preset
  * {@code data/geospace/worldgen/world_preset/martian.json}, its parameter list, the tag {@code minecraft:normal} and the
- * name {@code generator.ntmspace.martian} ("The Martian", hbm-space's {@code generator.martian}).
+ * name {@code generator.geospace.martian} ("The Martian", hbm-space's {@code generator.martian}).
  */
 public final class MartianWorld {
 

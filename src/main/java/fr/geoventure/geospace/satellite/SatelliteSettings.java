@@ -58,7 +58,7 @@ public final class SatelliteSettings {
 
     public static int open(ServerPlayer player, InteractionHand hand) {
         Menus.openWithHand(player, new SimpleMenuProvider((id, inventory, opener) ->
-                new SatelliteSettingsMenu(id, inventory, hand), Component.translatable("gui.ntmspace.satellite_settings.title")), hand);
+                new SatelliteSettingsMenu(id, inventory, hand), Component.translatable("gui.geospace.satellite_settings.title")), hand);
         return player.containerMenu.containerId;
     }
 

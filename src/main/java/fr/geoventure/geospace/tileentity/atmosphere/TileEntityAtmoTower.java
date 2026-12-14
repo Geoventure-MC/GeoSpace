@@ -35,7 +35,7 @@ public class TileEntityAtmoTower extends TileEntityDeuteriumTower {
 
     @Override
     public String getDefaultName() {
-        return "block.ntmspace.machine_atmo_tower";
+        return "block.geospace.machine_atmo_tower";
     }
 
     /** hbm-space's {@code TileEntityDeuteriumExtractor.updateEntity} with the tower's tanks and power. */

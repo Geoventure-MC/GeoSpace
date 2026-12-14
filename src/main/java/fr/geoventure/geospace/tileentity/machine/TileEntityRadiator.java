@@ -47,7 +47,7 @@ public class TileEntityRadiator extends TileEntityCondenser {
         vacuumOptimised = true;
     }
 
-    @Override public String getDefaultName() { return "block.ntmspace.machine_radiator"; }
+    @Override public String getDefaultName() { return "block.geospace.machine_radiator"; }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TileEntityRadiator te) {
         te.serverTickCommon(level);

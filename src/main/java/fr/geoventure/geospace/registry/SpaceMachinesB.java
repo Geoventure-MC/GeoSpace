@@ -33,7 +33,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 /**
  * hbm-space's progression machines, part B (see {@link SpaceMachines}): the Industrial Greenhouse ({@code hydrobay}) and
  * the Vacuum Solderer ({@code machine_vacuum_circuit}), both hardness 5, resistance 10, machine tab, with 1.7's
- * {@code addStandardInfo} description lines on their items ({@code block.ntmspace.<id>.desc.N}, yellow, always shown as
+ * {@code addStandardInfo} description lines on their items ({@code block.geospace.<id>.desc.N}, yellow, always shown as
  * GEONTM's own {@code DescBlockItem}s are).
  */
 public final class SpaceMachinesB {
@@ -79,7 +79,7 @@ public final class SpaceMachinesB {
     private static List<Supplier<Component>> desc(String id, int lines) {
         List<Supplier<Component>> out = new ArrayList<>();
         for (int i = 0; i < lines; i++) {
-            String key = "block.ntmspace." + id + ".desc." + i;
+            String key = "block.geospace." + id + ".desc." + i;
             out.add(() -> Component.translatable(key).withStyle(ChatFormatting.YELLOW));
         }
         return out;

@@ -146,7 +146,7 @@ public final class ForkContent {
         for (int k = 1; k <= types.length; k++) {
             int variant = k % types.length;
             items[variant] = REG.item(types[variant].id(), p -> new fr.geoventure.geontm.items.block.ItemBlockDecoVariant(BOBBLEHEAD.get(), p, variant,
-                            i -> net.minecraft.network.chat.Component.translatable("block.hbm.bobblehead"), null),
+                            i -> net.minecraft.network.chat.Component.translatable("block.geontm.bobblehead"), null),
                     fr.geoventure.geocore.world.Compat::blockDescription);
         }
         List<RegistryObject<fr.geoventure.geontm.items.block.ItemBlockDecoVariant>> members = List.of(items);

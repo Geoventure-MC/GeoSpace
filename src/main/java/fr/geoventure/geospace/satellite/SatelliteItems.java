@@ -56,7 +56,7 @@ public final class SatelliteItems {
             var target = server.getServer().getLevel(Orbit.levelOf(station.orbiting));
             if (target == null) return InteractionResult.PASS;
             Satellite.orbit(target, stack, ISatChip.getFreqS(stack), player.getX(), player.getY(), player.getZ());
-            player.sendSystemMessage(Component.translatable("chat.ntmspace.satellite.launched"));
+            player.sendSystemMessage(Component.translatable("chat.geospace.satellite.launched"));
         }
         stack.shrink(1);
         return InteractionResult.SUCCESS;

@@ -208,7 +208,7 @@ public final class LeftoverContent {
             int variant = k % types.length;
             BlockSpacePlushie.Type type = types[variant];
             items[variant] = REG.item(type.id(), p -> new ItemBlockDecoVariant(PLUSHIE.get(), p, variant,
-                            i -> Component.translatable("block.ntmspace.plushie", BlockSpacePlushie.Type.of(i).label),
+                            i -> Component.translatable("block.geospace.plushie", BlockSpacePlushie.Type.of(i).label),
                             i -> List.of(Component.literal(BlockSpacePlushie.Type.of(i).inscription))),
                     Compat::blockDescription);
         }

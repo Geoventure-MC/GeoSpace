@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
  * the first found decides), with {@code _gas} / {@code _brine} for those reserves. Colours: dark green, gold, red.
  *
  * <p>The column scan runs from 15 above the player down to 5 above the world's floor (1.7: {@code i > 5}, with a floor
- * at 0). Messages go to chat with NTM: Space keys ({@code item.ntmspace.oil_detector.*}); 1.7 sent them as a HUD notice.
+ * at 0). Messages go to chat with NTM: Space keys ({@code item.geospace.oil_detector.*}); 1.7 sent them as a HUD notice.
  */
 public class SpaceOilDetector extends ItemOilDetector {
 
@@ -49,7 +49,7 @@ public class SpaceOilDetector extends ItemOilDetector {
         var reserve = searchDirect(level, x, y, z);
         var direct = reserve != null;
         if (reserve == null) reserve = search(level, x, y, z);
-        if (reserve == null) return Component.translatable("item.hbm.oil_detector.noOil").withStyle(ChatFormatting.RED);
+        if (reserve == null) return Component.translatable("item.geontm.oil_detector.noOil").withStyle(ChatFormatting.RED);
         var suffix = FluidOres.reserve(reserve).suffix;
         var namespace = suffix.isEmpty() ? "geontm" : "geospace";
         return Component.translatable("item." + namespace + ".oil_detector." + (direct ? "bullseye" : "detected") + suffix)

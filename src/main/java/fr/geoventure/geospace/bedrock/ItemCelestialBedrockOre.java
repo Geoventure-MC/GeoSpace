@@ -36,7 +36,7 @@ public class ItemCelestialBedrockOre extends ItemBedrockOreGraded {
                                          TooltipFlag flag) {
         super.appendCompatHoverText(stack, context, tooltip, flag);
         if (grade == Grade.BASE) {
-            tooltip.add(Component.translatableWithFallback("item.ntmspace.bedrock_ore.outputs", "Processing outputs").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.translatableWithFallback("item.geospace.bedrock_ore.outputs", "Processing outputs").withStyle(ChatFormatting.DARK_GRAY));
             line(tooltip, "main", "Main: %s", type.primary1);
             line(tooltip, "sulfuric", "Sulfuric: %s", type.byproductAcid1);
             line(tooltip, "solvent", "Solvent: %s", type.byproductSolvent1);
@@ -46,7 +46,7 @@ public class ItemCelestialBedrockOre extends ItemBedrockOreGraded {
 
     private static void line(List<Component> tooltip, String slot, String fallback, BedrockOreType.BedrockOreOutput output) {
         var material = output.material();
-        tooltip.add(Component.translatableWithFallback("item.ntmspace.bedrock_ore.output." + slot, fallback,
+        tooltip.add(Component.translatableWithFallback("item.geospace.bedrock_ore.output." + slot, fallback,
                 Component.translatableWithFallback("hbmmat." + material.name, material.getDisplayName())
                         .withStyle(ChatFormatting.GRAY)).withStyle(ChatFormatting.DARK_GRAY));
     }

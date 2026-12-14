@@ -196,7 +196,7 @@ public class TileEntityAntimatter extends TileEntityNukeBomb implements IControl
 
     @Override
     public String getDefaultName() {
-        return "container.ntmspace.nuke_antimatter";
+        return "container.geospace.nuke_antimatter";
     }
 
     @Override

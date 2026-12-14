@@ -94,7 +94,7 @@ public final class BodyWeather {
         var weather = CBT_Weather.ensureTrait(body.name);
         if (weather == null || !CBT_Weather.supportsWeather(body.name, false)) {
             throw new SimpleCommandExceptionType(
-                    Component.translatable("commands.hbmspace.weather.no_cycle")).create();
+                    Component.translatable("commands.geospace.weather.no_cycle")).create();
         }
         var ticks = duration < 0 ? (300 + level.getRandom().nextInt(600)) * 20 : duration;
         var name = mode.name().toLowerCase(Locale.ROOT);

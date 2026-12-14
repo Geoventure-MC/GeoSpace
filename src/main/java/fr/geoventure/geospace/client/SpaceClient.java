@@ -40,6 +40,8 @@ public final class SpaceClient {
         var iridium = SpaceAlloyMaterials.IRIDIUM;
         Sprites.remap(Sprites.Atlas.ITEMS).texture("geontm:items/plate_welded")
                .tint(iridium.name, iridium.moltenColor).declare();
+        Sprites.remap(Sprites.Atlas.ITEMS).texture("geontm:items/plate_cast")
+               .tint(iridium.name, iridium.moltenColor).declare();
         // celestial body traits and the oxygen HUD (hbm-space perma-sync and ModEventHandlerRenderer)
         TraitSync.initClient();
         OxygenSync.initClient();

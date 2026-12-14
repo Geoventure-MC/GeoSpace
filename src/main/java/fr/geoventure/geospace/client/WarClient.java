@@ -50,7 +50,7 @@ public final class WarClient {
                     var player = Minecraft.getInstance().player;
                     if (player == null) return;
                     player.playSound(WarContent.ALARM_PING.get(), 10F, 1F);
-                    player.sendSystemMessage(Component.translatable("invasion.hbmspace.incoming").withStyle(ChatFormatting.RED));
+                    player.sendSystemMessage(Component.translatable("invasion.geospace.incoming").withStyle(ChatFormatting.RED));
                 });
             }
 

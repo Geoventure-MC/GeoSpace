@@ -35,14 +35,14 @@ public final class SpaceWorldFluids {
 
     /** 1.7 {@code GenericFluid("mercury_fluid").setDensity(1840).setViscosity(1000).setTemperature(273)}. */
     public static final WorldFluids.Handle MERCURY = WorldFluids.declare(NS, Spec.of("mercury_fluid")
-                    .name("fluid.ntmspace.mercury_fluid", "Mercury")
+                    .name("fluid.geospace.mercury_fluid", "Mercury")
                     .sprites("geospace:blocks/mercury_still", "geospace:blocks/mercury_flowing")
                     .density(1840).viscosity(1000).temperature(273).physics(Physics.WATER),
             () -> SpaceFluidBlocks.MERCURY_BLOCK.get(), () -> SpaceFluidBlocks.BUCKET_MERCURY.get());
 
     /** 1.7 {@code GenericFluid("bromine_fluid").setDensity(3000).setViscosity(3000).setTemperature(273)}: tick 15. */
     public static final WorldFluids.Handle BROMINE = WorldFluids.declare(NS, Spec.of("bromine_fluid")
-                    .name("fluid.ntmspace.bromine_fluid", "Alkyl Bromide")
+                    .name("fluid.geospace.bromine_fluid", "Alkyl Bromide")
                     .sprites("geospace:blocks/bromine_still", "geospace:blocks/bromine_flowing")
                     .density(3000).viscosity(3000).temperature(273).physics(Physics.WATER),
             () -> SpaceFluidBlocks.BROMINE_BLOCK.get(), () -> SpaceFluidBlocks.BUCKET_BROMINE.get());
@@ -52,7 +52,7 @@ public final class SpaceWorldFluids {
      * sprites are {@code ccl} (still) and {@code ccl_flowing}.
      */
     public static final WorldFluids.Handle CCL = WorldFluids.declare(NS, Spec.of("ccl_fluid")
-                    .name("fluid.ntmspace.ccl_fluid", "CCL")
+                    .name("fluid.geospace.ccl_fluid", "CCL")
                     .sprites("geospace:blocks/ccl", "geospace:blocks/ccl_flowing")
                     .density(1840).viscosity(1000).temperature(273).physics(Physics.WATER),
             () -> LaytheTektoBlocks.CCL_BLOCK.get(), () -> SpaceFluidBlocks.BUCKET_CCL.get());

@@ -22,7 +22,7 @@ public final class AtmosphereItemLore {
 
     public static void insert(ItemStack stack, Consumer<Component> adder) {
         if (stack.getItem() instanceof ItemModInsert && Breathing.isCorrosionProtection(stack)) {
-            adder.accept(Component.translatable("desc.ntmspace.insert.corrosionProtection").withStyle(ChatFormatting.GOLD));
+            adder.accept(Component.translatable("desc.geospace.insert.corrosionProtection").withStyle(ChatFormatting.GOLD));
         }
     }
 }

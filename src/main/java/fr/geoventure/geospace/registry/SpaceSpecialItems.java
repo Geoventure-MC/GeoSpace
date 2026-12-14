@@ -284,9 +284,9 @@ public final class SpaceSpecialItems {
         }
 
         // the records' songs (1.7 ItemModRecord.getRecordResource), lengths off the shipped oggs
-        JukeboxSongs.declare(NS, "gs", NS + ":music.record_god_speed", "jukebox_song.ntmspace.gs", 353.152F, 15);
-        JukeboxSongs.declare(NS, "gp", NS + ":music.record_goop", "jukebox_song.ntmspace.gp", 240.789F, 15);
-        JukeboxSongs.declare(NS, "el", NS + ":music.record_ethereal", "jukebox_song.ntmspace.el", 197.739F, 15);
+        JukeboxSongs.declare(NS, "gs", NS + ":music.record_god_speed", "jukebox_song.geospace.gs", 353.152F, 15);
+        JukeboxSongs.declare(NS, "gp", NS + ":music.record_goop", "jukebox_song.geospace.gp", 240.789F, 15);
+        JukeboxSongs.declare(NS, "el", NS + ":music.record_ethereal", "jukebox_song.geospace.el", 197.739F, 15);
         JukeboxSongs.discs(NS + ":record_gs", NS + ":record_gp", NS + ":record_el");
 
         // 1.7 ModDamageSource.run: setDamageIsAbsolute().setDamageBypassesArmor()

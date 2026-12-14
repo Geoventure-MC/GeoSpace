@@ -97,9 +97,9 @@ public final class DamagedMachines {
         Damageable machine = damaged(level, pos);
         if (machine == null) return null;
         List<String> text = new ArrayList<>();
-        text.add(ChatFormatting.GOLD + Component.translatable("desc.hbm.repair.with").getString());
+        text.add(ChatFormatting.GOLD + Component.translatable("desc.geontm.repair.with").getString());
         if (ToolType.getType(player.getMainHandItem()) != ToolType.TORCH)
-            text.add(Component.translatable("overlay.ntmspace.repair.tool").getString());
+            text.add(Component.translatable("overlay.geospace.repair.tool").getString());
         for (AStack stack : machine.getRepairMaterials()) {
             try {
                 ItemStack display = stack.getCyclingDisplayStack();

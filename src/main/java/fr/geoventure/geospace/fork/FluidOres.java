@@ -121,9 +121,9 @@ public final class FluidOres {
                 ItemSurveyScanner.Deposit.OIL);
         ItemSurveyScanner.alias(ForkContent.ORE_BEDROCK_OIL::get,
                 ItemSurveyScanner.Deposit.BEDROCK_OIL);
-        ItemSurveyScanner.addLine("chat.hbmspace.surveyScanner.foundGas", ChatFormatting.WHITE,
+        ItemSurveyScanner.addLine("chat.geospace.surveyScanner.foundGas", ChatFormatting.WHITE,
                 List.of(BodyOreBlocks.ORE_GAS::get));
-        ItemSurveyScanner.addLine("chat.hbmspace.surveyScanner.foundBrine", ChatFormatting.WHITE,
+        ItemSurveyScanner.addLine("chat.geospace.surveyScanner.foundBrine", ChatFormatting.WHITE,
                 List.of(BodyOreBlocks.ORE_BRINE::get));
     }
 }

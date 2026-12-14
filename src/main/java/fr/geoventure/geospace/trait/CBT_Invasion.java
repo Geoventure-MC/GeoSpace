@@ -247,7 +247,7 @@ public class CBT_Invasion extends CelestialBodyTrait {
             bar = Compat.bossEvent(UUID.randomUUID(), Component.empty(), BossEvent.BossBarColor.PINK,
                     BossEvent.BossBarOverlay.PROGRESS);
         }
-        bar.setName(Component.translatable("invasion.hbmspace.wave", wave));
+        bar.setName(Component.translatable("invasion.geospace.wave", wave));
         bar.setProgress(killreq > 0 ? Mth.clamp((float) (killreq - kills) / killreq, 0F, 1F) : 1F);
         var watching = new HashSet<ServerPlayer>();
         if (isInvading && wave < 4) {

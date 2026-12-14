@@ -74,7 +74,7 @@ public final class PlanetTerrainBlocks {
     public static final RegistryObject<Block> MINMUS_SMOOTH = REG.simpleBlock("minmus_smooth", PlanetTerrainBlocks::rock)
             .transform(Presets.cubeAll("geospace:blocks/minflat_regolith")).loot(Loot.self()).tag(BlockTag.PICKAXE).tag(PUMP_GROUND);
     private static final Supplier<Component> MINMUS_SMOOTH_DESC =
-            () -> Component.translatable("desc.ntmspace.minmus_smooth.line1").withStyle(ChatFormatting.GRAY);
+            () -> Component.translatable("desc.geospace.minmus_smooth.line1").withStyle(ChatFormatting.GRAY);
     public static final RegistryObject<DecoBlockItem> MINMUS_SMOOTH_ITEM = REG.item("minmus_smooth",
                     (net.minecraft.world.item.Item.Properties p) -> new DecoBlockItem(MINMUS_SMOOTH.get(),
                             fr.geoventure.geocore.world.Compat.blockDescription(p), List.of(MINMUS_SMOOTH_DESC)))

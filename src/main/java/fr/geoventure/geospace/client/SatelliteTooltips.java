@@ -61,20 +61,20 @@ public final class SatelliteTooltips {
         switch (type.name()) {
             case "horizons" -> {
                 for (var kind : List.of("single_use", "orbital_module", "melter"))
-                    lines.add(Component.translatable("item.ntmspace.sat.desc.gerald." + kind));
+                    lines.add(Component.translatable("item.geospace.sat.desc.gerald." + kind));
             }
-            case "relay" -> lines.add(Component.translatable("item.ntmspace.sat.desc.foeq"));
-            case "geospace:railgun" -> lines.add(Component.translatable("item.ntmspace.sat.desc.war"));
+            case "relay" -> lines.add(Component.translatable("item.geospace.sat.desc.foeq"));
+            case "geospace:railgun" -> lines.add(Component.translatable("item.geospace.sat.desc.war"));
             case "precision_laser", "detector", "ray_scan", "science" -> {
             }
             default ->
-                    lines.add(Component.translatable("item.ntmspace.sat.desc." + type.name().replace("geospace:", "")));
+                    lines.add(Component.translatable("item.geospace.sat.desc." + type.name().replace("geospace:", "")));
         }
         if (mass <= 16_000) {
-            lines.add(Component.translatable("item.ntmspace.sat.desc.launch_by_hand").withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("item.geospace.sat.desc.launch_by_hand").withStyle(ChatFormatting.GOLD));
             // Ingredient and menu tooltips can render without a world.
             if (client.level != null && Orbit.inOrbit(client.level))
-                lines.add(Component.translatable("item.ntmspace.sat.desc.deploy_orbit").withStyle(ChatFormatting.BOLD));
+                lines.add(Component.translatable("item.geospace.sat.desc.deploy_orbit").withStyle(ChatFormatting.BOLD));
         }
     }
 
@@ -83,7 +83,7 @@ public final class SatelliteTooltips {
     }
 
     private static void stat(List<Component> lines, String key, Object value) {
-        lines.add(Component.translatable("item.ntmspace.sat.desc." + key).withStyle(ChatFormatting.YELLOW)
+        lines.add(Component.translatable("item.geospace.sat.desc." + key).withStyle(ChatFormatting.YELLOW)
                            .append(": ").append(Component.literal(value.toString()).withStyle(ChatFormatting.GOLD)));
     }
 }

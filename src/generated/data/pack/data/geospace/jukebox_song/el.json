@@ -1,7 +1,7 @@
 {
   "comparator_output": 15,
   "description": {
-    "translate": "jukebox_song.ntmspace.el"
+    "translate": "jukebox_song.geospace.el"
   },
   "length_in_seconds": 197.739,
   "sound_event": "geospace:music.record_ethereal"

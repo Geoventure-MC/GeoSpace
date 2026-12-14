@@ -148,7 +148,7 @@ public final class CelestialBedrockOre {
         }
         for (String body : BODIES) {
             var origin = Component.translatableWithFallback(
-                    "item.ntmspace.bedrock_ore_base.mined_on", "Mined on: %s",
+                    "item.geospace.bedrock_ore_base.mined_on", "Mined on: %s",
                     Component.translatable("body." + body));
             SETS_BY_BODY.put(body, BedrockOreSet.SETS.register(new BedrockOreSet(body, BY_BODY.get(body), origin)));
         }
