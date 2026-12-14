@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_byproduct_ike_rare",
+    "count": 4
+  },
+  "acid": {
+    "type": "minecraft:water",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_solvent_washed_ike_rare",
+  "duration": 100,
+  "order": 1522
+}

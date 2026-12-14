@@ -1,0 +1,14 @@
+{
+  "type": "geontm:electrolyser_fluid",
+  "input": "geospace:hcl",
+  "amount": 1000,
+  "output1": {
+    "type": "geontm:hydrogen",
+    "amount": 500
+  },
+  "output2": {
+    "type": "geontm:chlorine",
+    "amount": 500
+  },
+  "duration": 40
+}

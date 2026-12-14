@@ -1,0 +1,9 @@
+{
+  "type": "geontm:press",
+  "stamp": "circuit",
+  "input": {
+    "ingredient": "#c:billets/gaas"
+  },
+  "output": "geospace:circuit_gaas",
+  "order": 39
+}

@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_laythe_rare"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_laythe_rare",
+    "geospace:bedrock_ore_primary_laythe_rare",
+    "minecraft:gravel"
+  ],
+  "order": 842
+}

@@ -1,0 +1,11 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_roasted_dres_light"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_dres_light",
+    "minecraft:gravel"
+  ],
+  "order": 571
+}

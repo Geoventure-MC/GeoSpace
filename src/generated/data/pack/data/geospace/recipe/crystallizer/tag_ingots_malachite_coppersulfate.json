@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "#c:ingots/malachite"
+  },
+  "acid": {
+    "type": "geospace:coppersulfate",
+    "amount": 350
+  },
+  "output": "geontm:crystal_copper",
+  "duration": 600,
+  "productivity": 0.1,
+  "order": 70
+}

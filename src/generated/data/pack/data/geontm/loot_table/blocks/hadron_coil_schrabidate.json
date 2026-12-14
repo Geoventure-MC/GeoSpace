@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "geontm:hadron_coil_schrabidate"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "geontm:blocks/hadron_coil_schrabidate"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_minmus_rare"
+  },
+  "molten_outputs": [
+    {
+      "material": "cobalt",
+      "amount": 144
+    }
+  ],
+  "order": 188
+}

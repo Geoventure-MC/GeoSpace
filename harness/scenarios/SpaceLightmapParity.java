@@ -1,13 +1,13 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * Lit ground on the bodies under the light map, per node. The bodies' light map is 1.7's formula on every node
  * ({@code Lightmaps.useClassicFormula}); where terrain samples it differs: 26.1 (and 1.7) at the texel centre, 1.20.1 and
- * 1.21.1 at a texel boundary (the average of two light levels, darker). Golem Core's overrides that centred the legacy
+ * 1.21.1 at a texel boundary (the average of two light levels, darker). GeoCore's overrides that centred the legacy
  * sampling (vanilla's {@code light.glsl} and Sodium's terrain shader, 2026-10-09) were removed by user decision on
  * 2026-10-11 (a vanilla shader include override risks clashing with other mods and shader packs), so the legacy nodes
  * draw vanilla's darker sampling and this scenario pins that instead of parity.
@@ -16,7 +16,7 @@ import dev.golem.harness.api.Scenario;
  * teleport a Fabric client sometimes still showed the platform half lit), at {@code /ntmspace skytime noon} and
  * {@code sunset}: {@code <body>-<phase>-ground} looks straight down at a smooth-stone platform (sky light 15). On the
  * Mun at noon {@code mun-noon-shade} looks at the floor under an 11 x 11 roof two blocks up (sky light 14 at the rim
- * down to about 9: the interpolated levels). The sky's orbits are pinned to one world time ({@code ntmspace_sky
+ * down to about 9: the interpolated levels). The sky's orbits are pinned to one world time ({@code geospace_sky
  * pin_ticks}) as in {@code SkiesWeather}. Positive signals: the mean luma of the centre half of each ground shot
  * (logged as {@code lightmap-luma}, written to {@code lightmap-luma.txt}); each value is the era's measured one within
  * {@link #TOLERANCE} ({@link #NOON_26}/{@link #SUNSET_26}/{@link #MUN_SHADE_26} on 26.1, the {@code _LEGACY} tables on
@@ -47,7 +47,7 @@ public final class SpaceLightmapParity implements Scenario {
         c.waitInWorld(120_000L);
         c.cmd("gamemode creative");
         c.cmd("effect give @s minecraft:resistance 1000 255 true");
-        c.query("ntmspace_sky", jsonOf("pin_ticks", 13_600));
+        c.query("geospace_sky", jsonOf("pin_ticks", 13_600));
         String hideGui = null;
         try {
             hideGui = c.setOption("hide_gui", "true");
@@ -59,7 +59,7 @@ public final class SpaceLightmapParity implements Scenario {
                 double noon = Double.NaN;
                 c.cmd("ntmspace tp " + body);
                 c.waitTicks(40);
-                Expect.equal("ntmspace:" + body, c.status().get("dimension").getAsString(), "dimension after tp " + body);
+                Expect.equal("geospace:" + body, c.status().get("dimension").getAsString(), "dimension after tp " + body);
                 c.teleport(0.5, Y + 1, 0.5);
                 c.waitTicks(10);
                 Fixtures.platform(c, 0, Y, 0, 12, "minecraft:smooth_stone");
@@ -103,7 +103,7 @@ public final class SpaceLightmapParity implements Scenario {
         } finally {
             c.cmd("gamemode creative");
             if (hideGui != null) c.setOption("hide_gui", hideGui);
-            c.query("ntmspace_sky", jsonOf("pin_ticks", -1));
+            c.query("geospace_sky", jsonOf("pin_ticks", -1));
             c.cmd("execute in minecraft:overworld run tp @s 0.5 101 0.5");
         }
     }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": "geontm:glass_quartz",
+    "C": "geontm:circuit_basic",
+    "W": "#c:wires/gold",
+    "B": "geontm:circuit_controller_chassis",
+    "S": "#c:plates/stainless"
+  },
+  "pattern": [
+    "QCQ",
+    "WBW",
+    "SSS"
+  ],
+  "result": {
+    "id": "geospace:atmosphere_scanner"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_mun_heavy"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_mun_heavy",
+    "geospace:bedrock_ore_primary_mun_heavy",
+    "minecraft:gravel"
+  ],
+  "order": 257
+}

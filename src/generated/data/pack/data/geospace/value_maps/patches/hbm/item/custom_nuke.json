@@ -1,0 +1,16 @@
+{
+  "values": {
+    "geontm:particle_amat": {
+      "type": "amat",
+      "value": 5.0
+    },
+    "geontm:pellet_antimatter": {
+      "type": "amat",
+      "value": 45.0
+    }
+  },
+  "remove": [
+    "geontm:egg_balefire",
+    "geontm:egg_balefire_shard"
+  ]
+}

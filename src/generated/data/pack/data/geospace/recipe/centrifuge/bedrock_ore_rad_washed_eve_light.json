@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_eve_light"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_co60",
+      "count": 3
+    },
+    "geospace:bedrock_ore_crumbs_eve_light"
+  ],
+  "order": 674
+}

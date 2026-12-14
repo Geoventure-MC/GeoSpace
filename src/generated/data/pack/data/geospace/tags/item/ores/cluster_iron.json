@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:cluster_iron",
+    "geospace:cluster_iron_dres",
+    "geospace:cluster_iron_duna",
+    "geospace:cluster_iron_eve",
+    "geospace:cluster_iron_ike",
+    "geospace:cluster_iron_laythe",
+    "geospace:cluster_iron_minmus",
+    "geospace:cluster_iron_moho",
+    "geospace:cluster_iron_mun",
+    "geospace:cluster_iron_tekto"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "geontm:anvil_construction",
+  "inputs": [
+    {
+      "ingredient": "#minecraft:planks",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:plates/steel",
+      "count": 8
+    },
+    {
+      "ingredient": "geontm:circuit_analog"
+    },
+    {
+      "ingredient": "geontm:circuit_vacuum_tube",
+      "count": 8
+    },
+    {
+      "ingredient": "geontm:pole_satellite_receiver"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "geospace:dish_control"
+    }
+  ],
+  "tier": 3,
+  "order": 58
+}

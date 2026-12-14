@@ -1,7 +1,7 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * NTM: Space issue 13: planets are 320 tall from y 0. Run once on a build with 256-tall planets (saves a Duna marker in
@@ -14,9 +14,9 @@ public class Gh13TallPlanets implements Scenario {
     @Override
     public void run(Client c) throws Exception {
         c.useWorld(WORLD, "flat");
-        c.cmd("execute in ntmspace:duna run tp @s 0.5 250 0.5");
+        c.cmd("execute in geospace:duna run tp @s 0.5 250 0.5");
         c.waitTicks(100);
-        Expect.that(c.status().get("dimension").getAsString().equals("ntmspace:duna"), "player is on Duna");
+        Expect.that(c.status().get("dimension").getAsString().equals("geospace:duna"), "player is on Duna");
 
         if (!c.block(0, 255, 0).get("block").getAsString().equals("minecraft:gold_block")) {
             c.cmd("setblock 0 255 0 minecraft:gold_block");

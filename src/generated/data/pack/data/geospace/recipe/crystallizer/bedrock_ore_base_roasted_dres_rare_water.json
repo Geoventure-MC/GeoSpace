@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_roasted_dres_rare"
+  },
+  "acid": {
+    "type": "minecraft:water",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_base_washed_dres_rare",
+  "duration": 100,
+  "order": 1161
+}

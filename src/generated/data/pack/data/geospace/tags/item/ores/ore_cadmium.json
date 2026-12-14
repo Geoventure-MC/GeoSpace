@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_cadmium",
+    "geospace:ore_cadmium_dres",
+    "geospace:ore_cadmium_duna",
+    "geospace:ore_cadmium_eve",
+    "geospace:ore_cadmium_ike",
+    "geospace:ore_cadmium_laythe",
+    "geospace:ore_cadmium_minmus",
+    "geospace:ore_cadmium_moho",
+    "geospace:ore_cadmium_mun",
+    "geospace:ore_cadmium_tekto"
+  ]
+}

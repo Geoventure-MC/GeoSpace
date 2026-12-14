@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "geospace:pvc_planks"
+  },
+  "pattern": [
+    "L",
+    "L"
+  ],
+  "result": {
+    "id": "geospace:stick_pvc",
+    "count": 3
+  }
+}

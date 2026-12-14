@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_roasted_minmus_light"
+  },
+  "acid": {
+    "type": "minecraft:water",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_base_washed_minmus_light",
+  "duration": 100,
+  "order": 610
+}

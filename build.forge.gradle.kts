@@ -17,13 +17,13 @@ base.archivesName = "$modId-forge"
 java { toolchain.languageVersion = JavaLanguageVersion.of(javaVersion) }
 
 sourceSets["main"].java {
-    exclude("com/ntmspace/platform/fabric/**", "com/ntmspace/platform/neoforge/**")
+    exclude("fr/geoventure/geospace/platform/fabric/**", "fr/geoventure/geospace/platform/neoforge/**")
 }
 
 // The dev-only probe addon (src/probe); see the Fabric buildscript.
 val probe = sourceSets.create("probe") {
     // src/probe/java and src/probe/resources: Stonecutter maps every source set onto the shared src tree itself.
-    java.exclude("com/ntmspace/probe/platform/fabric/**", "com/ntmspace/probe/platform/neoforge/**")
+    java.exclude("fr/geoventure/geospace/probe/platform/fabric/**", "fr/geoventure/geospace/probe/platform/neoforge/**")
     compileClasspath += sourceSets["main"].output + sourceSets["main"].compileClasspath
     runtimeClasspath += sourceSets["main"].output + sourceSets["main"].runtimeClasspath
 }
@@ -51,10 +51,10 @@ legacyForge {
         }
         register("gameTestServer") {
             type = "gameTestServer"
-            jvmArgument("-Dgolem.gametest.datapackDimensions=true")
+            jvmArgument("-Dgeocore.gametest.datapackDimensions=true")
             gameDirectory = file("runs/gametest")
             jvmArgument("-Dntmprobe.doubleSubstitution=${providers.gradleProperty("probe.doubleSubstitution").orElse("false").get()}")
-            jvmArgument("-Dgolem.gametest.filter=${providers.gradleProperty("gametest.filter").orElse("(ntmspace|ntmprobe):.*").get()}")
+            jvmArgument("-Dgeocore.gametest.filter=${providers.gradleProperty("gametest.filter").orElse("(ntmspace|ntmprobe):.*").get()}")
         }
     }
     mods {
@@ -66,7 +66,7 @@ legacyForge {
     }
 }
 
-// Same reasons as NTM-Continuum's Forge buildscript: every GameTest run starts from an empty flat world.
+// Same reasons as GeoNTM's Forge buildscript: every GameTest run starts from an empty flat world.
 tasks.matching { it.name == "runGameTestServer" }.configureEach {
     doFirst {
         delete(layout.projectDirectory.dir("runs/gametest/world"))
@@ -85,12 +85,12 @@ repositories {
     maven("https://maven.blamejared.com") { name = "BlameJared" }
 }
 
-extra["golem.build.gemrender.runtimeConfiguration"] = "modRuntimeOnly"
+extra["geocore.build.gemrender.runtimeConfiguration"] = "modRuntimeOnly"
 apply(from = rootProject.file("gradle/gemrender-runtime.gradle.kts"))
 
 dependencies {
-    modImplementation("dev.golem:golemcore-forge-$mcVersion:${prop("deps.golemcore")}+$mcVersion")
-    modImplementation("com.hbm:hbm-forge-$mcVersion:${prop("deps.hbm")}+$mcVersion")
+    modImplementation("fr.geoventure:geocore-forge-$mcVersion:${prop("deps.geocore")}+$mcVersion")
+    modImplementation("fr.geoventure.geontm:geontm-forge-$mcVersion:${prop("deps.geontm")}+$mcVersion")
 
     val jei = propOrNull("deps.jei_mc")
     val jeiVer = propOrNull("deps.jei")
@@ -111,8 +111,8 @@ val modProps = mapOf(
     "mod_credits" to prop("mod.credits"),
     "mod_description" to prop("mod.description"),
     "minecraft_range" to prop("deps.minecraft_range"),
-    "golemcore_version" to prop("deps.golemcore"),
-    "hbm_version" to prop("deps.hbm"),
+    "geocore_version" to prop("deps.geocore"),
+    "geontm_version" to prop("deps.geontm"),
     "forge_loader_range" to prop("deps.forge_loader_range"),
     "java_version" to javaVersion.toString(),
     "pack_format" to prop("pack_format"),
@@ -148,33 +148,33 @@ tasks.processResources { dependsOn(tasks.named("stonecutterGenerate")) }
 
 extra["mc_version"] = mcVersion
 extra["java_version"] = javaVersion.toString()
-// Forge 1.20.1's convention tag namespace is `forge:`; see NTM-Continuum's Forge buildscript.
+// Forge 1.20.1's convention tag namespace is `forge:`; see GeoNTM's Forge buildscript.
 extra["convention_namespace"] = "forge"
-apply(from = rootProject.file("../Golem-Core/gradle/mod/run-toolchain.gradle.kts"))
-apply(from = rootProject.file("../Golem-Core/gradle/mod/harness-spec.gradle.kts"))
-apply(from = rootProject.file("../Golem-Core/gradle/mod/legacy-recipes.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/run-toolchain.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/harness-spec.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/legacy-recipes.gradle.kts"))
 extra["loader"] = "forge"
 // Orders the mod before KubeJS (optional dependency) so its script groups and bindings reach the startup scripts.
-apply(from = rootProject.file("../Golem-Core/gradle/mod/kubejs-order.gradle.kts"))
-// Neutral "golem:conditions" in data JSON, rewritten to this loader's spelling; see the script.
-apply(from = rootProject.file("../Golem-Core/gradle/mod/recipe-conditions.gradle.kts"))
-apply(from = rootProject.file("../Golem-Core/gradle/mod/legacy-biomes.gradle.kts"))
-apply(from = rootProject.file("../Golem-Core/gradle/mod/legacy-dimensions.gradle.kts"))
-apply(from = rootProject.file("../Golem-Core/gradle/mod/legacy-assets.gradle.kts"))
-apply(from = rootProject.file("../Golem-Core/gradle/mod/dejson.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/kubejs-order.gradle.kts"))
+// Neutral "geocore:conditions" in data JSON, rewritten to this loader's spelling; see the script.
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/recipe-conditions.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/legacy-biomes.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/legacy-dimensions.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/legacy-assets.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/dejson.gradle.kts"))
 // NTM: Space's machine recipe rows, generated from src/recipes on 26.1 NeoForge; see the script.
-apply(from = rootProject.file("../Golem-Core/gradle/mod/generated-data.gradle.kts"))
-apply(from = rootProject.file("../Golem-Core/gradle/mod/mixin-validation.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/generated-data.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/mixin-validation.gradle.kts"))
 
 // Credits and links in the loader metadata, from the mod.* properties.
 // The uploaded jar: no GameTests (see the script).
-apply(from = rootProject.file("../Golem-Core/gradle/mod/release-jar.gradle.kts"))
-apply(from = rootProject.file("../Golem-Core/gradle/mod/mod-metadata.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/release-jar.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/mod-metadata.gradle.kts"))
 // Modrinth + CurseForge upload of this node's jar; run every node with the root `publishAllMods`.
-apply(from = rootProject.file("../Golem-Core/gradle/mod/publish.gradle.kts"))
+apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/publish.gradle.kts"))
 
-// KubeJS (the optional `kubejs` peer, see deps.kubejs): served entirely by Golem Core's dev.golem.core.kubejs adapter,
-// so this addon has no KubeJS code and inherits HBM's and its own recipe tables, bindings and events. Never compiled
+// KubeJS (the optional `kubejs` peer, see deps.kubejs): served entirely by GeoCore's fr.geoventure.geocore.kubejs adapter,
+// so this addon has no KubeJS code and inherits GEONTM's and its own recipe tables, bindings and events. Never compiled
 // against, shipped or required. `-Pkubejs.run=true` puts KubeJS (and its Rhino and Architectury) in the dev runs and copies
 // harness/kubejs into each run's kubejs folder; off by default so the baselines stay KubeJS-free.
 val kubejsRun = propOrNull("kubejs.run") == "true" && propOrNull("deps.kubejs") != null

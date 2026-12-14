@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "geontm:moon_turf",
+    "minecraft:red_sand",
+    "minecraft:sand",
+    "geospace:duna_sands",
+    "geospace:eve_silt",
+    "geospace:laythe_silt",
+    "geospace:rubber_silt",
+    "geospace:vinyl_sand"
+  ]
+}

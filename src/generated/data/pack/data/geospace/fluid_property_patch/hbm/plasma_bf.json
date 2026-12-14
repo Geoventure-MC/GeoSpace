@@ -1,0 +1,10 @@
+{
+  "add": {
+    "traits": {
+      "geospace:rocket": {
+        "isp": 50000,
+        "thrust": 700000
+      }
+    }
+  }
+}

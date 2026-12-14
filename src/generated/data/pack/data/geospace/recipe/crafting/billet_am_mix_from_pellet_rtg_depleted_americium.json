@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:pellet_rtg_depleted_americium"
+  ],
+  "result": {
+    "id": "geontm:billet_am_mix",
+    "count": 3
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_lanthanium",
+    "geospace:ore_lanthanium_dres",
+    "geospace:ore_lanthanium_duna",
+    "geospace:ore_lanthanium_eve",
+    "geospace:ore_lanthanium_ike",
+    "geospace:ore_lanthanium_laythe",
+    "geospace:ore_lanthanium_minmus",
+    "geospace:ore_lanthanium_moho",
+    "geospace:ore_lanthanium_mun",
+    "geospace:ore_lanthanium_tekto"
+  ]
+}

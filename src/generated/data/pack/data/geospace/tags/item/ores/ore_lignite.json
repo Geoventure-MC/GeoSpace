@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_lignite",
+    "geospace:ore_lignite_dres",
+    "geospace:ore_lignite_duna",
+    "geospace:ore_lignite_eve",
+    "geospace:ore_lignite_ike",
+    "geospace:ore_lignite_laythe",
+    "geospace:ore_lignite_minmus",
+    "geospace:ore_lignite_moho",
+    "geospace:ore_lignite_mun",
+    "geospace:ore_lignite_tekto"
+  ]
+}

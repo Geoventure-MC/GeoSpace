@@ -1,4 +1,4 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -10,7 +10,7 @@ import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
 
 /**
- * Reinhardt's HBM NeoforgePort worlds with space content, joined with NTM: Space after the import (env
+ * Reinhardt's GEONTM NeoforgePort worlds with space content, joined with NTM: Space after the import (env
  * {@code REINHARDT_FIXTURES}, the fixture worlds): the factory (machines, their menus, tanks, the RBMK, mass storage,
  * multiblocks whole, saved data, NTM: Space's traits and stations) and the terrain world, whose ten bodies and orbit move
  * to NTM: Space. 1.21.1 NeoForge only. {@code REINHARDT_FIXTURES} must name copies with commands allowed (teleports).
@@ -26,15 +26,15 @@ public class ReinhardtSpaceWorld implements Scenario {
         Expect.that(done.contains("satellites converted"), "satellites converted: " + done);
         Expect.that(c.blockEntity(8, -60, 0).toString().contains("minecraft:iron"), "the electric furnace keeps its iron");
         String tank = c.blockEntity(16, -60, 11).toString();
-        Expect.that(tank.contains("hbm:hotoil"), "tank B holds the hot oil it received: " + tank);
+        Expect.that(tank.contains("geontm:hotoil"), "tank B holds the hot oil it received: " + tank);
         String refinery = c.blockEntity(40, -60, 11).toString();
-        Expect.that(refinery.contains("hbm:heavyoil") || refinery.contains("hbm:naphtha"), "the refinery keeps its cracked oil: " + refinery);
-        Expect.that(c.blockEntity(31, -60, 26).toString().contains("hbm:rbmk_fuel_ueu"), "the fuel channel keeps its used rod");
+        Expect.that(refinery.contains("geontm:heavyoil") || refinery.contains("geontm:naphtha"), "the refinery keeps its cracked oil: " + refinery);
+        Expect.that(c.blockEntity(31, -60, 26).toString().contains("geontm:rbmk_fuel_ueu"), "the fuel channel keeps its used rod");
         Path factory = saves.resolve("reinhardt_factory");
-        String solar = text(factory.resolve("data/ntmspace_solar_system.dat"));
-        Expect.that(solar.contains("atmosphere") && solar.contains("hbm:oxygen") && solar.contains("dyson") && solar.contains("invasion"),
+        String solar = text(factory.resolve("data/geospace_solar_system.dat"));
+        Expect.that(solar.contains("atmosphere") && solar.contains("geontm:oxygen") && solar.contains("dyson") && solar.contains("invasion"),
                 "the bodies' air, the Dyson swarms and Duna's invasion are NTM: Space's traits");
-        Expect.that(text(factory.resolve("data/ntmspace_stations.dat")).contains("ORBIT"), "the stations are NTM: Space's");
+        Expect.that(text(factory.resolve("data/geospace_stations.dat")).contains("ORBIT"), "the stations are NTM: Space's");
         String mass = c.blockEntity(12, -60, 40).toString();
         Expect.that(mass.contains("stack"), "the mass storage keeps its count: " + mass);
         c.teleport(16.5, -59, 8.5);

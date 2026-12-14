@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_brine_empty",
+    "geospace:ore_brine_empty_dres",
+    "geospace:ore_brine_empty_duna",
+    "geospace:ore_brine_empty_eve",
+    "geospace:ore_brine_empty_ike",
+    "geospace:ore_brine_empty_laythe",
+    "geospace:ore_brine_empty_minmus",
+    "geospace:ore_brine_empty_moho",
+    "geospace:ore_brine_empty_mun",
+    "geospace:ore_brine_empty_tekto"
+  ]
+}

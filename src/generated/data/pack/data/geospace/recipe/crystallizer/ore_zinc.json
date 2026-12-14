@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "#c:ores/zinc"
+  },
+  "acid": {
+    "type": "geontm:nitric_acid",
+    "amount": 500
+  },
+  "output": "geospace:crystal_zinc",
+  "duration": 600,
+  "productivity": 0.05,
+  "order": 20
+}

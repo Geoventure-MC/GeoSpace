@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_washed_minmus_crystal"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_lapis",
+      "count": 9
+    },
+    "geospace:bedrock_ore_crumbs_minmus_crystal"
+  ],
+  "order": 387
+}

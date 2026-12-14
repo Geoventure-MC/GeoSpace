@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:crystal_zinc",
+  "output": {
+    "id": "geospace:powder_zinc",
+    "count": 3
+  }
+}

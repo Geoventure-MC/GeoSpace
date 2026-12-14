@@ -1,0 +1,60 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.magma",
+  "input_items": [
+    {
+      "ingredient": "geontm:steel_scaffold",
+      "count": 8
+    },
+    {
+      "material": "tungsten",
+      "shape": "weldedplate",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:plates/steel",
+      "count": 32
+    },
+    {
+      "ingredient": "geontm:drill_titanium"
+    },
+    {
+      "ingredient": "geontm:motor_bismuth"
+    },
+    {
+      "ingredient": "geospace:circuit_gaschip",
+      "count": 8
+    }
+  ],
+  "output_items": [
+    "geospace:machine_magma"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90881,
+  "input_items_expensive": [
+    {
+      "ingredient": "geospace:item_expensive_stainless_beam",
+      "count": 6
+    },
+    {
+      "material": "tungsten",
+      "shape": "weldedplate",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:drill_titanium"
+    },
+    {
+      "ingredient": "geontm:motor_bismuth",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:circuit_gaschip",
+      "count": 24
+    }
+  ],
+  "blueprint_pools_528": [
+    "528.gaschip"
+  ]
+}

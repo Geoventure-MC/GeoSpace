@@ -1,15 +1,15 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * A charged HBM diesel feeds Space's CO2 scrubber (power in on every side) through another mod's cable:
+ * A charged GEONTM diesel feeds Space's CO2 scrubber (power in on every side) through another mod's cable:
  * Mekanism's where loaded, else Pipez's. Fabric has no cable mod on disk, so there both faces are asked through Team
  * Reborn Energy.
  */
@@ -35,9 +35,9 @@ public final class GhSpaceForeignCables implements Scenario {
         System.out.println("[Foreign] cable on " + c.node() + ": " + cable);
         // the cable is laid by hand first; the machines then arrive beside it
         if (cable != null) Fixtures.placeOnTop(c, cable, 0, Y, Z);
-        else Fixtures.setBlock(c, 0, G, Z, "hbm:test_fe_cell");
-        Fixtures.setBlock(c, -1, G, Z, "hbm:machine_diesel");
-        Fixtures.setBlock(c, 1, G, Z, "ntmspace:air_scrubber");
+        else Fixtures.setBlock(c, 0, G, Z, "geontm:test_fe_cell");
+        Fixtures.setBlock(c, -1, G, Z, "geontm:machine_diesel");
+        Fixtures.setBlock(c, 1, G, Z, "geospace:air_scrubber");
         c.cmd("data merge block -1 " + G + " " + Z + " {powerTime:50000L}");
         // a Pipez pipe carries nothing until one end is wrenched to extract: the generator end, as a player sets it
         if ("pipez:energy_pipe".equals(cable)) {
@@ -123,7 +123,7 @@ public final class GhSpaceForeignCables implements Scenario {
         p.addProperty("y", G);
         p.addProperty("z", Z);
         if (side != null) p.addProperty("side", side);
-        return c.query("hbm_fecell", p);
+        return c.query("geontm_fecell", p);
     }
 
     private void check(boolean ok, String what) {

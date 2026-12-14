@@ -1,0 +1,5 @@
+{
+  "type": "geontm:shredder",
+  "input": "#c:cobblestones",
+  "output": "minecraft:gravel"
+}

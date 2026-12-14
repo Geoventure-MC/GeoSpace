@@ -1,0 +1,9 @@
+{
+  "type": "geontm:solidification",
+  "input": "geontm:blood",
+  "amount": 1280,
+  "output": {
+    "id": "geospace:flesh_wafer",
+    "count": 8
+  }
+}

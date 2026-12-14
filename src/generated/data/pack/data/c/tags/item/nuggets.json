@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:nugget_bk247",
+    "geospace:nugget_cf251",
+    "geospace:nugget_cf252",
+    "geospace:nugget_cm242",
+    "geospace:nugget_cm243",
+    "geospace:nugget_cm244",
+    "geospace:nugget_cm245",
+    "geospace:nugget_cm246",
+    "geospace:nugget_cm247",
+    "geospace:nugget_cm_fuel",
+    "geospace:nugget_cm_mix",
+    "geospace:nugget_cn989",
+    "geospace:nugget_es253",
+    "geospace:nugget_gaas",
+    "geospace:nugget_gallium",
+    "geospace:nugget_hafnium",
+    "geospace:nugget_lanthanium",
+    "geospace:nugget_menthol",
+    "geospace:nugget_nickel",
+    "geospace:nugget_zinc"
+  ]
+}

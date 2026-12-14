@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_tungsten",
+    "geospace:ore_tungsten_dres",
+    "geospace:ore_tungsten_duna",
+    "geospace:ore_tungsten_eve",
+    "geospace:ore_tungsten_ike",
+    "geospace:ore_tungsten_laythe",
+    "geospace:ore_tungsten_minmus",
+    "geospace:ore_tungsten_moho",
+    "geospace:ore_tungsten_mun",
+    "geospace:ore_tungsten_tekto"
+  ]
+}

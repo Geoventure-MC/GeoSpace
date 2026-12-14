@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_eve_schrabidic"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_gh336",
+      "count": 6
+    },
+    "geospace:bedrock_ore_crumbs_eve_schrabidic"
+  ],
+  "order": 733
+}

@@ -1,0 +1,59 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.htrf4neo",
+  "input_items": [
+    {
+      "ingredient": "#c:plates_welded/any_resistant_alloy",
+      "count": 16
+    },
+    {
+      "material": "copper",
+      "shape": "weldedplate",
+      "count": 64
+    },
+    {
+      "material": "schrabidate",
+      "shape": "densewire",
+      "count": 64
+    },
+    {
+      "ingredient": "#c:plates_welded/stainless",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:circuit_bismoid",
+      "count": 2
+    },
+    {
+      "ingredient": "geospace:circuit_gaschip",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    "geospace:machine_htrf4neo"
+  ],
+  "duration": 1200,
+  "power": 100,
+  "order": 90905,
+  "input_items_expensive": [
+    {
+      "ingredient": "geontm:item_expensive_ferro_plating",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:item_expensive_plastic",
+      "count": 16
+    },
+    {
+      "ingredient": "geospace:item_expensive_stainless_beam",
+      "count": 16
+    },
+    {
+      "ingredient": "geospace:circuit_gaschip",
+      "count": 64
+    }
+  ],
+  "blueprint_pools_528": [
+    "528.gaschip"
+  ]
+}

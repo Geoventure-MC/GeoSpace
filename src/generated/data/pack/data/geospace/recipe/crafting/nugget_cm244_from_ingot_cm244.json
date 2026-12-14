@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geospace:ingot_cm244"
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "id": "geospace:nugget_cm244",
+    "count": 9
+  }
+}

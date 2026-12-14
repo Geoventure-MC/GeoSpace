@@ -1,0 +1,31 @@
+{
+  "type": "geospace:cryo_distill",
+  "name": "cryo.eveair",
+  "input_fluids": [
+    {
+      "type": "geospace:eveair",
+      "amount": 100
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:kmno4",
+      "amount": 40
+    },
+    {
+      "type": "geontm:mercury",
+      "amount": 35
+    },
+    {
+      "type": "geontm:xenon",
+      "amount": 15
+    },
+    {
+      "type": "geospace:ammonia",
+      "amount": 10
+    }
+  ],
+  "duration": 1,
+  "power": 20000,
+  "order": 6
+}

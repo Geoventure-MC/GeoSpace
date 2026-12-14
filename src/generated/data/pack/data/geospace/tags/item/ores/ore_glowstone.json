@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_glowstone",
+    "geospace:ore_glowstone_dres",
+    "geospace:ore_glowstone_duna",
+    "geospace:ore_glowstone_eve",
+    "geospace:ore_glowstone_ike",
+    "geospace:ore_glowstone_laythe",
+    "geospace:ore_glowstone_minmus",
+    "geospace:ore_glowstone_moho",
+    "geospace:ore_glowstone_mun",
+    "geospace:ore_glowstone_tekto"
+  ]
+}

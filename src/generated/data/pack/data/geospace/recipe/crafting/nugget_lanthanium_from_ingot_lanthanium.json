@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geontm:ingot_lanthanium"
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "id": "geospace:nugget_lanthanium",
+    "count": 9
+  }
+}

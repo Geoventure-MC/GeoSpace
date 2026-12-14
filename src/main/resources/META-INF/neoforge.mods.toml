@@ -1,18 +1,18 @@
 modLoader = "javafml"
 loaderVersion = "${neoforge_loader_range}"
 license = "${mod_license}"
-issueTrackerURL = "@golem.issues@"
+issueTrackerURL = "@geocore.issues@"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
-displayURL = "@golem.homepage@"
+displayURL = "@geocore.homepage@"
 # logoFile for NeoForge 26.1 and older, iconFile for newer ones (which warn when logoFile has neither iconFile nor bannerFile beside it).
 logoFile = "assets/${mod_id}/icon.png"
 iconFile = "assets/${mod_id}/icon.png"
 authors = "${mod_author}"
-description = '''${mod_description}@golem.credits@'''
+description = '''${mod_description}@geocore.credits@'''
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"
@@ -21,23 +21,23 @@ versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 
-# AFTER both: this mod's constructor uses Golem Core's mod bus and HBM's registries (see NTM-Continuum's neoforge.mods.toml).
+# AFTER both: this mod's constructor uses GeoCore's mod bus and GEONTM's registries (see GeoNTM's neoforge.mods.toml).
 [[dependencies.${mod_id}]]
-modId = "golemcore"
+modId = "geocore"
 type = "required"
-versionRange = "[${golemcore_version},)"
+versionRange = "[${geocore_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "hbm"
+modId = "geontm"
 type = "required"
-versionRange = "[${hbm_version},)"
+versionRange = "[${geontm_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
-modId = "gemrender"
+modId = "georender"
 type = "incompatible"
 reason = "GemRender before 0.2.0 is not supported; install 0.2.0 or later."
 versionRange = "(,0.2.0)"

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:bf_log"
+  ],
+  "result": {
+    "id": "geospace:woodemium_briquette",
+    "count": 9
+  }
+}

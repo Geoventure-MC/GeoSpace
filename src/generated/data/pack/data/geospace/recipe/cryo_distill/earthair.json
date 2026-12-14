@@ -1,0 +1,31 @@
+{
+  "type": "geospace:cryo_distill",
+  "name": "cryo.earthair",
+  "input_fluids": [
+    {
+      "type": "geospace:earthair",
+      "amount": 100
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:nitrogen",
+      "amount": 60
+    },
+    {
+      "type": "geontm:oxygen",
+      "amount": 25
+    },
+    {
+      "type": "geospace:krypton",
+      "amount": 10
+    },
+    {
+      "type": "geontm:carbondioxide",
+      "amount": 5
+    }
+  ],
+  "duration": 1,
+  "power": 20000,
+  "order": 0
+}

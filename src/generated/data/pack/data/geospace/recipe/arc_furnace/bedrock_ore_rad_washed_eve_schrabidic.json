@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_eve_schrabidic"
+  },
+  "molten_outputs": [
+    {
+      "material": "schrabidium",
+      "amount": 72
+    }
+  ],
+  "order": 422
+}

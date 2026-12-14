@@ -1,0 +1,16 @@
+{
+  "type": "geospace:moho",
+  "generator": {
+    "type": "geospace:moho",
+    "biome_source": {
+      "type": "geospace:layered",
+      "body": "moho",
+      "biomes": {
+        "crag": "geospace:moho_crag",
+        "basalt": "geospace:moho_basalt",
+        "lava_sea": "geospace:moho_lava_sea",
+        "plateau": "geospace:moho_plateau"
+      }
+    }
+  }
+}

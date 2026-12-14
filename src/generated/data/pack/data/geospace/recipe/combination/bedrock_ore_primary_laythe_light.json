@@ -1,0 +1,12 @@
+{
+  "type": "geontm:combination",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_laythe_light"
+  },
+  "item_output": "geospace:bedrock_ore_primary_roasted_laythe_light",
+  "fluid_output": {
+    "type": "geontm:vitriol",
+    "amount": 50
+  },
+  "order": 264
+}

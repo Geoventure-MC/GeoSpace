@@ -1,0 +1,19 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:mineral_fragment_sulfuric"
+  },
+  "outputs": [
+    {
+      "id": "geontm:powder_beryllium",
+      "count": 4
+    },
+    {
+      "id": "geontm:powder_niobium",
+      "count": 2
+    },
+    "geospace:powder_gallium",
+    "geontm:fragment_lanthanium"
+  ],
+  "order": 52
+}

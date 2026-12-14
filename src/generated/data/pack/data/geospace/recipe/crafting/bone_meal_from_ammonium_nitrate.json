@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:ammonium_nitrate",
+    "#c:dusts/calcium"
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 8
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/cm_mix",
+    "geospace:ingot_cm_mix"
+  ]
+}

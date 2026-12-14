@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_eve_rare"
+  },
+  "molten_outputs": [
+    {
+      "material": "au198",
+      "amount": 72
+    }
+  ],
+  "order": 400
+}

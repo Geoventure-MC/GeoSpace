@@ -1,0 +1,8 @@
+{
+  "type": "geontm:liquefaction",
+  "input": "geontm:ingot_osmiridium",
+  "output": {
+    "type": "geontm:ethanol",
+    "amount": 24000
+  }
+}

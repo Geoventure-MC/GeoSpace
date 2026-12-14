@@ -1,9 +1,9 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
- * The client halves of the M3 facades (Golem Core {@code Fov.current}, {@code CameraHooks.DISTANCE},
- * {@code PlayerRenderHooks.POSE}, {@code TimeOfDay}), read through the addon's harness query {@code ntmspace_view}:
+ * The client halves of the M3 facades (GeoCore {@code Fov.current}, {@code CameraHooks.DISTANCE},
+ * {@code PlayerRenderHooks.POSE}, {@code TimeOfDay}), read through the addon's harness query {@code geospace_view}:
  * <ul>
  *   <li>FOV: the frame's FOV is the options' while standing, and wider with Speed II (vanilla's dynamic modifier, 1.7's
  *       {@code getFOVModifier}, which the Dyson swarm's point size reads);</li>
@@ -64,14 +64,14 @@ public final class FacadeClient implements Scenario {
         // ---- the Mun's own clock
         c.cmd("ntmspace tp mun");
         c.waitTicks(60);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp mun");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp mun");
         c.cmd("gamerule doDaylightCycle false");
         c.setOption("hide_gui", "true");
         for (long time : new long[] {0L, 38_700L}) {
             c.markLog();
             c.cmd("ntmspace time " + time);
             c.waitTicks(10);
-            Expect.that(!c.logSinceMark("space_time dim=ntmspace:mun time=" + time + " own=true").isEmpty(),
+            Expect.that(!c.logSinceMark("space_time dim=geospace:mun time=" + time + " own=true").isEmpty(),
                     "the Mun's clock is set to " + time + ": " + c.logSinceMark("space_time"));
             JsonObject v = view(c);
             Expect.that(v.get("own_clock").getAsBoolean() && Math.abs(v.get("time_of_day").getAsLong() - time) <= 20,
@@ -90,10 +90,10 @@ public final class FacadeClient implements Scenario {
         String previous = c.setOption("camera", "third_person_back");
         c.waitTicks(10);
         onFoot = view(c).get("camera_distance").getAsDouble();
-        c.cmd("kill @e[type=ntmspace:entity_rideable_rocket]");
-        c.cmd("summon ntmspace:entity_rideable_rocket 4.5 " + (Y + 1) + " 0.5");
+        c.cmd("kill @e[type=geospace:entity_rideable_rocket]");
+        c.cmd("summon geospace:entity_rideable_rocket 4.5 " + (Y + 1) + " 0.5");
         c.waitTicks(10);
-        c.cmd("ride @s mount @e[type=ntmspace:entity_rideable_rocket,limit=1,sort=nearest]");
+        c.cmd("ride @s mount @e[type=geospace:entity_rideable_rocket,limit=1,sort=nearest]");
         c.waitTicks(20);
         JsonObject riding = view(c);
         Expect.that(riding.get("riding_rocket").getAsBoolean(), "the player rides the rocket: " + riding);
@@ -104,12 +104,12 @@ public final class FacadeClient implements Scenario {
         c.waitTicks(5);
         c.screenshot("61-rocket-third-person");
         c.cmd("ride @s dismount");
-        c.cmd("kill @e[type=ntmspace:entity_rideable_rocket]");
+        c.cmd("kill @e[type=geospace:entity_rideable_rocket]");
         c.setOption("camera", previous == null ? "first_person" : previous);
         Expect.logCleanSinceMark(c, "(?i)(exception|error).*(ntmspace|golem)");
     }
 
     private static JsonObject view(Client c) {
-        return c.query("ntmspace_view", new JsonObject());
+        return c.query("geospace_view", new JsonObject());
     }
 }

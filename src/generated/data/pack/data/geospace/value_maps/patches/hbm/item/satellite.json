@@ -1,0 +1,6 @@
+{
+  "values": {
+    "geospace:sat_dyson_relay": "geospace:dyson_relay",
+    "geospace:sat_war": "geospace:railgun"
+  }
+}

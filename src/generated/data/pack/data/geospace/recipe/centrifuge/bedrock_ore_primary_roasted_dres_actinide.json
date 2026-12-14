@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_dres_actinide"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_uranium",
+      "count": 18
+    }
+  ],
+  "order": 622
+}

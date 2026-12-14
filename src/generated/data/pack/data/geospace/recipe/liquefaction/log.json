@@ -1,0 +1,8 @@
+{
+  "type": "geontm:liquefaction",
+  "input": "geospace:laythe_root",
+  "output": {
+    "type": "geontm:mug",
+    "amount": 100
+  }
+}

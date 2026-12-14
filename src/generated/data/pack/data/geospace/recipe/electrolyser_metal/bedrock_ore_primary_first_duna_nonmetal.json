@@ -1,0 +1,19 @@
+{
+  "type": "geontm:electrolyser_metal",
+  "input": "geospace:bedrock_ore_primary_first_duna_nonmetal",
+  "molten": [
+    {
+      "material": "slag",
+      "amount": 144
+    }
+  ],
+  "byproducts": [
+    {
+      "id": "geontm:bedrock_ore_fragment_fluorite",
+      "count": 64
+    },
+    "geospace:bedrock_ore_crumbs_duna_nonmetal"
+  ],
+  "duration": 20,
+  "order": 72
+}

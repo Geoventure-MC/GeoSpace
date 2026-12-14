@@ -1,0 +1,19 @@
+{
+  "type": "geontm:electrolyser_metal",
+  "input": "geospace:bedrock_ore_primary_first_minmus_crystal",
+  "molten": [
+    {
+      "material": "slag",
+      "amount": 144
+    }
+  ],
+  "byproducts": [
+    {
+      "id": "geontm:bedrock_ore_fragment_emerald",
+      "count": 64
+    },
+    "geospace:bedrock_ore_crumbs_minmus_crystal"
+  ],
+  "duration": 20,
+  "order": 62
+}

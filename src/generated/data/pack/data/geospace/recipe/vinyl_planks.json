@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:vinyl_log"
+  ],
+  "result": {
+    "id": "geospace:vinyl_planks",
+    "count": 4
+  }
+}

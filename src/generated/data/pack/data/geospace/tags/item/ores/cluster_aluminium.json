@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:cluster_aluminium",
+    "geospace:cluster_aluminium_dres",
+    "geospace:cluster_aluminium_duna",
+    "geospace:cluster_aluminium_eve",
+    "geospace:cluster_aluminium_ike",
+    "geospace:cluster_aluminium_laythe",
+    "geospace:cluster_aluminium_minmus",
+    "geospace:cluster_aluminium_moho",
+    "geospace:cluster_aluminium_mun",
+    "geospace:cluster_aluminium_tekto"
+  ]
+}

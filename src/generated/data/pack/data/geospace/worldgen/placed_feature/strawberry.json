@@ -1,0 +1,8 @@
+{
+  "feature": "geospace:strawberry",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

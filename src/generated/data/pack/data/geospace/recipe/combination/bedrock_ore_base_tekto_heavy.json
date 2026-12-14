@@ -1,0 +1,12 @@
+{
+  "type": "geontm:combination",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_tekto_heavy"
+  },
+  "item_output": "geospace:bedrock_ore_base_roasted_tekto_heavy",
+  "fluid_output": {
+    "type": "geontm:vitriol",
+    "amount": 50
+  },
+  "order": 298
+}

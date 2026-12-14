@@ -1,0 +1,23 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.hcl",
+  "input_fluids": [
+    {
+      "type": "geontm:hydrogen",
+      "amount": 500
+    },
+    {
+      "type": "geontm:chlorine",
+      "amount": 500
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:hcl",
+      "amount": 1000
+    }
+  ],
+  "duration": 50,
+  "power": 100,
+  "order": 106
+}

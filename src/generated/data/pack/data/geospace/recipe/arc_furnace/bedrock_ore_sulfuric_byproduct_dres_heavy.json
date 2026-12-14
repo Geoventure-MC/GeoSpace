@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_byproduct_dres_heavy"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_sulfuric_arc_dres_heavy",
+    "count": 2
+  },
+  "order": 321
+}

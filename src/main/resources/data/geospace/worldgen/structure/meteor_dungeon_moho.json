@@ -1,0 +1,14 @@
+{
+  "type": "geospace:body_nbt",
+  "biomes": [
+    "geospace:moho_crag",
+    "geospace:moho_basalt",
+    "geospace:moho_lava_sea",
+    "geospace:moho_plateau"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn": "meteor_dungeon",
+  "body": "moho"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2.0,
+  "ingredient": "#geospace:ores/ore_beryllium",
+  "result": {
+    "id": "geontm:ingot_beryllium"
+  }
+}

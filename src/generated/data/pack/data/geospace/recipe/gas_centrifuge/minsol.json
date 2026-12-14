@@ -1,0 +1,12 @@
+{
+  "type": "geontm:gas_centrifuge",
+  "input": {
+    "type": "geospace:minsol",
+    "amount": 1000
+  },
+  "outputs": [
+    "geontm:powder_iron",
+    "geospace:crystal_cleaned"
+  ],
+  "centrifuges": 2
+}

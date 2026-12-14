@@ -17,7 +17,7 @@ body:
       options:
         - label: "I searched the existing issues and this has not been reported yet."
           required: true
-        - label: "I am using the latest NTM: Space, NTM - Continuum and Golem Core versions for my Minecraft version."
+        - label: "I am using the latest NTM: Space, NTM - Continuum and GeoCore versions for my Minecraft version."
           required: true
 
   - type: dropdown
@@ -54,7 +54,7 @@ body:
   - type: input
     id: golem
     attributes:
-      label: Golem Core version
+      label: GeoCore version
       placeholder: 0.1.0
     validations:
       required: true
@@ -113,7 +113,7 @@ body:
       description: |
         Other mods or the modpack you use (name and version). Performance and shader mods matter too
         (Sodium, Embeddium, Iris, Oculus, ...). Please say whether the bug also happens with only
-        NTM: Space, NTM - Continuum, Golem Core (and Fabric API on Fabric) installed.
+        NTM: Space, NTM - Continuum, GeoCore (and Fabric API on Fabric) installed.
       placeholder: "Modpack X 1.2 / Sodium 0.6.0, JEI 19.21 ... Also happens without them: yes / no / not tested"
 
   - type: textarea

@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ingot_australium_greater",
+    "geospace:ingot_australium_lesser",
+    "geospace:ingot_bk247",
+    "geospace:ingot_cf251",
+    "geospace:ingot_cf252",
+    "geospace:ingot_cm242",
+    "geospace:ingot_cm243",
+    "geospace:ingot_cm244",
+    "geospace:ingot_cm245",
+    "geospace:ingot_cm246",
+    "geospace:ingot_cm247",
+    "geospace:ingot_cm_fuel",
+    "geospace:ingot_cm_mix",
+    "geospace:ingot_cn989",
+    "geospace:ingot_es253",
+    "geospace:ingot_es255",
+    "geospace:ingot_gaas",
+    "geospace:ingot_gallium",
+    "geospace:ingot_hafnium",
+    "geospace:ingot_iridium",
+    "geospace:ingot_magma",
+    "geospace:ingot_menthol",
+    "geospace:ingot_nickel",
+    "geospace:ingot_stainless",
+    "geospace:ingot_zinc"
+  ]
+}

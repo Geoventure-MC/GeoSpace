@@ -1,0 +1,10 @@
+{
+  "type": "geospace:mun",
+  "generator": {
+    "type": "geospace:mun",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "geospace:mun"
+    }
+  }
+}

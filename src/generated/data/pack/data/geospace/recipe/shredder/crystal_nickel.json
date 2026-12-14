@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:crystal_nickel",
+  "output": {
+    "id": "geospace:powder_nickel",
+    "count": 3
+  }
+}

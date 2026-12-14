@@ -1,0 +1,28 @@
+{
+  "type": "geontm:soldering",
+  "output": "geontm:circuit_capacitor_board",
+  "duration": 200,
+  "consumption": 300,
+  "fluid": {
+    "type": "geontm:peroxide",
+    "amount": 500
+  },
+  "toppings": [
+    {
+      "ingredient": "geospace:circuit_capacitor_lanthanium",
+      "count": 3
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": "geontm:circuit_pcb"
+    }
+  ],
+  "solder": [
+    {
+      "material": "lead",
+      "shape": "wire",
+      "count": 3
+    }
+  ]
+}

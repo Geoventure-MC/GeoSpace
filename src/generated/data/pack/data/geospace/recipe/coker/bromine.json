@@ -1,0 +1,10 @@
+{
+  "type": "geontm:coker",
+  "input": "geospace:bromine",
+  "amount": 1000,
+  "output": "geontm:powder_bromine",
+  "byproduct": {
+    "type": "geontm:gas",
+    "amount": 500
+  }
+}

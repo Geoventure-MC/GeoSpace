@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_nosulfuric_dres_nonmetal"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_silicon",
+      "count": 18
+    },
+    "geospace:bedrock_ore_crumbs_dres_nonmetal"
+  ],
+  "order": 638
+}

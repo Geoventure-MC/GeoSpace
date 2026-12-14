@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "geontm:moon_turf",
+    "geospace:duna_sands",
+    "geospace:eve_rock",
+    "geospace:eve_silt",
+    "geospace:ike_regolith",
+    "geospace:ike_stone",
+    "geospace:laythe_silt",
+    "geospace:minmus_smooth",
+    "geospace:moho_regolith",
+    "geospace:rubber_grass",
+    "geospace:rubber_silt",
+    "geospace:vinyl_sand"
+  ]
+}

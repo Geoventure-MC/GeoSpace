@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_roasted_tekto_light"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_solvent_arc_tekto_light",
+    "count": 4
+  },
+  "order": 532
+}

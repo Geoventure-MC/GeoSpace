@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_byproduct_minmus_crystal"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_solvent_arc_minmus_crystal",
+    "count": 2
+  },
+  "order": 199
+}

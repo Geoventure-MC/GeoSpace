@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_niobium",
+    "geospace:ore_niobium_dres",
+    "geospace:ore_niobium_duna",
+    "geospace:ore_niobium_eve",
+    "geospace:ore_niobium_ike",
+    "geospace:ore_niobium_laythe",
+    "geospace:ore_niobium_minmus",
+    "geospace:ore_niobium_moho",
+    "geospace:ore_niobium_mun",
+    "geospace:ore_niobium_tekto"
+  ]
+}

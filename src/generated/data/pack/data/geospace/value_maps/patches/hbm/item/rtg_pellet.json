@@ -1,0 +1,21 @@
+{
+  "values": {
+    "geospace:pellet_rtg_berkelium": {
+      "heat": 20,
+      "lifespan": 9936000000,
+      "decays_to": "geospace:pellet_rtg_depleted_americium"
+    },
+    "geospace:pellet_rtg_cf251": {
+      "heat": 200,
+      "heat_decaying": 600,
+      "lifespan": 120000,
+      "decays_to": "geontm:pellet_rtg_depleted_lead"
+    },
+    "geospace:pellet_rtg_cf252": {
+      "heat": 200,
+      "heat_decaying": 600,
+      "lifespan": 120000,
+      "decays_to": "geontm:pellet_rtg_depleted_lead"
+    }
+  }
+}

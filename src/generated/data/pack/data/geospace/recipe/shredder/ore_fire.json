@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "#geospace:ores/ore_fire",
+  "output": {
+    "id": "geontm:powder_fire",
+    "count": 6
+  }
+}

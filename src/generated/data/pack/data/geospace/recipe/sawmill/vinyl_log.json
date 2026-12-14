@@ -1,0 +1,11 @@
+{
+  "type": "geontm:sawmill",
+  "input": {
+    "ingredient": "geospace:vinyl_log"
+  },
+  "output": {
+    "id": "geospace:vinyl_planks",
+    "count": 6
+  },
+  "order": -2
+}

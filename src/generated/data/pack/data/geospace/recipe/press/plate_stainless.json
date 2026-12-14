@@ -1,0 +1,9 @@
+{
+  "type": "geontm:press",
+  "stamp": "plate",
+  "input": {
+    "ingredient": "#c:ingots/stainless"
+  },
+  "output": "geospace:plate_stainless",
+  "order": 18
+}

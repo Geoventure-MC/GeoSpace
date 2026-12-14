@@ -1,5 +1,5 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -41,24 +41,24 @@ public class DeSpaceBeta5World implements Scenario {
         c.cmd("gamemode creative");
         c.cmd("tp @s 1060 66 1002");
         c.waitTicks(40);
-        Expect.that(c.block(1050, 64, 1000).toString().contains("hbm:ore_uranium"), "the ore stays: " + c.block(1050, 64, 1000));
-        Expect.that(c.block(1051, 64, 1000).toString().contains("hbm:block_steel"), "the steel block stays");
+        Expect.that(c.block(1050, 64, 1000).toString().contains("geontm:ore_uranium"), "the ore stays: " + c.block(1050, 64, 1000));
+        Expect.that(c.block(1051, 64, 1000).toString().contains("geontm:block_steel"), "the steel block stays");
         Expect.that(c.block(1070, 64, 1000).toString().contains("minecraft:air"), "the Create motor is gone from the world");
         Expect.that(c.block(1072, 64, 1000).toString().contains("minecraft:air"), "the desh Create motor is gone from the world");
         String chest = nbt(c, 1060, 64, 1000);
-        Expect.that(chest.contains("\"hbm:unstable_timer\": 42"), "the running fuse keeps its tick count: " + chest);
-        Expect.that(chest.contains("hbm:ingot_steel") && chest.contains("hbm:ore_uranium"), "the DE items stay: " + chest);
+        Expect.that(chest.contains("\"geontm:unstable_timer\": 42"), "the running fuse keeps its tick count: " + chest);
+        Expect.that(chest.contains("geontm:ingot_steel") && chest.contains("geontm:ore_uranium"), "the DE items stay: " + chest);
         Expect.that(!chest.contains("create_motor"), "motor stacks left the chest: " + chest);
 
-        c.cmd("execute in ntmspace:mun run tp @s 8.5 72 8.5");
+        c.cmd("execute in geospace:mun run tp @s 8.5 72 8.5");
         c.waitTicks(60);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "DE: Space's Mun is NTM: Space's");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "DE: Space's Mun is NTM: Space's");
         String mun = nbt(c, 8, 70, 8);
-        Expect.that(mun.contains("\"hbm:unstable_timer\": 42"), "the Mun's chest moved with its fuse: " + mun);
+        Expect.that(mun.contains("\"geontm:unstable_timer\": 42"), "the Mun's chest moved with its fuse: " + mun);
         Expect.that(!mun.contains("create_motor"), "its stacks converted: " + mun);
 
-        String leftovers = gunzipped(world.resolve("data/hbm_de_leftovers.dat"));
-        for (String parked : List.of("hbm:create_motor", "hbm:create_motor_desh"))
+        String leftovers = gunzipped(world.resolve("data/geontm_de_leftovers.dat"));
+        for (String parked : List.of("geontm:create_motor", "geontm:create_motor_desh"))
             Expect.that(leftovers.contains(parked), parked + " is parked, not deleted");
         c.cmd("execute in minecraft:overworld run tp @s 0 -50 0");
         c.leaveWorld(60000);

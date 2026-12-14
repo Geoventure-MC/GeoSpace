@@ -1,0 +1,37 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.bloodfuel",
+  "input_fluids": [
+    {
+      "type": "geospace:ammonia",
+      "amount": 350
+    },
+    {
+      "type": "geontm:blood",
+      "amount": 800
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:bloodgas",
+      "amount": 1000
+    }
+  ],
+  "duration": 250,
+  "power": 1000,
+  "icon": {
+    "id": "geontm:canister_full",
+    "item_data": {
+      "fluid": "geospace:bloodgas",
+      "fluid_amount": 1000
+    }
+  },
+  "custom_localization": true,
+  "order": 105,
+  "requires": [
+    "!enable_528_pressurized"
+  ],
+  "geocore:requires": [
+    "!enable_528_pressurized"
+  ]
+}

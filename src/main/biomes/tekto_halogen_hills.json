@@ -7,7 +7,7 @@
   "carvers": [],
   "downfall": 0.5,
   "effects": {},
-  "features": [[], [], [], [], [], [], [], [], [], ["ntmspace:tekto/rubber_plants"]],
+  "features": [[], [], [], [], [], [], [], [], [], ["geospace:tekto/rubber_plants"]],
   "has_precipitation": true,
   "spawn_costs": {},
   "spawners": {

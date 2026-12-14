@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:mineral_dust"
+  },
+  "acid": {
+    "type": "geontm:peroxide",
+    "amount": 500
+  },
+  "output": "geospace:mineral_fragment_peroxide",
+  "duration": 300,
+  "order": 93
+}

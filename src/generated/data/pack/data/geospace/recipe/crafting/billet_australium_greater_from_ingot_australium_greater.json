@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geospace:ingot_australium_greater"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "geontm:billet_australium_greater",
+    "count": 3
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.exastro",
+  "input_items": [
+    {
+      "ingredient": "geospace:item_expensive_avionics",
+      "count": 2
+    },
+    {
+      "ingredient": "geontm:circuit_controller_advanced"
+    },
+    {
+      "ingredient": "geospace:circuit_molychip",
+      "count": 32
+    },
+    {
+      "ingredient": "geospace:circuit_gaschip",
+      "count": 16
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:argon",
+      "amount": 1000
+    }
+  ],
+  "output_items": [
+    "geospace:item_expensive_astro"
+  ],
+  "duration": 2000,
+  "power": 100000,
+  "order": 6404,
+  "requires": [
+    "!enable_528"
+  ],
+  "geocore:requires": [
+    "!enable_528"
+  ]
+}

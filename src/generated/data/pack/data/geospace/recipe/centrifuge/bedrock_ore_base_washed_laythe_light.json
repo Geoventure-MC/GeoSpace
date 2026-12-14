@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_laythe_light"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_laythe_light",
+    "geospace:bedrock_ore_primary_laythe_light",
+    "minecraft:gravel"
+  ],
+  "order": 812
+}

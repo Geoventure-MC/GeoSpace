@@ -1,0 +1,18 @@
+{
+  "type": "geontm:electrolyser_metal",
+  "input": "geospace:bedrock_ore_crumbs_dres_crystal",
+  "molten": [
+    {
+      "material": "slag",
+      "amount": 144
+    }
+  ],
+  "byproducts": [
+    {
+      "id": "geontm:bedrock_ore_fragment_diamond",
+      "count": 36
+    }
+  ],
+  "duration": 20,
+  "order": 99
+}

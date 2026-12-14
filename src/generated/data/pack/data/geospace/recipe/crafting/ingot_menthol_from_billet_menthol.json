@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:billet_menthol",
+    "geospace:billet_menthol",
+    "geospace:billet_menthol"
+  ],
+  "result": {
+    "id": "geospace:ingot_menthol",
+    "count": 2
+  }
+}

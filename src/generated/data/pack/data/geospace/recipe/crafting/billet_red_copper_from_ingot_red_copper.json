@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geontm:ingot_red_copper"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "geospace:billet_red_copper",
+    "count": 3
+  }
+}

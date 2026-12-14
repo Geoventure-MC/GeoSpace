@@ -1,0 +1,22 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:crystal_zinc"
+  },
+  "outputs": [
+    {
+      "id": "geospace:powder_zinc",
+      "count": 2
+    },
+    {
+      "id": "geospace:powder_zinc",
+      "count": 2
+    },
+    {
+      "id": "geontm:sulfur",
+      "count": 2
+    },
+    "geontm:powder_aluminium"
+  ],
+  "order": 179
+}

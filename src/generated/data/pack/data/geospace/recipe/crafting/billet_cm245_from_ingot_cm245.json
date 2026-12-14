@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geospace:ingot_cm245"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "geospace:billet_cm245",
+    "count": 3
+  }
+}

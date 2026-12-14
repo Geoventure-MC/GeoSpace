@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "geospace:meteor_dungeon_duna",
+      "weight": 1
+    },
+    {
+      "structure": "geospace:duna_comms",
+      "weight": 6
+    }
+  ],
+  "placement": {
+    "type": "geontm:config_spread",
+    "salt": 996583980,
+    "key": "ntm"
+  }
+}

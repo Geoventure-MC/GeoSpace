@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "geontm:safe",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "minecraft:container",
+                "minecraft:custom_data",
+                "minecraft:custom_name"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "geontm:blocks/safe"
+}

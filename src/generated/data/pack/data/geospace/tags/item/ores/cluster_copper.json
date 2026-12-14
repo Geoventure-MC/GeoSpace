@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:cluster_copper",
+    "geospace:cluster_copper_dres",
+    "geospace:cluster_copper_duna",
+    "geospace:cluster_copper_eve",
+    "geospace:cluster_copper_ike",
+    "geospace:cluster_copper_laythe",
+    "geospace:cluster_copper_minmus",
+    "geospace:cluster_copper_moho",
+    "geospace:cluster_copper_mun",
+    "geospace:cluster_copper_tekto"
+  ]
+}

@@ -1,4 +1,4 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * hbm-space's mobs on their planets (History §19fb-mobs), on a real client:
@@ -9,7 +9,7 @@ import dev.golem.harness.api.*;
  *       scuttlecrab and flesh creeper on Laythe; the tankbot and the war behemoth on Thatmo;</li>
  *   <li>positive signals: every mob reaches the client alive (the client's own entity list, so its renderer was bound
  *       and did not take the render thread down), and the log since the mark has no failed texture or OBJ load for
- *       {@code ntmspace:textures/entity} / {@code ntmspace:models/mobs} and no exception naming ntmspace or golem;</li>
+ *       {@code geospace:textures/entity} / {@code geospace:models/mobs} and no exception naming ntmspace or golem;</li>
  *   <li>screenshots, front lit (noon, light blocks beside the mob, GUI hidden), close enough to fill the frame:
  *       {@code mob-<entity id>}. A human checks each for the 1.7 look (no magenta-black missing texture, no missing
  *       parts, skins: moon_cow, scutterfish, robtex, wm_*, bfa_body, ufo_siege_*, the multi-skin families).</li>
@@ -47,24 +47,24 @@ public final class SpaceMobs implements Scenario {
         StringBuilder missing = new StringBuilder();
 
         body(c, "mun", missing,
-                new Mob("ntmspace:entity_moon_cow", 4),
-                new Mob("ntmspace:entity_meme_ufo", 4),
-                new Mob("ntmspace:entity_ntm_bfa", 14));
+                new Mob("geospace:entity_moon_cow", 4),
+                new Mob("geospace:entity_meme_ufo", 4),
+                new Mob("geospace:entity_ntm_bfa", 14));
         body(c, "laythe", missing,
-                new Mob("ntmspace:entity_scutterfish", 6),
-                new Mob("ntmspace:entity_scrapfish", 6),
-                new Mob("ntmspace:entity_siftereel", 6),
-                new Mob("ntmspace:entity_depthsquid", 4),
-                new Mob("ntmspace:entity_scuttlecrab", 4),
-                new Mob("ntmspace:entity_mob_flesh_creeper", 4));
+                new Mob("geospace:entity_scutterfish", 6),
+                new Mob("geospace:entity_scrapfish", 6),
+                new Mob("geospace:entity_siftereel", 6),
+                new Mob("geospace:entity_depthsquid", 4),
+                new Mob("geospace:entity_scuttlecrab", 4),
+                new Mob("geospace:entity_mob_flesh_creeper", 4));
         body(c, "thatmo", missing,
-                new Mob("ntmspace:entity_tankbot", 8),
-                new Mob("ntmspace:entity_war_behemoth", 14));
+                new Mob("geospace:entity_tankbot", 8),
+                new Mob("geospace:entity_war_behemoth", 14));
 
         c.setOption("hide_gui", "false");
         Expect.that(missing.length() == 0, "every mob must reach the client alive:" + missing);
-        Expect.that(c.logSinceMark("(?i)(fail|missing|unable).*ntmspace:(textures/entity|models/mobs)").isEmpty(),
-                "no failed mob texture or OBJ load: " + c.logSinceMark("(?i)ntmspace:(textures/entity|models/mobs)"));
+        Expect.that(c.logSinceMark("(?i)(fail|missing|unable).*geospace:(textures/entity|models/mobs)").isEmpty(),
+                "no failed mob texture or OBJ load: " + c.logSinceMark("(?i)geospace:(textures/entity|models/mobs)"));
         Expect.logCleanSinceMark(c, "(?i)(exception|error).*(ntmspace|golem)");
     }
 

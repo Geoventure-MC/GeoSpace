@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "geontm:ingot_cobalt",
+    "I": "#c:plates_cast/tcalloy",
+    "D": "geospace:billet_gaas",
+    "C": "geontm:det_nuke"
+  },
+  "pattern": [
+    "PIP",
+    "DCD",
+    "PIP"
+  ],
+  "result": {
+    "id": "geospace:det_salt"
+  }
+}

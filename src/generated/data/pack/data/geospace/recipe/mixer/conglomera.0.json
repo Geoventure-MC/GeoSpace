@@ -1,0 +1,23 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.conglomera.0",
+  "input_items": [
+    {
+      "ingredient": "geospace:stone_resource_conglomerate"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:aqueous_nickel",
+      "amount": 250
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:conglomera",
+      "amount": 1000
+    }
+  ],
+  "duration": 70,
+  "order": 47
+}

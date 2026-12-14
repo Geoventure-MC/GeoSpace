@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_ike_light"
+  },
+  "molten_outputs": [
+    {
+      "material": "sodium",
+      "amount": 72
+    }
+  ],
+  "order": 439
+}

@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_dres_crystal"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_diamond",
+      "count": 18
+    }
+  ],
+  "order": 652
+}

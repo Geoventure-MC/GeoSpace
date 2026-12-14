@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": "geontm:glass_quartz",
+    "D": "#c:ingots/dineutronium",
+    "B": "geontm:egg_balefire",
+    "S": "geontm:powder_spark_mix",
+    "Z": "#c:dusts/zinc"
+  },
+  "pattern": [
+    "QDQ",
+    "SBZ",
+    "QDQ"
+  ],
+  "result": {
+    "id": "geontm:laser_crystal_dnt"
+  }
+}

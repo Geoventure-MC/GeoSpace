@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_tekto_crystal"
+  },
+  "acid": {
+    "type": "geontm:sulfuric_acid",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_sulfuric_tekto_crystal",
+  "duration": 200,
+  "order": 1859
+}

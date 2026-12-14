@@ -1,0 +1,10 @@
+{
+  "type": "geontm:material_distribution",
+  "input": "geontm:ring_starmetal",
+  "materials": [
+    {
+      "material": "starmetal",
+      "amount": 288
+    }
+  ]
+}

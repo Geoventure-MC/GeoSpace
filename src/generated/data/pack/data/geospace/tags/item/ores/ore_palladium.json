@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_palladium",
+    "geospace:ore_palladium_dres",
+    "geospace:ore_palladium_duna",
+    "geospace:ore_palladium_eve",
+    "geospace:ore_palladium_ike",
+    "geospace:ore_palladium_laythe",
+    "geospace:ore_palladium_minmus",
+    "geospace:ore_palladium_moho",
+    "geospace:ore_palladium_mun",
+    "geospace:ore_palladium_tekto"
+  ]
+}

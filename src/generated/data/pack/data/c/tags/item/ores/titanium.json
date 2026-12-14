@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:cluster_titanium",
+    "geospace:cluster_titanium_dres",
+    "geospace:cluster_titanium_duna",
+    "geospace:cluster_titanium_eve",
+    "geospace:cluster_titanium_ike",
+    "geospace:cluster_titanium_laythe",
+    "geospace:cluster_titanium_minmus",
+    "geospace:cluster_titanium_moho",
+    "geospace:cluster_titanium_mun",
+    "geospace:cluster_titanium_tekto",
+    "geospace:ore_titanium",
+    "geospace:ore_titanium_dres",
+    "geospace:ore_titanium_duna",
+    "geospace:ore_titanium_eve",
+    "geospace:ore_titanium_ike",
+    "geospace:ore_titanium_laythe",
+    "geospace:ore_titanium_minmus",
+    "geospace:ore_titanium_moho",
+    "geospace:ore_titanium_mun",
+    "geospace:ore_titanium_tekto"
+  ]
+}

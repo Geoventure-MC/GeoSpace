@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/cm_fuel",
+    "geospace:ingot_cm_fuel"
+  ]
+}

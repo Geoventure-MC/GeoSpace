@@ -1,0 +1,10 @@
+{
+  "type": "geontm:material_distribution",
+  "input": "geospace:blade_syngas",
+  "materials": [
+    {
+      "material": "stainless",
+      "amount": 216
+    }
+  ]
+}

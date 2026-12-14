@@ -1,0 +1,12 @@
+{
+  "type": "geontm:fraction",
+  "input": "geospace:halolight",
+  "left": {
+    "type": "geontm:phosgene",
+    "amount": 35
+  },
+  "right": {
+    "type": "geospace:chloroethane",
+    "amount": 75
+  }
+}

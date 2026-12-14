@@ -1,0 +1,25 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_rad_laythe_light"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_primary_norad_laythe_light",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_sulfuric_byproduct_laythe_light",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_solvent_byproduct_laythe_light",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_rad_byproduct_laythe_light",
+      "count": 2
+    }
+  ],
+  "order": 815
+}

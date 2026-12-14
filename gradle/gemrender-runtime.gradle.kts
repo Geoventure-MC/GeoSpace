@@ -1,5 +1,5 @@
 if (providers.gradleProperty("gemrender.run").orNull != "false") {
-    apply(from = rootProject.file("../Golem-Core/gradle/mod/gemrender-local.gradle.kts"))
+    apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/gemrender-local.gradle.kts"))
     repositories {
         exclusiveContent {
             forRepository { maven("https://cursemaven.com") { name = "CurseMaven" } }
@@ -10,8 +10,8 @@ if (providers.gradleProperty("gemrender.run").orNull != "false") {
             content { includeGroup("dev.engine-room.flywheel") }
         }
     }
-    val runtimeConfiguration = extra["golem.build.gemrender.runtimeConfiguration"] as String
-    val gemRender = extra.properties["golem.gemrender.local"]
+    val runtimeConfiguration = extra["geocore.build.gemrender.runtimeConfiguration"] as String
+    val gemRender = extra.properties["geocore.gemrender.local"]
         ?: "curse.maven:gemrender-1735539:${property("deps.gemrender")}"
     dependencies.add(runtimeConfiguration, gemRender)
     val flywheel = (findProperty("deps.gemrender_flywheel") as String?)?.takeIf { it.isNotBlank() }

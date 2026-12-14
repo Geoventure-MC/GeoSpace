@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_plutonium",
+    "geospace:ore_schrabidium"
+  ]
+}

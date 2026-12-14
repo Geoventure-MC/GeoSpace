@@ -1,0 +1,13 @@
+{
+  "structures": [
+    {
+      "structure": "geospace:meteor_dungeon_tekto",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "geontm:config_spread",
+    "salt": 996583972,
+    "key": "ntm"
+  }
+}

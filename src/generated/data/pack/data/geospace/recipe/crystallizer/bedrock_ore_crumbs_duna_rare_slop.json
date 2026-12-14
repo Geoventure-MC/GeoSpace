@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_crumbs_duna_rare",
+    "count": 64
+  },
+  "acid": {
+    "type": "geontm:slop",
+    "amount": 1000
+  },
+  "output": "geospace:bedrock_ore_base_washed_duna_rare",
+  "duration": 200,
+  "order": 840
+}

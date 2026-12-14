@@ -1,0 +1,22 @@
+{
+  "type": "geontm:vacuum_distill",
+  "input": "geospace:tcrude",
+  "outputs": [
+    {
+      "type": "geospace:halolight",
+      "amount": 40
+    },
+    {
+      "type": "geospace:chloromethane",
+      "amount": 25
+    },
+    {
+      "type": "geospace:hcl",
+      "amount": 20
+    },
+    {
+      "type": "geospace:hgas",
+      "amount": 15
+    }
+  ]
+}

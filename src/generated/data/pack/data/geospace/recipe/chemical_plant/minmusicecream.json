@@ -1,0 +1,33 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.minmusicecream",
+  "input_items": [
+    {
+      "ingredient": "#c:foods/butter",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:minmus_smooth",
+      "count": 2
+    },
+    {
+      "ingredient": "geospace:minmus_stone",
+      "count": 2
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:cream",
+      "amount": 1000
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geospace:min_cream",
+      "count": 4
+    }
+  ],
+  "duration": 150,
+  "power": 100,
+  "order": 112
+}

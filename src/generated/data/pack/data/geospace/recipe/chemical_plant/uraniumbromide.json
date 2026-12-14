@@ -1,0 +1,36 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.uraniumbromide",
+  "input_items": [
+    {
+      "ingredient": "#c:billets/u235"
+    },
+    {
+      "ingredient": "geontm:powder_bromine"
+    },
+    {
+      "ingredient": "#c:ingots/asbestos"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:hydrogen",
+      "amount": 4000
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:uranium_bromide",
+      "amount": 4000
+    }
+  ],
+  "duration": 200,
+  "power": 1000,
+  "icon": {
+    "id": "geontm:fluid_icon",
+    "item_data": {
+      "fluid": "geospace:uranium_bromide"
+    }
+  },
+  "order": 101
+}

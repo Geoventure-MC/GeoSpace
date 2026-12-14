@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_thorium",
+    "geospace:ore_thorium_dres",
+    "geospace:ore_thorium_duna",
+    "geospace:ore_thorium_eve",
+    "geospace:ore_thorium_ike",
+    "geospace:ore_thorium_laythe",
+    "geospace:ore_thorium_minmus",
+    "geospace:ore_thorium_moho",
+    "geospace:ore_thorium_mun",
+    "geospace:ore_thorium_tekto"
+  ]
+}

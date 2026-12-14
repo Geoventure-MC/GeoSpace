@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geospace:ingot_australium_lesser"
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "id": "geontm:nugget_australium_lesser",
+    "count": 9
+  }
+}

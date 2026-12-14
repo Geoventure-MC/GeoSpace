@@ -1,11 +1,11 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * GitHub issue 116: with Particle Rain in the client's mods folder (set {@code GH116_WITH_MOD=true} for the harness)
- * Space leaves the overworld's weather to vanilla's method, which that mod hooks: Golem draws no quads there. Without it
+ * Space leaves the overworld's weather to vanilla's method, which that mod hooks: GeoCore draws no quads there. Without it
  * Space draws 1.7's rain. Eve keeps Space's weather either way.
  */
 public final class Gh116ParticleRain implements Scenario {
@@ -29,9 +29,9 @@ public final class Gh116ParticleRain implements Scenario {
                 + second.get("weather_custom") + ", " + drawn + " quads in 40 ticks");
         c.screenshot(withMod ? "overworld-rain-particlerain" : "overworld-rain-space");
         Expect.that(second.get("weather_custom").getAsBoolean() != withMod, "overworld weather owner: " + second);
-        Expect.that(withMod ? drawn == 0 : drawn > 0, "Golem drew " + drawn + " quads in the overworld");
+        Expect.that(withMod ? drawn == 0 : drawn > 0, "GeoCore drew " + drawn + " quads in the overworld");
 
-        c.cmd("execute in ntmspace:eve run tp @s 0 200 0");
+        c.cmd("execute in geospace:eve run tp @s 0 200 0");
         c.waitTicks(100);
         JsonObject eve = sky(c);
         System.out.println("[Gh116] " + c.node() + " body after tp: " + eve.get("body") + " custom " + eve.get("weather_custom"));
@@ -42,6 +42,6 @@ public final class Gh116ParticleRain implements Scenario {
     }
 
     private static JsonObject sky(Client c) {
-        return c.query("ntmspace_sky_shaders", new JsonObject());
+        return c.query("geospace_sky_shaders", new JsonObject());
     }
 }

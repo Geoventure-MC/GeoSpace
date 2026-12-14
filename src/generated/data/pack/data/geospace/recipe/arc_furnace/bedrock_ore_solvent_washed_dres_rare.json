@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_dres_rare"
+  },
+  "molten_outputs": [
+    {
+      "material": "niobium",
+      "amount": 144
+    }
+  ],
+  "order": 341
+}

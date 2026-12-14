@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "#c:plates/iron",
+    "G": "minecraft:iron_bars",
+    "C": "geontm:tank_steel",
+    "D": "minecraft:dispenser"
+  },
+  "pattern": [
+    "IGI",
+    "ICI",
+    "IDI"
+  ],
+  "result": {
+    "id": "geospace:air_vent"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_byproduct_eve_schrabidic"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_rad_arc_eve_schrabidic",
+    "count": 2
+  },
+  "order": 416
+}

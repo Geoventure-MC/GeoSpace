@@ -1,0 +1,22 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:crystal_niobium"
+  },
+  "outputs": [
+    {
+      "id": "geontm:powder_niobium",
+      "count": 2
+    },
+    {
+      "id": "geontm:powder_niobium",
+      "count": 2
+    },
+    {
+      "id": "geontm:powder_iron",
+      "count": 2
+    },
+    "geospace:nugget_hafnium"
+  ],
+  "order": 179
+}

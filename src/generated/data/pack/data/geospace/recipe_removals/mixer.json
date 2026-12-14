@@ -1,0 +1,7 @@
+{
+  "recipes": [
+    "geontm:mixer/nitric_acid.0",
+    "geontm:mixer/oxyhydrogen.0",
+    "geontm:mixer/oxyhydrogen.1"
+  ]
+}

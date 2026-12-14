@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 6.0,
+  "ingredient": "#geospace:ores/ore_uranium",
+  "result": {
+    "id": "geontm:ingot_uranium"
+  }
+}

@@ -17,7 +17,7 @@
     "misc": [],
     "monster": [
       {
-        "type": "ntmspace:entity_mob_flesh_creeper",
+        "type": "geospace:entity_mob_flesh_creeper",
         "weight": 10,
         "minCount": 4,
         "maxCount": 4
@@ -27,13 +27,13 @@
     "water_ambient": [],
     "water_creature": [
       {
-        "type": "ntmspace:entity_scutterfish",
+        "type": "geospace:entity_scutterfish",
         "weight": 10,
         "minCount": 4,
         "maxCount": 4
       },
       {
-        "type": "ntmspace:entity_siftereel",
+        "type": "geospace:entity_siftereel",
         "weight": 10,
         "minCount": 1,
         "maxCount": 3

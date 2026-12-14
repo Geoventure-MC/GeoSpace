@@ -1,0 +1,60 @@
+{
+  "values": {
+    "geospace:hydrazine": {
+      "canister": "#31517D"
+    },
+    "geospace:bloodgas": {
+      "canister": "#591000"
+    },
+    "geospace:earthair": {
+      "gas_bottle": "#C3BEE8",
+      "gas_label": "#FFFFFF"
+    },
+    "geospace:neon": {
+      "gas_bottle": "#F1F600",
+      "gas_label": "#303030"
+    },
+    "geospace:argon": {
+      "gas_bottle": "#FD70D0",
+      "gas_label": "#303030"
+    },
+    "geospace:krypton": {
+      "gas_bottle": "#9AC6E6",
+      "gas_label": "#303030"
+    },
+    "geospace:eveair": {
+      "gas_bottle": "#8C21FF",
+      "gas_label": "#FFFFFF"
+    },
+    "geospace:tektoair": {
+      "gas_bottle": "#388C69",
+      "gas_label": "#303030"
+    },
+    "geospace:elbowgrease": {
+      "canister": "#CBC433"
+    },
+    "geospace:nmasstetranol": {
+      "canister": "#F1DB0F"
+    },
+    "geospace:joolgas": {
+      "gas_bottle": "#78B878",
+      "gas_label": "#FF8400"
+    },
+    "geospace:sarnusgas": {
+      "gas_bottle": "#B56847",
+      "gas_label": "#FF8400"
+    },
+    "geospace:ugas": {
+      "gas_bottle": "#5099BF",
+      "gas_label": "#FF8400"
+    },
+    "geospace:ngas": {
+      "gas_bottle": "#BE92E0",
+      "gas_label": "#FF8400"
+    },
+    "geospace:dunaair": {
+      "gas_bottle": "#CF5B34",
+      "gas_label": "#FFFFFF"
+    }
+  }
+}

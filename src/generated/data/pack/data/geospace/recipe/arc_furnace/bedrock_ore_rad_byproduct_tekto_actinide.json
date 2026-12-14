@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_byproduct_tekto_actinide"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_rad_arc_tekto_actinide",
+    "count": 2
+  },
+  "order": 565
+}

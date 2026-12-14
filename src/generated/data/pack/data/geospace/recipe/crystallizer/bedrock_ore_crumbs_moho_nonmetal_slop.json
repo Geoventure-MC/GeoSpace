@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_crumbs_moho_nonmetal",
+    "count": 64
+  },
+  "acid": {
+    "type": "geontm:slop",
+    "amount": 1000
+  },
+  "output": "geospace:bedrock_ore_base_washed_moho_nonmetal",
+  "duration": 200,
+  "order": 1072
+}

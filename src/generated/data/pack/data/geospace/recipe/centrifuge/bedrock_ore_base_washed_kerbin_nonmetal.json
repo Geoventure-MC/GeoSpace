@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_kerbin_nonmetal"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_kerbin_nonmetal",
+    "geospace:bedrock_ore_primary_kerbin_nonmetal",
+    "minecraft:gravel"
+  ],
+  "order": 212
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_aluminium",
+    "geospace:ore_aluminium_dres",
+    "geospace:ore_aluminium_duna",
+    "geospace:ore_aluminium_eve",
+    "geospace:ore_aluminium_ike",
+    "geospace:ore_aluminium_laythe",
+    "geospace:ore_aluminium_minmus",
+    "geospace:ore_aluminium_moho",
+    "geospace:ore_aluminium_mun",
+    "geospace:ore_aluminium_tekto"
+  ]
+}

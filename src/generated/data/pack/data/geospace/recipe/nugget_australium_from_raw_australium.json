@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2.5,
+  "ingredient": "geospace:raw_australium",
+  "result": {
+    "id": "geontm:nugget_australium"
+  }
+}

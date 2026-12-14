@@ -1,0 +1,21 @@
+{
+  "type": "geontm:legacy_ore",
+  "config": {
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "minecraft:stone"
+        },
+        "state": {
+          "Name": "geospace:ore_zinc",
+          "Properties": {
+            "body": "kerbin"
+          }
+        }
+      }
+    ],
+    "size": 6,
+    "discard_chance_on_air_exposure": 0.0
+  }
+}

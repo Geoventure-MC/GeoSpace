@@ -1,0 +1,23 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.radiosolvent.1",
+  "input_items": [
+    {
+      "ingredient": "geospace:geysir_chloric"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:reformgas",
+      "amount": 500
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:radiosolvent",
+      "amount": 5000
+    }
+  ],
+  "duration": 20,
+  "order": 21
+}

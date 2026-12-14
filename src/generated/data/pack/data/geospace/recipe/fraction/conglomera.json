@@ -1,0 +1,12 @@
+{
+  "type": "geontm:fraction",
+  "input": "geospace:conglomera",
+  "left": {
+    "type": "geospace:brine",
+    "amount": 25
+  },
+  "right": {
+    "type": "geospace:aqueous_nickel",
+    "amount": 75
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:crop_coffee",
+    "geospace:crop_mint",
+    "geospace:crop_paraffin",
+    "geospace:crop_strawberry",
+    "geospace:crop_tea"
+  ]
+}

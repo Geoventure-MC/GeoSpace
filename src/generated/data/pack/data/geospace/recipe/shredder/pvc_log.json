@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:pvc_log",
+  "output": {
+    "id": "geospace:powder_pvc",
+    "count": 4
+  }
+}

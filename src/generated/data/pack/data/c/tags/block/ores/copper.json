@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:cluster_copper",
+    "geospace:ore_copper"
+  ]
+}

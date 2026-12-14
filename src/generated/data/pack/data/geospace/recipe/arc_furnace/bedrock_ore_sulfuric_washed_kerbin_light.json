@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_washed_kerbin_light"
+  },
+  "molten_outputs": [
+    {
+      "material": "copper",
+      "amount": 216
+    }
+  ],
+  "order": 87
+}

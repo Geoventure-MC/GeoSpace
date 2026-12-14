@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": "geontm:glass_quartz",
+    "G": "#c:ingots/gaas",
+    "C": "geontm:crystal_iron",
+    "S": "geontm:egg_balefire_shard"
+  },
+  "pattern": [
+    "QGQ",
+    "CSC",
+    "QGQ"
+  ],
+  "result": {
+    "id": "geospace:laser_crystal_iron"
+  }
+}

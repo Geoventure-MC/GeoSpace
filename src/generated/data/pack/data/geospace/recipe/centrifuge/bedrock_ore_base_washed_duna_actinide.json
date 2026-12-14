@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_duna_actinide"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_duna_actinide",
+    "geospace:bedrock_ore_primary_duna_actinide",
+    "minecraft:gravel"
+  ],
+  "order": 437
+}

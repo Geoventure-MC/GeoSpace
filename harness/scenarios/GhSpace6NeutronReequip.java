@@ -1,7 +1,7 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Scenario;
 
 import java.util.List;
 import java.util.regex.Matcher;
@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 /**
  * NTM: Space issue 6: a held item soaking up neutrons replayed the re-equip animation at every dose. A po210be billet
  * in the hotbar irradiates the inventory; the held iron ingot's activation must grow while the hand stays raised
- * (the raise is read every tick through {@code hbm_gapsc}). A hot meteorite ingot, which cools every tick, must stay
+ * (the raise is read every tick through {@code geontm_gapsc}). A hot meteorite ingot, which cools every tick, must stay
  * raised too. Switching to another item must still lower and raise the hand.
  */
 public final class GhSpace6NeutronReequip implements Scenario {
@@ -28,7 +28,7 @@ public final class GhSpace6NeutronReequip implements Scenario {
         c.cmd("ntmspace neutron on");
         c.cmd("item replace entity @s hotbar.0 with minecraft:iron_ingot");
         c.cmd("item replace entity @s hotbar.1 with minecraft:gold_ingot");
-        c.cmd("item replace entity @s hotbar.8 with hbm:billet_po210be 1");
+        c.cmd("item replace entity @s hotbar.8 with geontm:billet_po210be 1");
         c.hotbar(1);
         c.waitTicks(40);
 
@@ -41,7 +41,7 @@ public final class GhSpace6NeutronReequip implements Scenario {
         Expect.that(steady > 0.95F, "the hand stays raised while only the dose changes: lowest " + steady);
 
         c.cmd("item replace entity @s hotbar.8 with minecraft:air");
-        String hot = c.node().startsWith("1.20.1") ? "hbm:ingot_meteorite{\"hbm:heat\":100}" : "hbm:ingot_meteorite[hbm:heat=100]";
+        String hot = c.node().startsWith("1.20.1") ? "geontm:ingot_meteorite{\"geontm:heat\":100}" : "geontm:ingot_meteorite[geontm:heat=100]";
         c.cmd("item replace entity @s hotbar.2 with " + hot);
         c.hotbar(3);
         c.waitTicks(30);
@@ -66,7 +66,7 @@ public final class GhSpace6NeutronReequip implements Scenario {
     private static float lowestRaise(Client c, int ticks) {
         float lowest = 1F;
         for (int i = 0; i < ticks; i++) {
-            JsonObject q = c.query("hbm_gapsc", new JsonObject());
+            JsonObject q = c.query("geontm_gapsc", new JsonObject());
             lowest = Math.min(lowest, Math.min(q.get("equip").getAsFloat(), q.get("equip_prev").getAsFloat()));
             c.waitTicks(1);
         }

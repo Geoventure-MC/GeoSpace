@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_niter",
+    "geospace:ore_niter_dres",
+    "geospace:ore_niter_duna",
+    "geospace:ore_niter_eve",
+    "geospace:ore_niter_ike",
+    "geospace:ore_niter_laythe",
+    "geospace:ore_niter_minmus",
+    "geospace:ore_niter_moho",
+    "geospace:ore_niter_mun",
+    "geospace:ore_niter_tekto"
+  ]
+}

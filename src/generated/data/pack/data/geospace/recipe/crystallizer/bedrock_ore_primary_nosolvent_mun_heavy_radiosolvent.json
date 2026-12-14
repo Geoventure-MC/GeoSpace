@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_nosolvent_mun_heavy"
+  },
+  "acid": {
+    "type": "geontm:radiosolvent",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_rad_mun_heavy",
+  "duration": 200,
+  "order": 503
+}

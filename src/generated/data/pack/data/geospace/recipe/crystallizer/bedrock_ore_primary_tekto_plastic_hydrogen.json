@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_tekto_plastic"
+  },
+  "acid": {
+    "type": "geontm:hydrogen",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_first_tekto_plastic",
+  "duration": 200,
+  "order": 1905
+}

@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_duna_crystal"
+  },
+  "acid": {
+    "type": "geontm:sulfuric_acid",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_sulfuric_duna_crystal",
+  "duration": 200,
+  "order": 901
+}

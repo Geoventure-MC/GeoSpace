@@ -1,0 +1,52 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.airscrubber",
+  "input_items": [
+    {
+      "ingredient": "#c:plates/stainless",
+      "count": 6
+    },
+    {
+      "ingredient": "#c:dusts/calcium",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:dusts/lithium",
+      "count": 12
+    },
+    {
+      "ingredient": "geontm:motor"
+    },
+    {
+      "ingredient": "geontm:turbine_titanium"
+    }
+  ],
+  "output_items": [
+    "geospace:air_scrubber"
+  ],
+  "duration": 200,
+  "power": 100,
+  "order": 90886,
+  "input_items_expensive": [
+    {
+      "ingredient": "geospace:item_expensive_stainless_beam"
+    },
+    {
+      "ingredient": "#c:dusts/calcium",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:dusts/lithium",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:motor"
+    },
+    {
+      "ingredient": "geontm:turbine_titanium"
+    }
+  ],
+  "blueprint_pools_528": [
+    "528.stainless"
+  ]
+}

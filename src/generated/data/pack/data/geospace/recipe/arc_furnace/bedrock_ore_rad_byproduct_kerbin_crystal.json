@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_byproduct_kerbin_crystal"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_rad_arc_kerbin_crystal",
+    "count": 2
+  },
+  "order": 110
+}

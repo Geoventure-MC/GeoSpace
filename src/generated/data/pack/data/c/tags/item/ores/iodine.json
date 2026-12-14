@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_iodine",
+    "geospace:ore_iodine_dres",
+    "geospace:ore_iodine_duna",
+    "geospace:ore_iodine_eve",
+    "geospace:ore_iodine_ike",
+    "geospace:ore_iodine_laythe",
+    "geospace:ore_iodine_minmus",
+    "geospace:ore_iodine_moho",
+    "geospace:ore_iodine_mun",
+    "geospace:ore_iodine_tekto"
+  ]
+}

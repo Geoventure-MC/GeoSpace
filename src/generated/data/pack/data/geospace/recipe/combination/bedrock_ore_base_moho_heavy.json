@@ -1,0 +1,12 @@
+{
+  "type": "geontm:combination",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_moho_heavy"
+  },
+  "item_output": "geospace:bedrock_ore_base_roasted_moho_heavy",
+  "fluid_output": {
+    "type": "geontm:vitriol",
+    "amount": 50
+  },
+  "order": 158
+}

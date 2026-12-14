@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_beryllium",
+    "geospace:ore_beryllium_dres",
+    "geospace:ore_beryllium_duna",
+    "geospace:ore_beryllium_eve",
+    "geospace:ore_beryllium_ike",
+    "geospace:ore_beryllium_laythe",
+    "geospace:ore_beryllium_minmus",
+    "geospace:ore_beryllium_moho",
+    "geospace:ore_beryllium_mun",
+    "geospace:ore_beryllium_tekto"
+  ]
+}

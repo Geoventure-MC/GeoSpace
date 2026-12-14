@@ -1,0 +1,11 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_roasted_laythe_nonmetal"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_laythe_nonmetal",
+    "minecraft:gravel"
+  ],
+  "order": 871
+}

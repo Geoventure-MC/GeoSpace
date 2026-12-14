@@ -1,4 +1,4 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 import com.google.gson.JsonObject;
 
 /**
@@ -8,16 +8,16 @@ import com.google.gson.JsonObject;
  * <ul>
  *   <li>listener order: the probe's client listeners (sky modifiers, skyboxes, light map, fog, camera distance, player
  *       pose, capes, look overlay) run after NTM: Space's, in the probe's phase ordered after the default one; the
- *       player pose, humanoid model and lowered-camera lists keep HBM's listener (phase {@code hbm:player}) before the
+ *       player pose, humanoid model and lowered-camera lists keep GEONTM's listener (phase {@code geontm:player}) before the
  *       probe's (these were single slots a second mod replaced);</li>
  *   <li>combined values: the probe's sky colour modifier receives NTM: Space's Mun colour and halves it; the fog is the
  *       nearest of both; the camera distance is chained; NTM: Space's named player keeps NTM: Space's cape while the
  *       local player gets the probe's;</li>
  *   <li>second claims refused: the probe's weather and clouds for the Mun and its item renderer under NTM: Space's name
- *       are start-up errors (Golem {@code Precipitation} / {@code Clouds}, HBM {@code CustomItemRenderers}), and NTM:
+ *       are start-up errors (GeoCore {@code Precipitation} / {@code Clouds}, GEONTM {@code CustomItemRenderers}), and NTM:
  *       Space's Mun weather and clouds stay; the probe's own dimension {@code ntmprobe:probe} has the probe's;</li>
  *   <li>the probe's payload beside NTM: Space's ({@code /ntmprobe ping}), the probe's entity with NTM: Space's renderer,
- *       a placed and broken block reaching the probe's Golem {@code BlockPlaces} / {@code BlockBreaks} listeners;</li>
+ *       a placed and broken block reaching the probe's GeoCore {@code BlockPlaces} / {@code BlockBreaks} listeners;</li>
  *   <li>screenshots: 01-probe-cow, 02-mun-sky, 03-probe-dimension.</li>
  * </ul>
  */
@@ -55,12 +55,12 @@ public final class ProbeCoexistence implements Scenario {
         for (String claim : refused.keySet()) {
             Expect.that(refused.get(claim).getAsBoolean(), "a second registration must be refused: " + claim);
         }
-        Expect.that(q.get("item_renderers").getAsBoolean(), "both addons' hbm:custom_item renderers exist");
+        Expect.that(q.get("item_renderers").getAsBoolean(), "both addons' geontm:custom_item renderers exist");
         Expect.that(q.get("machine_namespaces").getAsBoolean(), "both addons' OBJ machine item namespaces are bound");
         Expect.that(q.get("fog_nearest").getAsBoolean(), "fog: the nearest far distance of both: " + q.get("fog_off") + " / " + q.get("fog_on"));
         Expect.that(q.get("camera_chained").getAsBoolean(), "camera distance chained: " + q.get("camera_off") + " -> " + q.get("camera_on"));
-        Expect.that(!q.get("lower_camera_off").getAsBoolean(), "HBM's lowered camera is off without a glider");
-        Expect.that(q.get("lower_camera_on").getAsBoolean(), "the probe's lowered-camera listener answers beside HBM's");
+        Expect.that(!q.get("lower_camera_off").getAsBoolean(), "GEONTM's lowered camera is off without a glider");
+        Expect.that(q.get("lower_camera_on").getAsBoolean(), "the probe's lowered-camera listener answers beside GEONTM's");
         Expect.equal(q.get("cape_space").getAsString(), q.get("cape_space_with_probe").getAsString(), "NTM: Space's named player's cape with the probe on");
         if (q.get("cape_own_off").getAsString().equals("null")) {
             Expect.that(q.get("cape_own_on").getAsString().contains("creeper"), "the probe's cape where nobody earlier names one: " + q.get("cape_own_on"));
@@ -71,7 +71,7 @@ public final class ProbeCoexistence implements Scenario {
         c.waitTicks(10);
         Expect.equal(42, query(c, new JsonObject()).get("ping").getAsInt(), "the probe's payload reached the client");
 
-        // ---- a placed and broken block reaches the probe's listeners (Golem BlockPlaces / BlockBreaks)
+        // ---- a placed and broken block reaches the probe's listeners (GeoCore BlockPlaces / BlockBreaks)
         c.cmd("item replace entity @s weapon.mainhand with minecraft:lapis_block");
         c.waitTicks(5);
         c.lookAt(2.5, Y + 1.0, 0.5);
@@ -120,8 +120,8 @@ public final class ProbeCoexistence implements Scenario {
 
         // ---- the Mun: NTM: Space's sky colour, chained into the probe's; its weather and clouds kept
         c.cmd("ntmspace tp mun");
-        JsonObject mun = waitForDimension(c, "ntmspace:mun");
-        Expect.equal("ntmspace:mun", mun.get("dimension").getAsString(), "dimension after /ntmspace tp mun");
+        JsonObject mun = waitForDimension(c, "geospace:mun");
+        Expect.equal("geospace:mun", mun.get("dimension").getAsString(), "dimension after /ntmspace tp mun");
         Expect.that(mun.get("sky_chained").getAsBoolean(), "Skies: the probe received NTM: Space's Mun colour " + mun.get("sky_off")
                 + " and halved it: " + mun.get("sky_on"));
         Expect.that(!mun.get("sky_off").getAsString().equals("1.0,1.0,1.0"), "NTM: Space's sky modifier changed the Mun's colour");
@@ -152,7 +152,7 @@ public final class ProbeCoexistence implements Scenario {
         c.waitTicks(100);
         c.screenshot("03-probe-dimension");
         Expect.that(query(c, new JsonObject()).get("cloud_layers_drawn").getAsLong() > own.get("cloud_layers_drawn").getAsLong(),
-                "Golem drew the probe's cloud layer in its dimension");
+                "GeoCore drew the probe's cloud layer in its dimension");
         c.setOption("clouds", cloudsBefore);
         c.setOption("hide_gui", "false");
 

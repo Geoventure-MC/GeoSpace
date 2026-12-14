@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_australium",
+    "geospace:ore_australium_dres",
+    "geospace:ore_australium_duna",
+    "geospace:ore_australium_eve",
+    "geospace:ore_australium_ike",
+    "geospace:ore_australium_laythe",
+    "geospace:ore_australium_minmus",
+    "geospace:ore_australium_moho",
+    "geospace:ore_australium_mun",
+    "geospace:ore_australium_tekto"
+  ]
+}

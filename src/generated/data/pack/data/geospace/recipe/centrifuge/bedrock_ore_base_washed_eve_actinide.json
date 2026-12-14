@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_eve_actinide"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_eve_actinide",
+    "geospace:bedrock_ore_primary_eve_actinide",
+    "minecraft:gravel"
+  ],
+  "order": 707
+}

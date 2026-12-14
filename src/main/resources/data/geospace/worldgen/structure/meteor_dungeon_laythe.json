@@ -1,0 +1,14 @@
+{
+  "type": "geospace:body_nbt",
+  "biomes": [
+    "geospace:laythe_islands",
+    "geospace:laythe_ocean",
+    "geospace:laythe_polar",
+    "geospace:laythe_coast"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn": "meteor_dungeon",
+  "body": "laythe"
+}

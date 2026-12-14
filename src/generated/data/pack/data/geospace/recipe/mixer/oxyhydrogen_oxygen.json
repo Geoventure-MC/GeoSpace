@@ -1,0 +1,22 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.oxyhydrogen_oxygen",
+  "input_fluids": [
+    {
+      "type": "geontm:hydrogen",
+      "amount": 500
+    },
+    {
+      "type": "geontm:oxygen",
+      "amount": 500
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:oxyhydrogen",
+      "amount": 1000
+    }
+  ],
+  "duration": 50,
+  "order": 33
+}

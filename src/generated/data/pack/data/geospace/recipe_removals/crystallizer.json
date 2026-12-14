@@ -1,0 +1,8 @@
+{
+  "recipes": [
+    "geontm:crystallizer/minecraft_cobblestone_peroxide",
+    "geontm:crystallizer/tag_dusts_coal_fishoil",
+    "geontm:crystallizer/tag_dusts_coal_lightoil",
+    "geontm:crystallizer/tag_dusts_coal_woodoil"
+  ]
+}

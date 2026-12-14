@@ -1,0 +1,6 @@
+{
+  "type": "geontm:solidification",
+  "input": "geospace:aqueous_nickel",
+  "amount": 500,
+  "output": "geospace:nickel_salts"
+}

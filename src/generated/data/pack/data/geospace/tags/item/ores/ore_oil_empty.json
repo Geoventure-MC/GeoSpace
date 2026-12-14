@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_oil_empty",
+    "geospace:ore_oil_empty_dres",
+    "geospace:ore_oil_empty_duna",
+    "geospace:ore_oil_empty_eve",
+    "geospace:ore_oil_empty_ike",
+    "geospace:ore_oil_empty_laythe",
+    "geospace:ore_oil_empty_minmus",
+    "geospace:ore_oil_empty_moho",
+    "geospace:ore_oil_empty_mun",
+    "geospace:ore_oil_empty_tekto"
+  ]
+}

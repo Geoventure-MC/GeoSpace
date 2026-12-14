@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_cinnebar",
+    "geospace:ore_cinnebar_dres",
+    "geospace:ore_cinnebar_duna",
+    "geospace:ore_cinnebar_eve",
+    "geospace:ore_cinnebar_ike",
+    "geospace:ore_cinnebar_laythe",
+    "geospace:ore_cinnebar_minmus",
+    "geospace:ore_cinnebar_moho",
+    "geospace:ore_cinnebar_mun",
+    "geospace:ore_cinnebar_tekto"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "geontm:fraction",
+  "input": "geospace:hgas",
+  "left": {
+    "type": "geospace:chloromethane",
+    "amount": 25
+  },
+  "right": {
+    "type": "geontm:chlorine",
+    "amount": 85
+  }
+}

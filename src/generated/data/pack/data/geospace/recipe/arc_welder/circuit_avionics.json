@@ -1,0 +1,18 @@
+{
+  "type": "geontm:arc_welder",
+  "ingredients": [
+    {
+      "material": "aluminium",
+      "shape": "castplate",
+      "count": 2
+    },
+    {
+      "ingredient": "geospace:circuit_aero",
+      "count": 2
+    }
+  ],
+  "output": "geospace:circuit_avionics",
+  "duration": 250,
+  "consumption": 25000,
+  "order": 41
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_arsenic",
+    "geospace:ore_arsenic_dres",
+    "geospace:ore_arsenic_duna",
+    "geospace:ore_arsenic_eve",
+    "geospace:ore_arsenic_ike",
+    "geospace:ore_arsenic_laythe",
+    "geospace:ore_arsenic_minmus",
+    "geospace:ore_arsenic_moho",
+    "geospace:ore_arsenic_mun",
+    "geospace:ore_arsenic_tekto"
+  ]
+}

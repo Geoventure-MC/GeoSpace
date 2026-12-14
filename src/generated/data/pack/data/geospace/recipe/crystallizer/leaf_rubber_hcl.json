@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:leaf_rubber",
+    "count": 64
+  },
+  "acid": {
+    "type": "geospace:hcl",
+    "amount": 500
+  },
+  "output": "geontm:ingot_rubber",
+  "duration": 600,
+  "order": 70
+}

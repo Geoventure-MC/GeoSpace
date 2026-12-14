@@ -1,0 +1,28 @@
+{
+  "type": "geontm:anvil_construction",
+  "inputs": [
+    {
+      "material": "steel",
+      "shape": "shell",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:plates/stainless",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:concretes",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:turbine_titanium"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "geospace:machine_atmo_vent"
+    }
+  ],
+  "tier": 2,
+  "order": 85
+}

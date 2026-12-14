@@ -1,0 +1,12 @@
+{
+  "type": "geontm:cracking",
+  "input": "geospace:cbenz",
+  "left": {
+    "type": "geontm:aromatics",
+    "amount": 50
+  },
+  "right": {
+    "type": "geontm:chlorine",
+    "amount": 30
+  }
+}

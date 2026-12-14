@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:billet_cf252"
+  ],
+  "result": {
+    "id": "geospace:nugget_cf252",
+    "count": 6
+  }
+}

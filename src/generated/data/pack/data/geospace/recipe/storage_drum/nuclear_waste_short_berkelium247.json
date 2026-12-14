@@ -1,0 +1,8 @@
+{
+  "type": "geontm:storage_drum",
+  "input": "geospace:nuclear_waste_short_berkelium247",
+  "output": "geospace:nuclear_waste_short_depleted_berkelium247",
+  "decay": "short",
+  "liquid": 350,
+  "gas": 1000
+}

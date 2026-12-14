@@ -1,6 +1,6 @@
 {
-  "golem:conditions": [{"type": "not", "value": {"type": "mod_loaded", "mod": "ntmspace"}}],
-  "type": "hbm:chemical_plant",
+  "geocore:conditions": [{"type": "not", "value": {"type": "mod_loaded", "mod": "geospace"}}],
+  "type": "geontm:chemical_plant",
   "name": "chem.probe_conditional_off",
   "input_fluids": [{"type": "minecraft:water", "amount": 100}],
   "output_fluids": [{"type": "ntmprobe:probe_gas", "amount": 10}],

@@ -1,0 +1,18 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_first_dres_heavy"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_zinc",
+      "count": 18
+    },
+    {
+      "id": "geospace:bedrock_ore_fragment_zinc",
+      "count": 18
+    },
+    "geospace:bedrock_ore_crumbs_dres_heavy"
+  ],
+  "order": 596
+}

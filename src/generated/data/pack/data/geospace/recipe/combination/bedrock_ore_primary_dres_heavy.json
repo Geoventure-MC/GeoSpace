@@ -1,0 +1,12 @@
+{
+  "type": "geontm:combination",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_dres_heavy"
+  },
+  "item_output": "geospace:bedrock_ore_primary_roasted_dres_heavy",
+  "fluid_output": {
+    "type": "geontm:vitriol",
+    "amount": 50
+  },
+  "order": 189
+}

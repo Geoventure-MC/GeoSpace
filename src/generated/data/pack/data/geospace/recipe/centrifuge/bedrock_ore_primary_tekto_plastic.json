@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_tekto_plastic"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_polymer",
+      "count": 18
+    }
+  ],
+  "order": 981
+}

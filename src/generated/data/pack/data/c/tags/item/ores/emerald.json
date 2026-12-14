@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_emerald",
+    "geospace:ore_emerald_dres",
+    "geospace:ore_emerald_duna",
+    "geospace:ore_emerald_eve",
+    "geospace:ore_emerald_ike",
+    "geospace:ore_emerald_laythe",
+    "geospace:ore_emerald_minmus",
+    "geospace:ore_emerald_moho",
+    "geospace:ore_emerald_mun",
+    "geospace:ore_emerald_tekto"
+  ]
+}

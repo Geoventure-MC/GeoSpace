@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:crystal_cleaned",
+  "output": {
+    "id": "geospace:mineral_dust",
+    "count": 4
+  }
+}

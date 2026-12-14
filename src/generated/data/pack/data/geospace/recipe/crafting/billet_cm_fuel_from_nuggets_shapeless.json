@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:nugget_cm_mix",
+    "geospace:nugget_cm_mix",
+    "#c:nuggets/u238",
+    "#c:nuggets/u238",
+    "#c:nuggets/u238",
+    "#c:nuggets/u238"
+  ],
+  "result": {
+    "id": "geospace:billet_cm_fuel"
+  }
+}

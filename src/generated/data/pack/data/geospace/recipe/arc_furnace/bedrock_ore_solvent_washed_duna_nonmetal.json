@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_duna_nonmetal"
+  },
+  "molten_outputs": [
+    {
+      "material": "silicon",
+      "amount": 144
+    }
+  ],
+  "order": 249
+}

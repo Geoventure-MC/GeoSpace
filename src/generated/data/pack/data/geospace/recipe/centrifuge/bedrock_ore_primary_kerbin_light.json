@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_kerbin_light"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_iron",
+      "count": 18
+    }
+  ],
+  "order": 186
+}

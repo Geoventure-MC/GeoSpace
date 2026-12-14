@@ -1,0 +1,22 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.dicyanoacetylene.0",
+  "input_fluids": [
+    {
+      "type": "geospace:ammonia",
+      "amount": 300
+    },
+    {
+      "type": "geontm:unsaturateds",
+      "amount": 500
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:dicyanoacetylene",
+      "amount": 750
+    }
+  ],
+  "duration": 50,
+  "order": 40
+}

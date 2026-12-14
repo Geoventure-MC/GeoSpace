@@ -1,0 +1,10 @@
+{
+    "replace": false,
+    "values": [
+        "geospace:raw_australium",
+        "geospace:raw_lanthanium",
+        "geospace:raw_nickel",
+        "geospace:raw_niobium",
+        "geospace:raw_zinc"
+    ]
+}

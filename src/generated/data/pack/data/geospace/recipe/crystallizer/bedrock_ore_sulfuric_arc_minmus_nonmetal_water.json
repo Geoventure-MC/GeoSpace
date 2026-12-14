@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_arc_minmus_nonmetal",
+    "count": 4
+  },
+  "acid": {
+    "type": "minecraft:water",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_sulfuric_washed_minmus_nonmetal",
+  "duration": 100,
+  "order": 709
+}

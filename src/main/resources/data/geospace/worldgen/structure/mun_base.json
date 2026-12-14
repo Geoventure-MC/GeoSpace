@@ -1,0 +1,11 @@
+{
+  "type": "geospace:body_nbt",
+  "biomes": [
+    "geospace:mun"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn": "mun_base",
+  "body": "mun"
+}

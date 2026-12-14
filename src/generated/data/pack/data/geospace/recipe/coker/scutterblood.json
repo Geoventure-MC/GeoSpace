@@ -1,0 +1,10 @@
+{
+  "type": "geontm:coker",
+  "input": "geospace:scutterblood",
+  "amount": 16000,
+  "output": "geontm:coke_petroleum",
+  "byproduct": {
+    "type": "geontm:gas_coker",
+    "amount": 1600
+  }
+}

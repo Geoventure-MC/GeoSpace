@@ -2,14 +2,14 @@
 
 1.7 recoloured the grey watz_pellet sprite at atlas-stitch time with
 RGBMutatorInterpolatedComponentRemap(0xD2D2D2, 0x333333, light, dark), the depleted pellet with desaturate(light/dark).
-Modern items have no runtime atlas mutation, so (like HBM's own pre-baked watz_pellet_<type>.png) the result is written
-once: ntmspace:textures/items/watz_pellet_<type>.png and watz_pellet_depleted_<type>.png. Integer arithmetic follows the
+Modern items have no runtime atlas mutation, so (like GEONTM's own pre-baked watz_pellet_<type>.png) the result is written
+once: geospace:textures/items/watz_pellet_<type>.png and watz_pellet_depleted_<type>.png. Integer arithmetic follows the
 Java source exactly (int casts truncate toward zero, & 0xff wraps). Run from the repository root:
 
     python -I new-hbm-space/tools/gen_watz_pellet_textures.py [--check-hbm]
 
---check-hbm regenerates HBM's twelve pellets into memory and compares them with HBM's committed PNGs: with the remap
-rounded (as HBM's own baker did; 1.7's (int) cast truncates, so HBM's PNGs are up to 1 per channel off 1.7) all 24 match
+--check-hbm regenerates GEONTM's twelve pellets into memory and compares them with GEONTM's committed PNGs: with the remap
+rounded (as GEONTM's own baker did; 1.7's (int) cast truncates, so GEONTM's PNGs are up to 1 per channel off 1.7) all 24 match
 pixel for pixel, the proof that this is otherwise the same transform. NTM: Space's pellets are written with 1.7's
 truncation.
 """
@@ -18,8 +18,8 @@ import sys
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-BASE = os.path.join(ROOT, "NTM-Continuum", "src", "main", "resources", "assets", "hbm", "textures", "items", "watz_pellet.png")
-OUT = os.path.join(ROOT, "new-hbm-space", "src", "main", "resources", "assets", "ntmspace", "textures", "items")
+BASE = os.path.join(ROOT, "GeoNTM", "src", "main", "resources", "assets", "geontm", "textures", "items", "watz_pellet.png")
+OUT = os.path.join(ROOT, "new-hbm-space", "src", "main", "resources", "assets", "geospace", "textures", "items")
 
 # hbm-space EnumWatzType additions: (light, dark)
 SPACE = {
@@ -33,7 +33,7 @@ SPACE = {
     "cf252": (0x7879B4, 0x4D4E89),
     "es253": (0xB9BFB2, 0x594E44),
 }
-HBM = {
+GEONTM = {
     "schrabidium": (0x32FFFF, 0x005C5C), "hes": (0x66DCD6, 0x023933), "mes": (0xCBEADF, 0x28473C),
     "les": (0xABB4A8, 0x0C1105), "hen": (0xA6B2A6, 0x030F03), "meu": (0xC1C7BD, 0x2B3227),
     "mep": (0x9AA3A0, 0x111A17), "lead": (0xA6A6B2, 0x03030F), "boron": (0xBDC8D2, 0x29343E),
@@ -62,7 +62,7 @@ def desaturate(color):
     return (r << 16) | (g << 8) | b
 
 
-ROUND_REMAP = False  # True only for --check-hbm: HBM's baker rounded here where 1.7's (int) cast truncates
+ROUND_REMAP = False  # True only for --check-geontm: GEONTM's baker rounded here where 1.7's (int) cast truncates
 
 
 def shift(bound_light, bound_dark, light, dark, comp_of, value):
@@ -97,11 +97,11 @@ def main():
     if "--check-hbm" in sys.argv:
         global ROUND_REMAP
         ROUND_REMAP = True
-        hbm_dir = os.path.dirname(BASE)
+        geontm_dir = os.path.dirname(BASE)
         bad = 0
-        for name, (light, dark) in HBM.items():
+        for name, (light, dark) in GEONTM.items():
             for depleted in (False, True):
-                file = os.path.join(hbm_dir, ("watz_pellet_depleted_" if depleted else "watz_pellet_") + name + ".png")
+                file = os.path.join(geontm_dir, ("watz_pellet_depleted_" if depleted else "watz_pellet_") + name + ".png")
                 ref = Image.open(file).convert("RGBA")
                 mine = bake(base, light, dark, depleted)
                 # transparent pixels carry no colour: compare RGB only where alpha > 0
@@ -109,7 +109,7 @@ def main():
                 if diff:
                     bad += 1
                     print("DIFF", os.path.basename(file), diff, "pixels")
-        print("checked", len(HBM) * 2, "HBM textures,", bad, "differ")
+        print("checked", len(GEONTM) * 2, "GEONTM textures,", bad, "differ")
         return
     os.makedirs(OUT, exist_ok=True)
     for name, (light, dark) in SPACE.items():

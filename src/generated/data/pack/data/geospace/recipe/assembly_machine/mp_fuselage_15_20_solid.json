@@ -1,0 +1,29 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.mp_fuselage_15_20_solid",
+  "input_items": [
+    {
+      "ingredient": "geontm:seg_15"
+    },
+    {
+      "ingredient": "geontm:seg_20"
+    },
+    {
+      "ingredient": "geontm:steel_scaffold",
+      "count": 16
+    },
+    {
+      "ingredient": "#c:plates/titanium",
+      "count": 64
+    },
+    {
+      "ingredient": "#c:plates/aluminium"
+    }
+  ],
+  "output_items": [
+    "geontm:mp_fuselage_15_20_solid"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90944
+}

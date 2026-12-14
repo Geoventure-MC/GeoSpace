@@ -1,0 +1,16 @@
+{
+  "type": "geontm:anvil_construction",
+  "inputs": [
+    {
+      "ingredient": "#c:ingots/zinc"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "geospace:wire_fine_zinc",
+      "count": 8
+    }
+  ],
+  "tier": 4,
+  "order": 20
+}

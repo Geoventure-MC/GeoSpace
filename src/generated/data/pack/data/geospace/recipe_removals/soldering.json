@@ -1,0 +1,6 @@
+{
+  "recipes": [
+    "geontm:soldering/circuit_controller_advanced",
+    "geontm:soldering/circuit_controller_advanced.lbsm_simple_crafting"
+  ]
+}

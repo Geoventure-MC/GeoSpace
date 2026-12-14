@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_laythe_actinide"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_laythe_actinide",
+    "geospace:bedrock_ore_primary_laythe_actinide",
+    "minecraft:gravel"
+  ],
+  "order": 857
+}

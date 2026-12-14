@@ -1,0 +1,28 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "#c:raw_materials/nickel_pure"
+  },
+  "outputs": [
+    {
+      "item": {
+        "id": "geospace:chunk_ore_pentlandite",
+        "count": 2
+      },
+      "chance": 0.667
+    },
+    {
+      "item": "geontm:sulfur",
+      "chance": 0.667
+    },
+    {
+      "item": "geontm:powder_iron",
+      "chance": 0.667
+    },
+    {
+      "item": "minecraft:gravel",
+      "chance": 0.667
+    }
+  ],
+  "order": 3
+}

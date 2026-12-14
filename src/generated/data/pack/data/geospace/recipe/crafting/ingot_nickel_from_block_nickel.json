@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geospace:block_nickel"
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "id": "geospace:ingot_nickel",
+    "count": 9
+  }
+}

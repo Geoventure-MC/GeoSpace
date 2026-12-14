@@ -1,7 +1,7 @@
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -30,10 +30,10 @@ public class GhSpace8DunaOres implements Scenario {
         c.cmd("fill -10 " + (Y + 1) + " -10 10 " + (Y + 14) + " 10 minecraft:air");
         c.cmd("time set 6000");
         for (int i = 0; i < ORES.length; i++) {
-            Fixtures.setBlock(c, -3 + i % 6, Y, -3 + i / 6, "ntmspace:ore_" + ORES[i] + "[body=duna]");
+            Fixtures.setBlock(c, -3 + i % 6, Y, -3 + i / 6, "geospace:ore_" + ORES[i] + "[body=duna]");
         }
         c.waitTicks(10);
-        Expect.block(c, -3, Y, -3, "ntmspace:ore_iron");
+        Expect.block(c, -3, Y, -3, "geospace:ore_iron");
 
         c.teleport(0.0, Y + 11, -0.5);
         c.cmd("clear");

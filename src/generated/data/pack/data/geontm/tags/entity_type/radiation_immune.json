@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:entity_bfa",
+    "geospace:entity_meme_ufo",
+    "geospace:entity_moon_cow",
+    "geospace:entity_tankbot"
+  ]
+}

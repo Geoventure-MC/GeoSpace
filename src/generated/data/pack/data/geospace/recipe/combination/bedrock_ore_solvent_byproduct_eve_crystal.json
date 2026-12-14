@@ -1,0 +1,12 @@
+{
+  "type": "geontm:combination",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_byproduct_eve_crystal"
+  },
+  "item_output": "geospace:bedrock_ore_solvent_roasted_eve_crystal",
+  "fluid_output": {
+    "type": "geontm:vitriol",
+    "amount": 50
+  },
+  "order": 241
+}

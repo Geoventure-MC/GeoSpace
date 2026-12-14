@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_washed_dres_actinide"
+  },
+  "molten_outputs": [
+    {
+      "material": "ra226",
+      "amount": 216
+    }
+  ],
+  "order": 351
+}

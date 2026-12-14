@@ -1,0 +1,22 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:crystal_mineral"
+  },
+  "outputs": [
+    {
+      "id": "geospace:mineral_dust",
+      "count": 2
+    },
+    {
+      "id": "geontm:powder_iron",
+      "count": 2
+    },
+    {
+      "id": "geontm:powder_aluminium",
+      "count": 2
+    },
+    "geontm:powder_lithium_tiny"
+  ],
+  "order": 179
+}

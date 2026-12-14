@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_rare",
+    "geospace:ore_rare_dres",
+    "geospace:ore_rare_duna",
+    "geospace:ore_rare_eve",
+    "geospace:ore_rare_ike",
+    "geospace:ore_rare_laythe",
+    "geospace:ore_rare_minmus",
+    "geospace:ore_rare_moho",
+    "geospace:ore_rare_mun",
+    "geospace:ore_rare_tekto"
+  ]
+}

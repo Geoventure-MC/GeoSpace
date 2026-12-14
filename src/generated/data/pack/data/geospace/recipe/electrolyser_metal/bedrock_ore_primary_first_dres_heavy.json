@@ -1,0 +1,15 @@
+{
+  "type": "geontm:electrolyser_metal",
+  "input": "geospace:bedrock_ore_primary_first_dres_heavy",
+  "molten": [
+    {
+      "material": "zinc",
+      "amount": 1152
+    }
+  ],
+  "byproducts": [
+    "geospace:bedrock_ore_crumbs_dres_heavy"
+  ],
+  "duration": 20,
+  "order": 90
+}

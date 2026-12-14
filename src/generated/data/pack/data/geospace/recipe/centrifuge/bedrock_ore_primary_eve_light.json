@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_eve_light"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_sodium",
+      "count": 18
+    }
+  ],
+  "order": 666
+}

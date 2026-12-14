@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_morkite",
+    "geospace:ore_morkite_dres",
+    "geospace:ore_morkite_duna",
+    "geospace:ore_morkite_eve",
+    "geospace:ore_morkite_ike",
+    "geospace:ore_morkite_laythe",
+    "geospace:ore_morkite_minmus",
+    "geospace:ore_morkite_moho",
+    "geospace:ore_morkite_mun",
+    "geospace:ore_morkite_tekto"
+  ]
+}

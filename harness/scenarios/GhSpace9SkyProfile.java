@@ -1,6 +1,6 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * Space issue 9: frame cost of the Kerbin sky. First eleven screenshots with the orbits pinned (compare them across
@@ -25,7 +25,7 @@ public final class GhSpace9SkyProfile implements Scenario {
             c.cmd("gamerule doDaylightCycle false");
             c.cmd("weather clear");
             c.cmd("gamemode spectator");
-            c.query("ntmspace_sky", pin(SKY_TICKS));
+            c.query("geospace_sky", pin(SKY_TICKS));
             try {
                 for (int yaw = 0; yaw < 360; yaw += 90) shot(c, 18000, yaw, -40, "night-" + yaw);
                 shot(c, 18000, 0, -88, "night-up");
@@ -33,7 +33,7 @@ public final class GhSpace9SkyProfile implements Scenario {
                 shot(c, 23300, -90, -5, "sunrise");
                 shot(c, 6000, 0, -88, "noon-up");
             } finally {
-                c.query("ntmspace_sky", pin(-1));
+                c.query("geospace_sky", pin(-1));
             }
             capture(c, 18000, 0, -70);
             capture(c, 6000, 90, -30);

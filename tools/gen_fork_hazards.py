@@ -1,13 +1,13 @@
-"""Writes the HBM hazard value-map rows of hbm-space's non-space fork content (the "isotope chain" and the other
-HazardRegistry / OreDictManager additions) into data/ntmspace/value_maps/patches/hbm/item/hazards.json.
+"""Writes the GEONTM hazard value-map rows of hbm-space's non-space fork content (the "isotope chain" and the other
+HazardRegistry / OreDictManager additions) into data/geospace/value_maps/patches/hbm/item/hazards.json.
 
 hbm-space gives its new actinides their hazards through 1.7 DictFrames (OreDictManager: CM242.rad(cm242)...), so every
 item carrying the ore-dictionary name gets level * shape multiplier (nugget 0.1, billet 0.5, ingot 1, dust 3, plate 1).
-HBM spells those as tag rows ("#c:ingots/cm242", "mutex": 1, like its own). Constants are hbm-space HazardRegistry's;
+GEONTM spells those as tag rows ("#c:ingots/cm242", "mutex": 1, like its own). Constants are hbm-space HazardRegistry's;
 products are Java float math (numpy float32), as 1.7's HazardEntry.clone(mult) did.
 
-Not written: the NEUTRON entries (.neutron(...)) - they are code rows of com.ntmspace.fork.neutron.NeutronActivation
-(a hazard transformer: several of their items are HBM's, whose rows this file would override); and the AUTISM / GLITCH types
+Not written: the NEUTRON entries (.neutron(...)) - they are code rows of fr.geoventure.geospace.fork.neutron.NeutronActivation
+(a hazard transformer: several of their items are GEONTM's, whose rows this file would override); and the AUTISM / GLITCH types
 (sat_gerald, bobbleheads).
 
 The file is merged: rows this script owns are replaced, every other row (other families) is kept. Run from the
@@ -19,7 +19,7 @@ import os
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PATH = os.path.join(ROOT, "new-hbm-space", "src", "main", "resources", "data", "ntmspace", "value_maps", "patches", "hbm", "item", "hazards.json")
+PATH = os.path.join(ROOT, "new-hbm-space", "src", "main", "resources", "data", "geospace", "value_maps", "patches", "geontm", "item", "hazards.json")
 
 f32 = np.float32
 
@@ -61,20 +61,20 @@ def rows():
     for mat, (rad, hot, shapes) in FRAMES.items():
         for shape in shapes:
             mult = SHAPES[shape]
-            entries = [{"type": "hbm:radiation", "level": fl(f32(rad) * mult)}]
+            entries = [{"type": "geontm:radiation", "level": fl(f32(rad) * mult)}]
             if hot is not None:
-                entries.append({"type": "hbm:hot", "level": fl(f32(hot) * mult)})
+                entries.append({"type": "geontm:hot", "level": fl(f32(hot) * mult)})
             out["#c:%s/%s" % (shape, mat)] = {"mutex": 1, "entries": entries}
     # HazardRegistry.registerItem additions (hbm-space lines 459-470)
-    out["ntmspace:ammonium_nitrate"] = {"entries": [{"type": "hbm:explosive", "level": 4.0}]}
-    out["ntmspace:powder_wd2004"] = {"entries": [{"type": "hbm:digamma", "level": 1.0}]}
-    out["ntmspace:powder_wd2004_tiny"] = {"entries": [{"type": "hbm:digamma", "level": fl(0.05)}]}
+    out["geospace:ammonium_nitrate"] = {"entries": [{"type": "geontm:explosive", "level": 4.0}]}
+    out["geospace:powder_wd2004"] = {"entries": [{"type": "geontm:digamma", "level": 1.0}]}
+    out["geospace:powder_wd2004_tiny"] = {"entries": [{"type": "geontm:digamma", "level": fl(0.05)}]}
     # hbm-space lines 187-199: bobblehead metadata 22 ASBESTOS 1 ("//this works okay"), metadata 25 GLITCH 1, sat_gerald
-    # AUTISM 1. hbm-space reordered BobbleType, so 22 is its JUICE and 25 its MICROWAVE (ntmspace:bobblehead_juice is
-    # NTM: Space's figure, hbm:bobblehead_microwave HBM's); GLITCH/AUTISM are NTM: Space's hazard types (fork/bobble/ForkHazards).
-    out["ntmspace:bobblehead_juice"] = {"entries": [{"type": "hbm:asbestos", "level": 1.0}]}
-    out["hbm:bobblehead_microwave"] = {"entries": [{"type": "ntmspace:glitch", "level": 1.0}]}
-    out["hbm:sat_gerald"] = {"entries": [{"type": "ntmspace:autism", "level": 1.0}]}
+    # AUTISM 1. hbm-space reordered BobbleType, so 22 is its JUICE and 25 its MICROWAVE (geospace:bobblehead_juice is
+    # NTM: Space's figure, geontm:bobblehead_microwave GEONTM's); GLITCH/AUTISM are NTM: Space's hazard types (fork/bobble/ForkHazards).
+    out["geospace:bobblehead_juice"] = {"entries": [{"type": "geontm:asbestos", "level": 1.0}]}
+    out["geontm:bobblehead_microwave"] = {"entries": [{"type": "geospace:glitch", "level": 1.0}]}
+    out["geontm:sat_gerald"] = {"entries": [{"type": "geospace:autism", "level": 1.0}]}
     return out
 
 

@@ -1,0 +1,29 @@
+{
+  "type": "geontm:silex",
+  "input": {
+    "rbmk_pellet": "geospace:rbmk_pellet_hecm",
+    "stage": 0
+  },
+  "fluid_produced": 600,
+  "fluid_consumed": 100,
+  "laser_strength": "xray",
+  "outputs": [
+    {
+      "data": "geospace:nugget_cm245",
+      "weight": 100
+    },
+    {
+      "data": "geospace:nugget_cm247",
+      "weight": 3
+    },
+    {
+      "data": "geospace:nuclear_waste_short_tiny_curium244",
+      "weight": 6
+    },
+    {
+      "data": "geospace:nuclear_waste_short_tiny_curium245",
+      "weight": 7
+    }
+  ],
+  "order": 69
+}

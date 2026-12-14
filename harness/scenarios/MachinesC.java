@@ -1,8 +1,8 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * NTM: Space's progression machines, part C (magma drill, solar panel, steam radiator, gas giant harvester,
@@ -52,9 +52,9 @@ public final class MachinesC implements Scenario {
         // ---------------------------------------------------------------- steam radiator (offset 0, height 1)
         int x = 0, z = 200;
         Fixtures.platform(c, x, Y, z, 6);
-        Fixtures.placeOnTop(c, "ntmspace:machine_radiator", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:machine_radiator", x, Y, z);
         int[] rad = core(c, x, L + 1, z, 0);
-        Expect.block(c, rad[0], rad[1], rad[2], "ntmspace:machine_radiator");
+        Expect.block(c, rad[0], rad[1], rad[2], "geospace:machine_radiator");
         c.cmd("data merge block " + rad[0] + " " + rad[1] + " " + rad[2] + " {input:300}");
         c.waitTicks(10);
         String nbt = nbt(c, rad);
@@ -65,9 +65,9 @@ public final class MachinesC implements Scenario {
         // ---------------------------------------------------------------- solar panel (offset 0)
         x = 30;
         Fixtures.platform(c, x, Y, z, 6);
-        Fixtures.placeOnTop(c, "ntmspace:machine_solar", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:machine_solar", x, Y, z);
         int[] solar = {x, L, z};
-        Expect.block(c, solar[0], solar[1], solar[2], "ntmspace:machine_solar");
+        Expect.block(c, solar[0], solar[1], solar[2], "geospace:machine_solar");
         c.waitTicks(20);
         nbt = nbt(c, solar);
         Expect.that(nbt.contains("power:1000L") && nbt.contains("maxpwr:1000L"),
@@ -77,9 +77,9 @@ public final class MachinesC implements Scenario {
         // ---------------------------------------------------------------- magma drill on Kerbin (offset 3, height 3)
         x = 60;
         Fixtures.platform(c, x, Y, z, 8);
-        Fixtures.placeOnTop(c, "ntmspace:machine_magma", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:machine_magma", x, Y, z);
         int[] magma = core(c, x, L + 3, z, 3);
-        Expect.block(c, magma[0], magma[1], magma[2], "ntmspace:machine_magma");
+        Expect.block(c, magma[0], magma[1], magma[2], "geospace:machine_magma");
         lavaUnder(c, magma);
         c.cmd("data merge block " + magma[0] + " " + magma[1] + " " + magma[2] + " {power:1000000L}");
         c.waitTicks(20);
@@ -91,9 +91,9 @@ public final class MachinesC implements Scenario {
         // ---------------------------------------------------------------- gas dock on Kerbin (offset 1)
         x = 90;
         Fixtures.platform(c, x, Y, z, 6);
-        Fixtures.placeOnTop(c, "ntmspace:gas_dock", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:gas_dock", x, Y, z);
         int[] dock = core(c, x, L, z, 1);
-        Expect.block(c, dock[0], dock[1], dock[2], "ntmspace:gas_dock");
+        Expect.block(c, dock[0], dock[1], dock[2], "geospace:gas_dock");
         c.cmd("data merge block " + dock[0] + " " + dock[1] + " " + dock[2] + " {f1:1000,f2:1000}");
         c.waitTicks(40);
         nbt = nbt(c, dock);
@@ -104,19 +104,19 @@ public final class MachinesC implements Scenario {
         // ---------------------------------------------------------------- troll_disturber
         x = 120;
         Fixtures.platform(c, x, Y, z, 4);
-        Fixtures.placeOnTop(c, "ntmspace:troll_disturber", x, Y, z);
-        Expect.block(c, x, L, z, "ntmspace:troll_disturber");
+        Fixtures.placeOnTop(c, "geospace:troll_disturber", x, Y, z);
+        Expect.block(c, x, L, z, "geospace:troll_disturber");
         shoot(c, new int[] {x, L, z}, 3, 1, "36-troll");
 
         // ---------------------------------------------------------------- magma drill on Moho
-        c.cmd("execute in ntmspace:moho run tp @s 0 " + (L + 10) + " " + z);
+        c.cmd("execute in geospace:moho run tp @s 0 " + (L + 10) + " " + z);
         c.waitTicks(40);
-        Expect.equal("ntmspace:moho", c.status().get("dimension").getAsString(), "dimension after tp to Moho");
+        Expect.equal("geospace:moho", c.status().get("dimension").getAsString(), "dimension after tp to Moho");
         x = 0;
         Fixtures.platform(c, x, Y, z, 8);
-        Fixtures.placeOnTop(c, "ntmspace:machine_magma", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:machine_magma", x, Y, z);
         magma = core(c, x, L + 3, z, 3);
-        Expect.block(c, magma[0], magma[1], magma[2], "ntmspace:machine_magma");
+        Expect.block(c, magma[0], magma[1], magma[2], "geospace:machine_magma");
         lavaUnder(c, magma);
         c.cmd("data merge block " + magma[0] + " " + magma[1] + " " + magma[2] + " {power:1000000L}");
         c.waitTicks(30);
@@ -126,21 +126,21 @@ public final class MachinesC implements Scenario {
         shoot(c, magma, 9, 6, "33-magma-moho");
 
         // ---------------------------------------------------------------- gas dock on Laythe (Jool's moon)
-        c.cmd("execute in ntmspace:laythe run tp @s 0 " + (L + 10) + " " + z);
+        c.cmd("execute in geospace:laythe run tp @s 0 " + (L + 10) + " " + z);
         c.waitTicks(40);
-        Expect.equal("ntmspace:laythe", c.status().get("dimension").getAsString(), "dimension after tp to Laythe");
+        Expect.equal("geospace:laythe", c.status().get("dimension").getAsString(), "dimension after tp to Laythe");
         x = 0;
         Fixtures.platform(c, x, Y, z, 6);
-        Fixtures.placeOnTop(c, "ntmspace:gas_dock", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:gas_dock", x, Y, z);
         dock = core(c, x, L, z, 1);
-        Expect.block(c, dock[0], dock[1], dock[2], "ntmspace:gas_dock");
+        Expect.block(c, dock[0], dock[1], dock[2], "geospace:gas_dock");
         c.waitTicks(25); // the empty dock counts launchTicks down to -20 and waits for fuel
         c.cmd("data merge block " + dock[0] + " " + dock[1] + " " + dock[2] + " {f1:1000,f2:1000}");
         c.waitTicks(25);
         shoot(c, dock, 6, 12, "35-gasdock-laythe");
         nbt = nbt(c, dock);
         Expect.that(nbt.contains("gas:8000") && nbt.contains("f1:500") && nbt.contains("f2:500")
-                        && nbt.contains("gas_type:\"ntmspace:joolgas\""),
+                        && nbt.contains("gas_type:\"geospace:joolgas\""),
                 "gas dock on Laythe: 500 + 500 mB fuel -> 8,000 mB Jool gas (one flight); nbt " + nbt);
 
         c.cmd("gamerule sendCommandFeedback true");

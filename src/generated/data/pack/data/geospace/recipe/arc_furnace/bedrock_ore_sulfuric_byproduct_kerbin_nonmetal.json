@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_byproduct_kerbin_nonmetal"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_sulfuric_arc_kerbin_nonmetal",
+    "count": 2
+  },
+  "order": 100
+}

@@ -1,0 +1,8 @@
+{
+  "type": "geontm:liquefaction",
+  "input": "geospace:dry_ice",
+  "output": {
+    "type": "geontm:carbondioxide",
+    "amount": 1000
+  }
+}

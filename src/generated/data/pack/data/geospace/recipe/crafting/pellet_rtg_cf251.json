@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:billet_cf251",
+    "geospace:billet_cf251",
+    "geospace:billet_cf251",
+    "#c:plates/nickel"
+  ],
+  "result": {
+    "id": "geospace:pellet_rtg_cf251"
+  }
+}

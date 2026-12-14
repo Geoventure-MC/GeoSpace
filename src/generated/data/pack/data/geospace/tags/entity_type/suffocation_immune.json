@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "geontm:entity_cyber_crab",
+    "geontm:entity_fbi",
+    "geontm:entity_fbi_drone",
+    "geontm:entity_glyphid",
+    "geontm:entity_glyphid_behemoth",
+    "geontm:entity_glyphid_blaster",
+    "geontm:entity_glyphid_bombardier",
+    "geontm:entity_glyphid_brawler",
+    "geontm:entity_glyphid_brenda",
+    "geontm:entity_glyphid_digger",
+    "geontm:entity_glyphid_nuclear",
+    "geontm:entity_glyphid_scout",
+    "geontm:entity_mob_hunter_chopper",
+    "geontm:entity_mob_mask_man",
+    "geontm:entity_parasite_maggot",
+    "geontm:entity_plastic_bag",
+    "geontm:entity_radiation_blaze",
+    "geontm:entity_taint_crab",
+    "geontm:entity_tesla_crab",
+    "geontm:entity_test_dummy",
+    "geontm:entity_ufo",
+    "geospace:entity_bfa",
+    "geospace:entity_meme_ufo",
+    "geospace:entity_micro_ufo",
+    "geospace:entity_moon_cow",
+    "geospace:entity_tankbot",
+    "geospace:entity_war_behemoth"
+  ]
+}

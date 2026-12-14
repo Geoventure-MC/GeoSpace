@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "#c:ores/lanthanum",
+  "output": {
+    "id": "geontm:powder_lanthanium",
+    "count": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "recipes": [
+    "geontm:liquefaction/cobblestone",
+    "geontm:liquefaction/packed_ice",
+    "geontm:liquefaction/stone",
+    "geontm:liquefaction/tag_minecraft_logs"
+  ]
+}

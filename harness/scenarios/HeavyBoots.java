@@ -1,12 +1,12 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 /** Heavy boots worn on their own: right-click equips and swaps them, and the worn pair draws on the legs. */
 public final class HeavyBoots implements Scenario {
-    private static final String BOOTS = "ntmspace:heavy_boots";
+    private static final String BOOTS = "geospace:heavy_boots";
     private static final int FEET_SLOT = 36;
 
     @Override

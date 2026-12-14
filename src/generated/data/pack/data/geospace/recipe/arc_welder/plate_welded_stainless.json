@@ -1,0 +1,14 @@
+{
+  "type": "geontm:arc_welder",
+  "ingredients": [
+    {
+      "material": "stainless",
+      "shape": "castplate",
+      "count": 2
+    }
+  ],
+  "output": "geospace:plate_welded_stainless",
+  "duration": 250,
+  "consumption": 20000,
+  "order": 12
+}

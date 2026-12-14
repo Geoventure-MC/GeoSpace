@@ -1,0 +1,25 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.rp_legs_20",
+  "input_items": [
+    {
+      "material": "steel",
+      "shape": "pipe",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:plates/aluminium",
+      "count": 8
+    },
+    {
+      "ingredient": "geontm:motor",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    "geospace:rp_l_20"
+  ],
+  "duration": 100,
+  "power": 100,
+  "order": 90951
+}

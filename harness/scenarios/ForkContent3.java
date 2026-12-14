@@ -1,8 +1,8 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
- * hbm-space's small changes to base-HBM classes (fork content part 3, {@code ForkBaseChanges}) on a real client:
+ * hbm-space's small changes to base-GEONTM classes (fork content part 3, {@code ForkBaseChanges}) on a real client:
  *
  * <ul>
  *   <li>wall placement: a chemical plant placed against the north face of a stone pillar stands against it, facing
@@ -11,7 +11,7 @@ import dev.golem.harness.api.*;
  *       player (01-ceiling-placement); positive signal: the core block.</li>
  *   <li>the refueler's look overlay: its title and the tank's fluid name in the fluid's colour (02-refueler-overlay).</li>
  *   <li>a primed charge tumbling (03/04-tnt-tumble, two frames ten ticks apart).</li>
- *   <li>{@code ntmspace:capacitor_complex} on the floor, cadmium-plated and decorative (05-capacitor-complex).</li>
+ *   <li>{@code geospace:capacitor_complex} on the floor, cadmium-plated and decorative (05-capacitor-complex).</li>
  *   <li>neutron activation, off and on (06/07 tooltips, {@code space_neutron_check} log lines); see
  *       {@link #neutronActivation}.</li>
  *   <li>hbm-space's dosimeter click gate and ash-glasses cloud rate (08 radon through the glasses); see
@@ -49,14 +49,14 @@ public final class ForkContent3 implements Scenario {
 
         // ---------------------------------------------------------------- wall
         for (int dy = 1; dy <= 4; dy++) Fixtures.setBlock(c, x, y + dy, z + 4, "minecraft:stone");
-        Fixtures.giveOnly(c, "hbm:machine_chemical_plant", 1);
+        Fixtures.giveOnly(c, "geontm:machine_chemical_plant", 1);
         c.teleport(x + 2.5, y + 1, z + 0.5);
         c.waitTicks(2);
         c.lookAt(x + 0.5, y + 2.5, z + 3.98); // the pillar's north face
         c.waitTicks(1);
         c.use(2);
         c.waitTicks(5);
-        Expect.block(c, x, y + 2, z + 2, "hbm:machine_chemical_plant");
+        Expect.block(c, x, y + 2, z + 2, "geontm:machine_chemical_plant");
         c.teleport(x + 6.5, y + 3, z - 3.5);
         c.lookAt(x + 0.5, y + 3, z + 2.5);
         c.waitTicks(20);
@@ -65,7 +65,7 @@ public final class ForkContent3 implements Scenario {
         // ---------------------------------------------------------------- ceiling
         int cx = x + 10;
         Fixtures.setBlock(c, cx, y + 5, z, "minecraft:stone");
-        Fixtures.giveOnly(c, "hbm:machine_chemical_plant", 1);
+        Fixtures.giveOnly(c, "geontm:machine_chemical_plant", 1);
         c.teleport(cx + 2.5, y + 1, z + 0.5);
         c.waitTicks(2);
         c.lookAt(cx + 0.5, y + 5.02, z + 0.5); // just inside the stone at y + 5, entering through its bottom face
@@ -73,7 +73,7 @@ public final class ForkContent3 implements Scenario {
         c.use(2);
         c.waitTicks(5);
         // facing the player (east), core one block west of the placed block, top under the stone
-        Expect.block(c, cx - 1, y + 2, z, "hbm:machine_chemical_plant");
+        Expect.block(c, cx - 1, y + 2, z, "geontm:machine_chemical_plant");
         c.teleport(cx + 6.5, y + 2, z + 6.5);
         c.lookAt(cx - 0.5, y + 3, z + 0.5);
         c.waitTicks(20);
@@ -81,7 +81,7 @@ public final class ForkContent3 implements Scenario {
 
         // ---------------------------------------------------------------- refueler overlay
         int rx = x - 6, rz = z - 6;
-        Fixtures.setBlock(c, rx, y + 1, rz, "hbm:refueler");
+        Fixtures.setBlock(c, rx, y + 1, rz, "geontm:refueler");
         c.cmd("clear @s");
         c.hotbar(9);
         c.teleport(rx + 2.5, y + 1, rz + 0.5);
@@ -93,17 +93,17 @@ public final class ForkContent3 implements Scenario {
         int tx = x - 6, tz = z + 6;
         c.teleport(tx + 4.5, y + 2, tz + 0.5);
         c.lookAt(tx + 0.5, y + 2, tz + 0.5);
-        c.cmd("summon hbm:tnt_ntm " + (tx + 0.5) + " " + (y + 1) + " " + (tz + 0.5));
+        c.cmd("summon geontm:tnt_ntm " + (tx + 0.5) + " " + (y + 1) + " " + (tz + 0.5));
         c.waitTicks(10);
         c.screenshot("03-tnt-tumble");
         c.waitTicks(10);
         c.screenshot("04-tnt-tumble");
-        c.cmd("kill @e[type=hbm:tnt_ntm]");
+        c.cmd("kill @e[type=geontm:tnt_ntm]");
 
         // ---------------------------------------------------------------- capacitor_complex
-        JsonObject cap = Fixtures.placeOnTop(c, "ntmspace:capacitor_complex", x - 3, y, z);
+        JsonObject cap = Fixtures.placeOnTop(c, "geospace:capacitor_complex", x - 3, y, z);
         System.out.println("[fork3] capacitor: " + cap);
-        Expect.block(c, x - 3, y + 1, z, "ntmspace:capacitor_complex");
+        Expect.block(c, x - 3, y + 1, z, "geospace:capacitor_complex");
         c.teleport(x - 0.5, y + 2, z + 2.5);
         c.lookAt(x - 2.5, y + 1.5, z + 0.5);
         c.waitTicks(10);
@@ -117,7 +117,7 @@ public final class ForkContent3 implements Scenario {
     }
 
     /**
-     * hbm-space's neutron activation ({@code com.ntmspace.fork.neutron.NeutronActivation}, switch
+     * hbm-space's neutron activation ({@code fr.geoventure.geospace.fork.neutron.NeutronActivation}, switch
      * {@code HAZ_01_disableNeutrons} in {@code config/ntmspace.cfg}, flipped here for the running game with
      * {@code /ntmspace neutron on|off}): off (the default) a carried Po-210/Be billet activates nothing; on, every stack
      * in the inventory gains activation and turns radioactive. Positive signals: the {@code space_neutron_check} log lines
@@ -127,7 +127,7 @@ public final class ForkContent3 implements Scenario {
      */
     private static void neutronActivation(Client c) throws Exception {
         c.cmd("ntmspace neutron off");
-        Fixtures.giveOnly(c, "hbm:billet_po210be", 1); // hotbar 0 = inventory menu slot 36
+        Fixtures.giveOnly(c, "geontm:billet_po210be", 1); // hotbar 0 = inventory menu slot 36
         c.cmd("give @s minecraft:stone 16");             // hotbar 1 = menu slot 37
         c.waitTicks(40);
         c.markLog();
@@ -170,14 +170,14 @@ public final class ForkContent3 implements Scenario {
     private static JsonObject dosimeterGas(Client c, Object... kv) {
         JsonObject p = new JsonObject();
         for (int i = 0; i + 1 < kv.length; i += 2) p.addProperty((String) kv[i], (Number) kv[i + 1]);
-        return c.query("hbm_dosimeter_gas", p);
+        return c.query("geontm_dosimeter_gas", p);
     }
 
-    /** Resets the player's contamination (HBM's {@code hbm_props} query). */
+    /** Resets the player's contamination (GEONTM's {@code geontm_props} query). */
     private static void clearRads(Client c) {
         JsonObject p = new JsonObject();
         p.addProperty("set_rads", 0.0);
-        c.query("hbm_props", p);
+        c.query("geontm_props", p);
     }
 
     /**
@@ -195,13 +195,13 @@ public final class ForkContent3 implements Scenario {
         JsonObject p = new JsonObject();
         p.addProperty("mode", "fog");
         p.addProperty("set_rad", rad);
-        c.query("hbm_small", p);
+        c.query("geontm_small", p);
     }
 
     /**
-     * hbm-space {@code ItemDosimeter} and {@code BlockGasBase} (HBM switches V-186, V-187):
+     * hbm-space {@code ItemDosimeter} and {@code BlockGasBase} (GEONTM switches V-186, V-187):
      * <ul>
-     *   <li>both switches are set ({@code hbm_dosimeter_gas}: {@code server.gate} true, {@code chance} 9);</li>
+     *   <li>both switches are set ({@code geontm_dosimeter_gas}: {@code server.gate} true, {@code chance} 9);</li>
      *   <li>the dosimeter in strong radiation (rad buffer >= 2) still clicks geiger3 on every fifth tick (the gate only
      *       acts below 1); at a weak dose (rad buffer printed, wanted below 0.3) it clicks on far fewer click ticks than
      *       1.7's half: at most 22 clicks in 80 click ticks (1.7 would average 40);</li>
@@ -221,7 +221,7 @@ public final class ForkContent3 implements Scenario {
             c.cmd("ntmrad clear");
             clearRads(c); // contamination left by an earlier run would kill the player as soon as it is in survival
             c.cmd("gamemode survival");
-            Fixtures.giveOnly(c, "hbm:dosimeter", 1);
+            Fixtures.giveOnly(c, "geontm:dosimeter", 1);
             c.hotbar(1); // the harness numbers hotbar slots 1..9
             c.teleport(x + 0.5, y + 1, z + 0.5);
             clearRads(c);
@@ -229,9 +229,9 @@ public final class ForkContent3 implements Scenario {
             waitAlive(c, 30);
             c.markLog();
             waitAlive(c, 80);
-            java.util.List<String> strong = c.logSinceMark("harness-sound.*id=hbm:item.geiger[1-6]");
+            java.util.List<String> strong = c.logSinceMark("harness-sound.*id=geontm:item.geiger[1-6]");
             System.out.println("[fork3] dosimeter strong clicks in 80 ticks: " + strong.size());
-            Expect.that(strong.size() >= 8 && strong.stream().allMatch(l -> l.contains("id=hbm:item.geiger3")),
+            Expect.that(strong.size() >= 8 && strong.stream().allMatch(l -> l.contains("id=geontm:item.geiger3")),
                     "above 1 RAD/s the gated dosimeter still clicks geiger3 every fifth tick: " + strong.size());
 
             // 500 RAD/s has spread into the neighbouring pockets (RadiationSystemNT); clear them all, then set the weak dose
@@ -242,7 +242,7 @@ public final class ForkContent3 implements Scenario {
             double radBuf = dosimeterGas(c).getAsJsonObject("server").get("rad_buf").getAsDouble();
             c.markLog();
             c.waitTicks(400);
-            java.util.List<String> weak = c.logSinceMark("harness-sound.*id=hbm:item.geiger[1-6]");
+            java.util.List<String> weak = c.logSinceMark("harness-sound.*id=geontm:item.geiger[1-6]");
             System.out.println("[fork3] dosimeter weak dose rad_buf=" + radBuf + " clicks in 400 ticks: " + weak.size());
             if (radBuf > 1E-5 && radBuf < 0.3) {
                 Expect.that(weak.size() <= 22, "a weak dose is gated (1.7 would average 40 clicks): " + weak.size());
@@ -261,8 +261,8 @@ public final class ForkContent3 implements Scenario {
         int gx = x - 6, gz = z - 12;
         c.cmd("gamerule randomTickSpeed 0");
         c.cmd("gamerule random_tick_speed 0"); // 26.1's name
-        c.cmd("fill " + (gx - 2) + " " + (y + 1) + " " + (gz - 2) + " " + (gx + 2) + " " + (y + 3) + " " + (gz + 2) + " hbm:gas_radon");
-        c.cmd("item replace entity @s armor.head with hbm:ashglasses");
+        c.cmd("fill " + (gx - 2) + " " + (y + 1) + " " + (gz - 2) + " " + (gx + 2) + " " + (y + 3) + " " + (gz + 2) + " geontm:gas_radon");
+        c.cmd("item replace entity @s armor.head with geontm:ashglasses");
         c.teleport(gx + 5.5, y + 1, gz + 0.5); // east of the gas, clear of the refueler
         c.lookAt(gx + 0.5, y + 2, gz + 0.5);
         c.waitTicks(20);

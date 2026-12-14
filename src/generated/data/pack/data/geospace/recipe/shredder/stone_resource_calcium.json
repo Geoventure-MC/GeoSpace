@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:stone_resource_calcium",
+  "output": {
+    "id": "geontm:powder_calcium",
+    "count": 6
+  }
+}

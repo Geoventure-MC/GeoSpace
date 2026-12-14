@@ -1,0 +1,25 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.menthol",
+  "input_items": [
+    {
+      "ingredient": "geospace:mint_leaves",
+      "count": 4
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:steam",
+      "amount": 350
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geospace:ingot_menthol",
+      "count": 2
+    }
+  ],
+  "duration": 50,
+  "power": 100,
+  "order": 114
+}

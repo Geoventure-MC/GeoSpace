@@ -1,0 +1,28 @@
+{
+  "type": "geontm:component_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "items": [
+        "#c:plates/steel"
+      ]
+    },
+    "B": {
+      "items": [
+        "#c:bolts/steel"
+      ]
+    },
+    "K": {
+      "fluid": "OXYGEN",
+      "fluid_amount": 1000
+    }
+  },
+  "pattern": [
+    " S ",
+    "BKB",
+    " S "
+  ],
+  "result": {
+    "id": "geospace:lox_tank"
+  }
+}

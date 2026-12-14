@@ -1,0 +1,5 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:vinyl_planks",
+  "output": "geospace:powder_rubber"
+}

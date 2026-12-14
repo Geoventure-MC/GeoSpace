@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geontm:reinforced_light",
+  "output": {
+    "id": "minecraft:glowstone_dust",
+    "count": 4
+  }
+}

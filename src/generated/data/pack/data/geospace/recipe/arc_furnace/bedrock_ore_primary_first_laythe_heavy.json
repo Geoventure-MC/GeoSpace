@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_first_laythe_heavy"
+  },
+  "molten_outputs": [
+    {
+      "material": "beryllium",
+      "amount": 720
+    }
+  ],
+  "order": 489
+}

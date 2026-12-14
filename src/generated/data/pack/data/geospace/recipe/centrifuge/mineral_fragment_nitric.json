@@ -1,0 +1,19 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:mineral_fragment_nitric"
+  },
+  "outputs": [
+    {
+      "id": "geospace:powder_gallium",
+      "count": 4
+    },
+    {
+      "id": "geontm:powder_beryllium",
+      "count": 2
+    },
+    "geontm:powder_niobium",
+    "geontm:fragment_lanthanium"
+  ],
+  "order": 52
+}

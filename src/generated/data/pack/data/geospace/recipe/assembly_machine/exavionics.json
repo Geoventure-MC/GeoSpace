@@ -1,0 +1,34 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.exavionics",
+  "input_items": [
+    {
+      "ingredient": "geontm:item_expensive_circuit",
+      "count": 2
+    },
+    {
+      "ingredient": "geospace:circuit_capacitor_lanthanium",
+      "count": 16
+    },
+    {
+      "ingredient": "geospace:circuit_avionics",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:part_generic_glass_polarized",
+      "count": 32
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:perfluoromethyl",
+      "amount": 2000
+    }
+  ],
+  "output_items": [
+    "geospace:item_expensive_avionics"
+  ],
+  "duration": 1600,
+  "power": 25000,
+  "order": 6403
+}

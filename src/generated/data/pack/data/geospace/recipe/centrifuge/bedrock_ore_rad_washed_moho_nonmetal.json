@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_moho_nonmetal"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_white_phosphorus",
+      "count": 3
+    },
+    "geospace:bedrock_ore_crumbs_moho_nonmetal"
+  ],
+  "order": 554
+}

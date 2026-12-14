@@ -1,0 +1,21 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_solvent_kerbin_crystal"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_primary_nosolvent_kerbin_crystal",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_sulfuric_byproduct_kerbin_crystal",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_solvent_byproduct_kerbin_crystal",
+      "count": 2
+    }
+  ],
+  "order": 229
+}

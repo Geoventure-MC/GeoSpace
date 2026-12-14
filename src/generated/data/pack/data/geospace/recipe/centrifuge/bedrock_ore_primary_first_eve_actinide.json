@@ -1,0 +1,18 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_first_eve_actinide"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_plutonium",
+      "count": 18
+    },
+    {
+      "id": "geospace:bedrock_ore_fragment_plutonium",
+      "count": 18
+    },
+    "geospace:bedrock_ore_crumbs_eve_actinide"
+  ],
+  "order": 716
+}

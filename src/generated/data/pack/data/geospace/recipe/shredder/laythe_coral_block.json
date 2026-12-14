@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:laythe_coral_block",
+  "output": {
+    "id": "geontm:powder_calcium",
+    "count": 4
+  }
+}

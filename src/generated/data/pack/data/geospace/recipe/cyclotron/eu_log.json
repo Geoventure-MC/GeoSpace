@@ -1,0 +1,9 @@
+{
+  "type": "geontm:cyclotron",
+  "particle": "geontm:block_euphemium",
+  "input": {
+    "ingredient": "geospace:bf_log"
+  },
+  "output": "geospace:eu_log",
+  "antimatter": 0
+}

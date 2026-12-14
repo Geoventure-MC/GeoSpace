@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_dres_light"
+  },
+  "acid": {
+    "type": "geontm:radiosolvent",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_rad_dres_light",
+  "duration": 200,
+  "order": 1110
+}

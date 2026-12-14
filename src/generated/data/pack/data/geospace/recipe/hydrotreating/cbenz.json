@@ -1,0 +1,19 @@
+{
+  "type": "geontm:hydrotreating",
+  "input": "geospace:cbenz",
+  "hydrogen": {
+    "type": "geontm:hydrogen",
+    "amount": 10,
+    "pressure": 1
+  },
+  "outputs": [
+    {
+      "type": "geontm:xylene",
+      "amount": 50
+    },
+    {
+      "type": "geontm:chlorine",
+      "amount": 40
+    }
+  ]
+}

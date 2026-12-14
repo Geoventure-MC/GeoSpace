@@ -1,0 +1,8 @@
+{
+  "type": "geontm:liquefaction",
+  "input": "#c:stones",
+  "output": {
+    "type": "minecraft:lava",
+    "amount": 250
+  }
+}

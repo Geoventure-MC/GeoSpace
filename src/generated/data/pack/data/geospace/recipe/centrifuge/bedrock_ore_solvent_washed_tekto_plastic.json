@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_tekto_plastic"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_semtex",
+      "count": 6
+    },
+    "geospace:bedrock_ore_crumbs_tekto_plastic"
+  ],
+  "order": 988
+}

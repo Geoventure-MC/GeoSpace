@@ -1,0 +1,15 @@
+{
+  "type": "geospace:body_nbt",
+  "biomes": [
+    "geospace:eve_plains",
+    "geospace:eve_mountains",
+    "geospace:eve_ocean",
+    "geospace:eve_seismic_plains",
+    "geospace:eve_river"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn": "meteor_dungeon",
+  "body": "eve"
+}

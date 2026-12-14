@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_moho_rare"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_moho_rare",
+    "geospace:bedrock_ore_primary_moho_rare",
+    "minecraft:gravel"
+  ],
+  "order": 512
+}

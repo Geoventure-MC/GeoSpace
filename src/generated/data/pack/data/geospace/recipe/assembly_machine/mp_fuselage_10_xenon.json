@@ -1,0 +1,29 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.mp_fuselage_10_xenon",
+  "input_items": [
+    {
+      "ingredient": "geontm:seg_10",
+      "count": 2
+    },
+    {
+      "ingredient": "geontm:steel_scaffold",
+      "count": 3
+    },
+    {
+      "ingredient": "#c:plates/titanium",
+      "count": 12
+    },
+    {
+      "material": "copper",
+      "shape": "castplate",
+      "count": 3
+    }
+  ],
+  "output_items": [
+    "geontm:mp_fuselage_10_xenon"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90933
+}

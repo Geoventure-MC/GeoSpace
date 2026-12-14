@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#c:plates/aluminium",
+    "T": "geontm:tank_steel",
+    "C": "geontm:circuit_basic",
+    "R": "#c:ingots/rubber"
+  },
+  "pattern": [
+    "AA",
+    "TC",
+    "RR"
+  ],
+  "result": {
+    "id": "geospace:oxy_plss"
+  }
+}

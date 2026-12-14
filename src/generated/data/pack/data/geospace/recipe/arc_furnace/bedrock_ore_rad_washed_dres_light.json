@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_dres_light"
+  },
+  "molten_outputs": [
+    {
+      "material": "gallium",
+      "amount": 72
+    }
+  ],
+  "order": 320
+}

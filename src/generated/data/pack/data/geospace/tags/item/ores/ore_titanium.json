@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_titanium",
+    "geospace:ore_titanium_dres",
+    "geospace:ore_titanium_duna",
+    "geospace:ore_titanium_eve",
+    "geospace:ore_titanium_ike",
+    "geospace:ore_titanium_laythe",
+    "geospace:ore_titanium_minmus",
+    "geospace:ore_titanium_moho",
+    "geospace:ore_titanium_mun",
+    "geospace:ore_titanium_tekto"
+  ]
+}

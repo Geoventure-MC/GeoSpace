@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_minmus_rare"
+  },
+  "molten_outputs": [
+    {
+      "material": "strontium",
+      "amount": 72
+    }
+  ],
+  "order": 189
+}

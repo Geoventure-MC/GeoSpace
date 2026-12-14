@@ -1,0 +1,23 @@
+{
+  "type": "geospace:alkylation",
+  "name": "alkylation.chloromethane",
+  "input_fluids": [
+    {
+      "type": "geospace:chloromethane",
+      "amount": 100
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:unsaturateds",
+      "amount": 75
+    },
+    {
+      "type": "geontm:chlorine",
+      "amount": 25
+    }
+  ],
+  "duration": 2,
+  "power": 4000,
+  "order": 0
+}

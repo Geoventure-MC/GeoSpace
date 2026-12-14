@@ -1,5 +1,5 @@
 {
-  "type": "hbm:chemical_plant",
+  "type": "geontm:chemical_plant",
   "name": "chem.probe_gas",
   "input_items": [
     {

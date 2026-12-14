@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_laythe_actinide"
+  },
+  "molten_outputs": [
+    {
+      "material": "u235",
+      "amount": 72
+    }
+  ],
+  "order": 513
+}

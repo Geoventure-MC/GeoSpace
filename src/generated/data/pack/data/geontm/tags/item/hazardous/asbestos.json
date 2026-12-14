@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:bobblehead_juice",
+    "geospace:ore_asbestos",
+    "geospace:ore_asbestos_dres",
+    "geospace:ore_asbestos_duna",
+    "geospace:ore_asbestos_eve",
+    "geospace:ore_asbestos_ike",
+    "geospace:ore_asbestos_laythe",
+    "geospace:ore_asbestos_minmus",
+    "geospace:ore_asbestos_moho",
+    "geospace:ore_asbestos_mun",
+    "geospace:ore_asbestos_tekto"
+  ]
+}

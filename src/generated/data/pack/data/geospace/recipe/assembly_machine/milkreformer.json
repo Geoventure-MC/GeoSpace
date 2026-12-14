@@ -1,0 +1,45 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.milkreformer",
+  "input_items": [
+    {
+      "material": "steel",
+      "shape": "castplate",
+      "count": 14
+    },
+    {
+      "ingredient": "#c:ingots/steel",
+      "count": 2
+    },
+    {
+      "ingredient": "geontm:motor",
+      "count": 2
+    },
+    {
+      "material": "steel",
+      "shape": "pipe",
+      "count": 8
+    }
+  ],
+  "output_items": [
+    "geospace:machine_milk_reformer"
+  ],
+  "duration": 600,
+  "power": 100,
+  "order": 90884,
+  "input_items_expensive": [
+    {
+      "ingredient": "geontm:item_expensive_steel_plating",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:motor",
+      "count": 4
+    },
+    {
+      "material": "steel",
+      "shape": "pipe",
+      "count": 8
+    }
+  ]
+}

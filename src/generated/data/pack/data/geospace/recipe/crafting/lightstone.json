@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:stones",
+    "#c:stones",
+    "#c:stones",
+    "geontm:powder_limestone"
+  ],
+  "result": {
+    "id": "geontm:lightstone_unrefined",
+    "count": 4
+  }
+}

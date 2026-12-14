@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_roasted_moho_light",
+    "count": 4
+  },
+  "acid": {
+    "type": "minecraft:water",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_rad_washed_moho_light",
+  "duration": 100,
+  "order": 946
+}

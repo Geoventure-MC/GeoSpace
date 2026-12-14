@@ -1,0 +1,8 @@
+{
+  "type": "geontm:sawmill",
+  "input": {
+    "ingredient": "geospace:stick_pvc"
+  },
+  "output": "geontm:dust",
+  "order": -5
+}

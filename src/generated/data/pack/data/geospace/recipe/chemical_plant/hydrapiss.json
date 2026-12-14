@@ -1,0 +1,32 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.hydrapiss",
+  "input_items": [
+    {
+      "ingredient": "geontm:rag_piss"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:nitric_acid",
+      "amount": 2000
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:hydrazine",
+      "amount": 800
+    }
+  ],
+  "duration": 250,
+  "power": 1000,
+  "icon": {
+    "id": "geontm:canister_full",
+    "item_data": {
+      "fluid": "geospace:hydrazine",
+      "fluid_amount": 1000
+    }
+  },
+  "custom_localization": true,
+  "order": 121
+}

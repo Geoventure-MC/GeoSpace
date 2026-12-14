@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:ferric_clay"
+  },
+  "outputs": [
+    "minecraft:clay_ball",
+    "minecraft:clay_ball",
+    "geontm:powder_iron",
+    "geontm:powder_iron"
+  ],
+  "order": 54
+}

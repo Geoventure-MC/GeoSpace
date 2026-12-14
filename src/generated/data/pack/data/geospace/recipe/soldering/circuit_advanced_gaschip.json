@@ -1,0 +1,36 @@
+{
+  "type": "geontm:soldering",
+  "output": "geontm:circuit_advanced",
+  "duration": 300,
+  "consumption": 1000,
+  "fluid": {
+    "type": "geospace:polythylene",
+    "amount": 250
+  },
+  "toppings": [
+    {
+      "ingredient": "geospace:circuit_gaschip",
+      "count": 2
+    },
+    {
+      "ingredient": "geontm:circuit_capacitor",
+      "count": 2
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": "geontm:circuit_pcb",
+      "count": 4
+    }
+  ],
+  "solder": [
+    {
+      "material": "lead",
+      "shape": "wire",
+      "count": 8
+    }
+  ],
+  "requires": [
+    "!lbsm_simple_crafting"
+  ]
+}

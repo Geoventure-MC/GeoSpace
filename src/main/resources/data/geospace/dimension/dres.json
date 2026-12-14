@@ -1,0 +1,14 @@
+{
+  "type": "geospace:dres",
+  "generator": {
+    "type": "geospace:dres",
+    "biome_source": {
+      "type": "geospace:layered",
+      "body": "dres",
+      "biomes": {
+        "plains": "geospace:dres_plains",
+        "canyon": "geospace:dres_canyon"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "#c:ores/nickel"
+  },
+  "outputs": [
+    {
+      "id": "geospace:chunk_ore_pentlandite",
+      "count": 2
+    },
+    "geontm:sulfur",
+    "geontm:powder_iron",
+    "minecraft:gravel"
+  ],
+  "order": 3
+}

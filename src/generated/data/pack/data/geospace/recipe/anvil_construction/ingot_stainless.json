@@ -1,0 +1,17 @@
+{
+  "type": "geontm:anvil_construction",
+  "inputs": [
+    {
+      "ingredient": "geospace:deco_stainless",
+      "count": 4
+    }
+  ],
+  "outputs": [
+    {
+      "id": "geospace:ingot_stainless"
+    }
+  ],
+  "tier": 1,
+  "overlay": "recycling",
+  "order": 212
+}

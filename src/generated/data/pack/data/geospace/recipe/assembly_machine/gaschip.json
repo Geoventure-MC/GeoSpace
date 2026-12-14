@@ -1,0 +1,22 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.gasChip",
+  "input_items": [
+    {
+      "ingredient": "geontm:plate_polymer"
+    },
+    {
+      "ingredient": "geospace:circuit_gaas"
+    },
+    {
+      "material": "gold",
+      "shape": "wire"
+    }
+  ],
+  "output_items": [
+    "geospace:circuit_gaschip"
+  ],
+  "duration": 50,
+  "power": 250,
+  "order": 8961
+}

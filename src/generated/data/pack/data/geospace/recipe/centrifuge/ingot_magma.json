@@ -1,0 +1,25 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:ingot_magma"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_gallium",
+      "count": 4
+    },
+    {
+      "id": "geospace:bedrock_ore_fragment_arsenic",
+      "count": 2
+    },
+    {
+      "id": "geontm:powder_meteorite_tiny",
+      "count": 2
+    },
+    {
+      "id": "geontm:dust_tiny",
+      "count": 3
+    }
+  ],
+  "order": 54
+}

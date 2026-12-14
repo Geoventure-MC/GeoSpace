@@ -1,7 +1,7 @@
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,28 +39,28 @@ public class DeSpaceRealWorld implements Scenario {
         Expect.that(done.contains("airships converted 2"), "both airships converted: " + done);
         Expect.that(done.contains("satellites converted 4"), "the four satellites converted: " + done);
 
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "the host logged out on the Mun and is back there");
-        Expect.inventoryHolds(c, "ntmspace:oxy_plss", 1);
-        Expect.inventoryHolds(c, "hbm:linker", 1);
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "the host logged out on the Mun and is back there");
+        Expect.inventoryHolds(c, "geospace:oxy_plss", 1);
+        Expect.inventoryHolds(c, "geontm:linker", 1);
         c.screenshot("00-host-on-mun");
 
         c.cmd("gamemode creative");
         c.cmd("effect give @s minecraft:resistance 1000 255 true");
         satellite(c, "minecraft:overworld", 70);
         satellite(c, "minecraft:overworld", 71);
-        satellite(c, "ntmspace:dres", 72);
-        satellite(c, "ntmspace:duna", 73);
+        satellite(c, "geospace:dres", 72);
+        satellite(c, "geospace:duna", 73);
 
         c.cmd("execute in minecraft:overworld run tp @s 13.5 -58 40.5");
         c.waitTicks(60);
         Expect.equal("minecraft:overworld", c.status().get("dimension").getAsString(), "on Kerbin beside DE: Space's rocket");
         JsonObject params = new JsonObject();
         params.addProperty("radius", 8);
-        params.addProperty("type", "ntmspace:entity_rideable_rocket");
+        params.addProperty("type", "geospace:entity_rideable_rocket");
         params.addProperty("server", true);
         JsonArray found = c.query("entities", params).getAsJsonArray("entities");
         int rockets = 0;
-        if (found != null) for (JsonElement e : found) if (e.getAsJsonObject().get("type").getAsString().equals("ntmspace:entity_rideable_rocket")) rockets++;
+        if (found != null) for (JsonElement e : found) if (e.getAsJsonObject().get("type").getAsString().equals("geospace:entity_rideable_rocket")) rockets++;
         Expect.that(rockets == 1, "DE: Space's rocket is NTM: Space's: " + found);
         c.screenshot("01-rocket-on-kerbin");
 
@@ -85,12 +85,12 @@ public class DeSpaceRealWorld implements Scenario {
                 c.waitTicks(40);
                 c.screenshot("03-transfer");
             }
-            landed = !c.logSinceMark("Rocket .* -> LANDED in .*ntmspace:mun").isEmpty();
+            landed = !c.logSinceMark("Rocket .* -> LANDED in .*geospace:mun").isEmpty();
         }
         Expect.that(transfer, "the rocket went into transfer: " + c.logSinceMark("Rocket"));
         Expect.that(landed, "the rocket landed on the Mun, where its drive points: " + c.logSinceMark("Rocket"));
         c.waitTicks(40);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "the pilot is on the Mun");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "the pilot is on the Mun");
         c.screenshot("04-mun-landed");
         c.key("key.togglePerspective");
         c.key("key.togglePerspective");

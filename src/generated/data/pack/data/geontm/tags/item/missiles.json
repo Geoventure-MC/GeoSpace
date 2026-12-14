@@ -1,0 +1,28 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:combat_drop",
+    "geospace:gas_dock",
+    "geospace:launch_pad_rocket",
+    "geospace:machine_rocket_assembly",
+    "geospace:mp_fuselage_10_hydrazine",
+    "geospace:mp_fuselage_20_hydrazine",
+    "geospace:mp_thruster_10_hydrazine",
+    "geospace:mp_thruster_20_hydrazine",
+    "geospace:mp_thruster_20_hydrogen",
+    "geospace:mp_thruster_20_hydrogen_dual",
+    "geospace:mp_thruster_20_hydrogen_triple",
+    "geospace:mp_thruster_20_methalox",
+    "geospace:mp_thruster_20_methalox_dual",
+    "geospace:mp_thruster_20_methalox_triple",
+    "geospace:rp_c_20",
+    "geospace:rp_f_20_1",
+    "geospace:rp_f_20_12",
+    "geospace:rp_f_20_3",
+    "geospace:rp_f_20_6",
+    "geospace:rp_l_20",
+    "geospace:rp_pod_20",
+    "geospace:rp_sc_20",
+    "geospace:sat_dyson_relay"
+  ]
+}

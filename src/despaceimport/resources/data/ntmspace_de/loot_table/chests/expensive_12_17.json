@@ -5,11 +5,11 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "hbm:chests/expensive"
+          "value": "geontm:chests/expensive"
         }
       ],
       "rolls": {
-        "type": "ntmspace_de:wand_loot_scaled",
+        "type": "geospace_de:wand_loot_scaled",
         "value": {
           "type": "minecraft:uniform",
           "max": 17.0,
@@ -18,5 +18,5 @@
       }
     }
   ],
-  "random_sequence": "ntmspace_de:chests/expensive_12_17"
+  "random_sequence": "geospace_de:chests/expensive_12_17"
 }

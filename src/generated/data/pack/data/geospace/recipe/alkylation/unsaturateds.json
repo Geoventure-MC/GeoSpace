@@ -1,0 +1,23 @@
+{
+  "type": "geospace:alkylation",
+  "name": "alkylation.unsaturateds",
+  "input_fluids": [
+    {
+      "type": "geontm:unsaturateds",
+      "amount": 100
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:aromatics",
+      "amount": 70
+    },
+    {
+      "type": "geontm:petroleum",
+      "amount": 30
+    }
+  ],
+  "duration": 2,
+  "power": 4000,
+  "order": 1
+}

@@ -1,0 +1,12 @@
+{
+  "type": "geontm:combination",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_byproduct_ike_hazard"
+  },
+  "item_output": "geospace:bedrock_ore_sulfuric_roasted_ike_hazard",
+  "fluid_output": {
+    "type": "geontm:vitriol",
+    "amount": 50
+  },
+  "order": 260
+}

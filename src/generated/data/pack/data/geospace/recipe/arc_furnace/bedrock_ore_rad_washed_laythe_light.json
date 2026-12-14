@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_laythe_light"
+  },
+  "molten_outputs": [
+    {
+      "material": "hafnium",
+      "amount": 72
+    }
+  ],
+  "order": 482
+}

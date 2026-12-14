@@ -1,0 +1,9 @@
+{
+  "type": "geontm:shredder",
+  "input": "#c:raw_materials/australium",
+  "output": {
+    "id": "geontm:powder_australium",
+    "count": 2
+  },
+  "chance": 0.667
+}

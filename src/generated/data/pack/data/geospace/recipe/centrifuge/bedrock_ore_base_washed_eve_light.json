@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_eve_light"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_eve_light",
+    "geospace:bedrock_ore_primary_eve_light",
+    "minecraft:gravel"
+  ],
+  "order": 662
+}

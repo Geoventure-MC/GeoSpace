@@ -1,0 +1,22 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:crystal_nickel"
+  },
+  "outputs": [
+    {
+      "id": "geospace:powder_nickel",
+      "count": 2
+    },
+    {
+      "id": "geospace:powder_nickel",
+      "count": 2
+    },
+    {
+      "id": "geontm:powder_iron",
+      "count": 2
+    },
+    "geontm:powder_titanium"
+  ],
+  "order": 179
+}

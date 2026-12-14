@@ -1,18 +1,18 @@
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
 /**
- * hbm-space behaviour that runs through HBM and Golem Core hooks:
+ * hbm-space behaviour that runs through GEONTM and GeoCore hooks:
  *
  * <ul>
  *   <li>a survival player who places an assembly machine around themselves walks out of it without suffocating
  *       (hbm-space {@code BlockDummyable.internalPlayers}), and collides with it again once outside;</li>
- *   <li>drinking coffee leaves exactly one {@code ntmspace:cmug_empty};</li>
- *   <li>HBM keys renamed by Space read Space's names ({@code block.hbm.moon_turf} is "Mun Turf");</li>
+ *   <li>drinking coffee leaves exactly one {@code geospace:cmug_empty};</li>
+ *   <li>GEONTM keys renamed by Space read Space's names ({@code block.hbm.moon_turf} is "Mun Turf");</li>
  *   <li>hbm-space's config keys are in {@code config/ntmspace.cfg}.</li>
  * </ul>
  */
@@ -58,13 +58,13 @@ public final class ReviewFixes implements Scenario {
         // Space places a multiblock clicked on a wall against that wall, so a 3-deep machine clicked on a wall two
         // blocks south of the player reaches back over the player.
         c.cmd("fill " + (x - 3) + " " + (y + 1) + " " + (z + 2) + " " + (x + 3) + " " + (y + 4) + " " + (z + 2) + " minecraft:stone");
-        Fixtures.giveOnly(c, "hbm:machine_assembly_machine", 1);
+        Fixtures.giveOnly(c, "geontm:machine_assembly_machine", 1);
         c.lookAt(x + 0.5, y + 1.5, z + 1.98);
         c.waitTicks(2);
         c.use();
         c.waitTicks(10);
         String feet = c.block(x, y + 1, z).toString();
-        Expect.that(feet.contains("hbm:"), "the machine was placed around the player; block at feet " + feet);
+        Expect.that(feet.contains("geontm:"), "the machine was placed around the player; block at feet " + feet);
         c.screenshot("00-inside-machine");
 
         c.look(180, 0);
@@ -98,12 +98,12 @@ public final class ReviewFixes implements Scenario {
         c.cmd("effect give @s minecraft:hunger 3 100 true");
         c.waitTicks(70);
         c.cmd("effect clear @s");
-        Fixtures.giveOnly(c, "hbm:coffee", 1);
+        Fixtures.giveOnly(c, "geontm:coffee", 1);
         c.use(45);
         c.waitTicks(10);
         String inv = c.inventory().toString();
-        Expect.that(count(inv, "ntmspace:cmug_empty") == 1, "drinking coffee leaves one empty mug; inventory " + inv);
-        Expect.that(!inv.contains("\"hbm:coffee\""), "the coffee was drunk; inventory " + inv);
+        Expect.that(count(inv, "geospace:cmug_empty") == 1, "drinking coffee leaves one empty mug; inventory " + inv);
+        Expect.that(!inv.contains("\"geontm:coffee\""), "the coffee was drunk; inventory " + inv);
         c.cmd("gamemode creative");
         c.cmd("clear @s");
     }

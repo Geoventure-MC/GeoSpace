@@ -1,18 +1,18 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * NTM: Space's Mun slice (M1), on a real client:
  *
  * <ul>
- *   <li>{@code /ntmspace tp mun} puts the player in {@code ntmspace:mun};</li>
+ *   <li>{@code /ntmspace tp mun} puts the player in {@code geospace:mun};</li>
  *   <li>{@code /ntmspace check mun} compares the generator's columns with the 1.7 terrain port ("mun_check OK");</li>
  *   <li>gravity: a standing jump on the Mun rises several times higher than on Kerbin (hbm-space's g/1.6 scale
- *       through the vanilla gravity attribute, Golem Core's backport on 1.20.1);</li>
+ *       through the vanilla gravity attribute, GeoCore's backport on 1.20.1);</li>
  *   <li>breathing: a vanilla furnace with coal lights on Kerbin and stays unlit on the Mun (no air), while lava
- *       still lights it there (HBM {@code Environment.BREATHING} through Golem {@code Furnaces.IGNITION});</li>
+ *       still lights it there (GEONTM {@code Environment.BREATHING} through GeoCore {@code Furnaces.IGNITION});</li>
  *   <li>a coal furnace lights on the Mun where the probe addon seals the spot: its hook phase is ordered before NTM:
  *       Space's ({@code /ntmprobe seal});</li>
- *   <li>a powered HBM fan blows an item away on Kerbin and moves nothing on the Mun (hbm-space: no air, no fan);</li>
+ *   <li>a powered GEONTM fan blows an item away on Kerbin and moves nothing on the Mun (hbm-space: no air, no fan);</li>
  *   <li>screenshots: 00-mun-surface, 01-mun-furnaces, 02-kerbin-furnace, the Mun's sky 03-zenith and 04-horizons
  *       (stars, sun and flare, Kerbin with its phase, the other bodies as points).</li>
  * </ul>
@@ -61,7 +61,7 @@ public final class MunSlice implements Scenario {
         c.cmd("ntmspace tp mun");
         c.waitTicks(40);
         String dim = c.status().get("dimension").getAsString();
-        Expect.equal("ntmspace:mun", dim, "dimension after /ntmspace tp mun");
+        Expect.equal("geospace:mun", dim, "dimension after /ntmspace tp mun");
         c.waitTicks(20);
         c.screenshot("00-mun-surface");
 
@@ -112,11 +112,11 @@ public final class MunSlice implements Scenario {
         Expect.logCleanSinceMark(c, "(?i)(exception|error).*(ntmspace|golem)");
     }
 
-    /** A powered HBM fan facing east at x -4, z -3 (on the platform), an item one block in front: how far east it went in 40 ticks. */
+    /** A powered GEONTM fan facing east at x -4, z -3 (on the platform), an item one block in front: how far east it went in 40 ticks. */
     private static double fanPush(Client c) {
         int z = -3;
         c.cmd("setblock -5 " + (Y + 1) + " " + z + " minecraft:redstone_block");
-        c.cmd("setblock -4 " + (Y + 1) + " " + z + " hbm:fan[facing=east]");
+        c.cmd("setblock -4 " + (Y + 1) + " " + z + " geontm:fan[facing=east]");
         c.cmd("kill @e[type=item,distance=..30]");
         boolean legacy = c.node().startsWith("1.20.1");
         c.cmd("summon item -2.5 " + (Y + 1) + " " + (z + 0.5) + " {PickupDelay:32767,Item:{id:\"minecraft:stone\","

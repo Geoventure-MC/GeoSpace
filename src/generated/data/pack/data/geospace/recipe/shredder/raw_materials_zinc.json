@@ -1,0 +1,9 @@
+{
+  "type": "geontm:shredder",
+  "input": "#c:raw_materials/zinc",
+  "output": {
+    "id": "geospace:powder_zinc",
+    "count": 2
+  },
+  "chance": 0.667
+}

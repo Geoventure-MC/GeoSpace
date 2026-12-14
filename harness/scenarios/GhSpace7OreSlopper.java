@@ -1,7 +1,7 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * NTM: Space issue 7: with NTM: Space the ore slopper's JEI page listed every body's ore types in one recipe, a grid far
@@ -19,7 +19,7 @@ public final class GhSpace7OreSlopper implements Scenario {
         c.markLog();
         // EMI takes JEI's runtime over, so a run with EMI checks EMI's page instead
         if (!has(c, "emi")) {
-            long recipes = open(c, "hbm:ore_slopper", "01-jei-ore-slopper");
+            long recipes = open(c, "geontm:ore_slopper", "01-jei-ore-slopper");
             System.out.println("[GhSpace7] JEI ore slopper recipes: " + recipes);
             Expect.that(recipes == 10, "one ore slopper recipe per celestial body with a table (10): " + recipes);
             for (int page = 2; page <= 4; page++) {
@@ -31,16 +31,16 @@ public final class GhSpace7OreSlopper implements Scenario {
             }
             c.key("escape");
             c.waitTicks(10);
-            open(c, "hbm:centrifuge", "05-jei-centrifuge");
+            open(c, "geontm:centrifuge", "05-jei-centrifuge");
             c.key("escape");
             c.waitTicks(10);
-            open(c, "hbm:crystallizer", "06-jei-crystallizer");
+            open(c, "geontm:crystallizer", "06-jei-crystallizer");
             c.key("escape");
             c.waitTicks(10);
         } else {
             JsonObject p = new JsonObject();
             p.addProperty("op", "open");
-            p.addProperty("category", "hbm:ore_slopper");
+            p.addProperty("category", "geontm:ore_slopper");
             JsonObject opened = c.query("emi", p);
             c.waitTicks(30);
             c.screenshot("07-emi-ore-slopper");
@@ -49,7 +49,7 @@ public final class GhSpace7OreSlopper implements Scenario {
             c.key("escape");
             c.waitTicks(10);
         }
-        // HBM and NTM: Space both listed the patrol drone in the machines tab; 1.21.1 NeoForge then refused the tab
+        // GEONTM and NTM: Space both listed the patrol drone in the machines tab; 1.21.1 NeoForge then refused the tab
         c.cmd("gamemode creative");
         c.key("e");
         c.waitTicks(20);

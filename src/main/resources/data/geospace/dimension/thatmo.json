@@ -1,0 +1,10 @@
+{
+  "type": "geospace:thatmo",
+  "generator": {
+    "type": "geospace:thatmo",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "geospace:thatmo"
+    }
+  }
+}

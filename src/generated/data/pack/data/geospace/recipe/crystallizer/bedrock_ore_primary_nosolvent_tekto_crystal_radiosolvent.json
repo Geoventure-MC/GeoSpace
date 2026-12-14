@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_nosolvent_tekto_crystal"
+  },
+  "acid": {
+    "type": "geontm:radiosolvent",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_rad_tekto_crystal",
+  "duration": 200,
+  "order": 1866
+}

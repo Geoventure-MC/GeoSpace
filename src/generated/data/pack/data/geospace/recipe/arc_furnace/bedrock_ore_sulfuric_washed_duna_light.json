@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_washed_duna_light"
+  },
+  "molten_outputs": [
+    {
+      "material": "nickel_pure",
+      "amount": 216
+    }
+  ],
+  "order": 211
+}

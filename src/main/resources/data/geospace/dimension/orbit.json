@@ -1,0 +1,10 @@
+{
+  "type": "geospace:orbit",
+  "generator": {
+    "type": "geospace:orbit",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "geospace:orbit"
+    }
+  }
+}

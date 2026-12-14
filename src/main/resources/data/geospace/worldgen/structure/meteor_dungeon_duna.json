@@ -1,0 +1,15 @@
+{
+  "type": "geospace:body_nbt",
+  "biomes": [
+    "geospace:duna_plains",
+    "geospace:duna_lowlands",
+    "geospace:duna_polar",
+    "geospace:duna_hills",
+    "geospace:duna_polar_hills"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn": "meteor_dungeon",
+  "body": "duna"
+}

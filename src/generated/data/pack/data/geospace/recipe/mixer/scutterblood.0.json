@@ -1,0 +1,23 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.scutterblood.0",
+  "input_items": [
+    {
+      "ingredient": "geospace:scuttertail"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:hcl",
+      "amount": 300
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:scutterblood",
+      "amount": 550
+    }
+  ],
+  "duration": 50,
+  "order": 43
+}

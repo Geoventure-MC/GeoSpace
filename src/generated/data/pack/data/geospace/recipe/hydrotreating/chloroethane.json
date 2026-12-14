@@ -1,0 +1,19 @@
+{
+  "type": "geontm:hydrotreating",
+  "input": "geospace:chloroethane",
+  "hydrogen": {
+    "type": "geontm:hydrogen",
+    "amount": 10,
+    "pressure": 1
+  },
+  "outputs": [
+    {
+      "type": "geospace:vinyl",
+      "amount": 50
+    },
+    {
+      "type": "geontm:chlorine",
+      "amount": 20
+    }
+  ]
+}

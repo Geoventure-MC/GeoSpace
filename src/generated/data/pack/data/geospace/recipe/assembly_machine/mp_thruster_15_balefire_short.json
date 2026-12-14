@@ -1,0 +1,39 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.mp_thruster_15_balefire_short",
+  "input_items": [
+    {
+      "ingredient": "geontm:seg_15"
+    },
+    {
+      "ingredient": "geontm:plate_polymer",
+      "count": 8
+    },
+    {
+      "ingredient": "geontm:pwr_fuel"
+    },
+    {
+      "ingredient": "#c:ingots/desh",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:plates/saturnite",
+      "count": 12
+    },
+    {
+      "material": "copper",
+      "shape": "castplate",
+      "count": 2
+    },
+    {
+      "ingredient": "geontm:ingot_uranium_fuel",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    "geontm:mp_thruster_15_balefire_short"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90916
+}

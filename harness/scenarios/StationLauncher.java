@@ -1,12 +1,12 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * NTM: Space's orbital station launcher (hbm-space {@code TileEntityOrbitalStationLauncher}) on a real client, in orbit:
  *
  * <ul>
  *   <li>a station is launched over Kerbin ({@code /ntmstations launch 5 7 kerbin}) and the player moved to it;</li>
- *   <li>{@code ntmspace:orbital_station_launcher} is placed by hand on a temporary platform beside the station, which is
+ *   <li>{@code geospace:orbital_station_launcher} is placed by hand on a temporary platform beside the station, which is
  *       then removed so the launcher hangs in the void like a station port;</li>
  *   <li>R1's parts (rp_c_20, rp_f_20_12, rp_l_20, mp_thruster_20_kerosene) go into slots 3..6: the launcher's tanks become
  *       kerosene and peroxide (block-entity NBT {@code t0_type}/{@code t1_type}) and the rocket hangs under the port
@@ -45,25 +45,25 @@ public final class StationLauncher implements Scenario {
         c.cmd("ntmstations launch " + GX + " " + GZ + " kerbin");
         c.cmd("ntmstations tp " + GX + " " + GZ);
         c.waitTicks(60);
-        Expect.equal("ntmspace:orbit", c.status().get("dimension").getAsString(), "dimension after /ntmstations tp");
+        Expect.equal("geospace:orbit", c.status().get("dimension").getAsString(), "dimension after /ntmstations tp");
 
         // the launcher, placed by hand beside the station
         int px = X + 16, py = CORE_Y, pz = Z;
         Fixtures.platform(c, px, py, pz, 6);
-        Fixtures.placeOnTop(c, "ntmspace:orbital_station_launcher", px, py, pz);
+        Fixtures.placeOnTop(c, "geospace:orbital_station_launcher", px, py, pz);
         int[] core = core(c, px, py + 1, pz);
-        Expect.block(c, core[0], core[1], core[2], "ntmspace:orbital_station_launcher");
+        Expect.block(c, core[0], core[1], core[2], "geospace:orbital_station_launcher");
         c.cmd("fill " + (px - 6) + " " + py + " " + (pz - 6) + " " + (px + 6) + " " + py + " " + (pz + 6) + " minecraft:air");
         c.waitTicks(2);
 
         String at = core[0] + " " + core[1] + " " + core[2];
-        c.cmd("item replace block " + at + " container.3 with ntmspace:rp_c_20");
-        c.cmd("item replace block " + at + " container.4 with ntmspace:rp_f_20_12");
-        c.cmd("item replace block " + at + " container.5 with ntmspace:rp_l_20");
-        c.cmd("item replace block " + at + " container.6 with hbm:mp_thruster_20_kerosene");
+        c.cmd("item replace block " + at + " container.3 with geospace:rp_c_20");
+        c.cmd("item replace block " + at + " container.4 with geospace:rp_f_20_12");
+        c.cmd("item replace block " + at + " container.5 with geospace:rp_l_20");
+        c.cmd("item replace block " + at + " container.6 with geontm:mp_thruster_20_kerosene");
         c.waitTicks(10);
         String nbt = nbt(c, core);
-        Expect.that(nbt.contains("hbm:kerosene") && nbt.contains("hbm:peroxide"), "R1 gives kerosene and peroxide tanks; nbt " + nbt);
+        Expect.that(nbt.contains("geontm:kerosene") && nbt.contains("geontm:peroxide"), "R1 gives kerosene and peroxide tanks; nbt " + nbt);
 
         c.teleport(core[0] + 14.5, core[1] - 8, core[2] + 0.5);
         c.lookAt(core[0] + 0.5, core[1] - 8, core[2] + 0.5);
@@ -86,14 +86,14 @@ public final class StationLauncher implements Scenario {
         for (int i = 0; i < 9; i++) {
             JsonObject s = c.slot(hotbar + i);
             if (s == null || s.get("empty").getAsBoolean()) continue;
-            if (s.get("id").getAsString().equals("ntmspace:hard_drive_full_mun")) driveSlot = hotbar + i;
+            if (s.get("id").getAsString().equals("geospace:hard_drive_full_mun")) driveSlot = hotbar + i;
         }
         Expect.that(driveSlot >= 0, "the Mun drive is in the hotbar");
         c.slotClick(driveSlot, 0, "PICKUP");
         c.waitTicks(2);
         c.slotClick(0, 0, "PICKUP");
         c.waitTicks(5);
-        Expect.slotHolds(c, 0, "ntmspace:hard_drive_full_mun", 1);
+        Expect.slotHolds(c, 0, "geospace:hard_drive_full_mun", 1);
 
         c.cmd("data merge block " + at + " {t0:64000,t1:64000}");
         c.waitTicks(20);
@@ -107,7 +107,7 @@ public final class StationLauncher implements Scenario {
 
         JsonObject params = new JsonObject();
         params.addProperty("radius", 30);
-        params.addProperty("type", "ntmspace:entity_rideable_rocket");
+        params.addProperty("type", "geospace:entity_rideable_rocket");
         params.addProperty("server", true);
         com.google.gson.JsonArray found = c.query("entities", params).getAsJsonArray("entities");
         // the type filter matches by prefix, so it also lists the rocket's cap hitbox (hbm-space's
@@ -116,8 +116,8 @@ public final class StationLauncher implements Scenario {
         if (found != null) {
             for (com.google.gson.JsonElement e : found) {
                 String type = e.getAsJsonObject().get("type").getAsString();
-                if (type.equals("ntmspace:entity_rideable_rocket")) rocketCount++;
-                else if (type.equals("ntmspace:entity_rideable_rocket_dummy")) dummyCount++;
+                if (type.equals("geospace:entity_rideable_rocket")) rocketCount++;
+                else if (type.equals("geospace:entity_rideable_rocket_dummy")) dummyCount++;
             }
         }
         Expect.that(rocketCount == 1 && dummyCount <= 1, "COMMIT TO LAUNCH spawns one rocket (and at most its one cap hitbox): " + found);

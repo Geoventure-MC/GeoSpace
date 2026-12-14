@@ -1,13 +1,13 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * NTM: Space's sealed rooms and breathing (hbm-space {@code handler/atmosphere}, {@code TileEntityAirPump},
  * {@code EntityEffectHandler.handleOxy}), on a real client on the Mun:
  *
  * <ul>
- *   <li>a hollow stone room with an air vent ({@code ntmspace:air_vent}) filled with oxygen becomes a sealed room: the
+ *   <li>a hollow stone room with an air vent ({@code geospace:air_vent}) filled with oxygen becomes a sealed room: the
  *       vent's room holds 0.2 atm of oxygen ({@code /ntmspace atmosphere} inside logs {@code breathable=true room=true});</li>
- *   <li>a coal furnace inside the room lights, one outside on the airless Mun does not (HBM {@code Environment.BREATHING}
+ *   <li>a coal furnace inside the room lights, one outside on the airless Mun does not (GEONTM {@code Environment.BREATHING}
  *       answered by the room);</li>
  *   <li>a survival player outside without a suit loses oxygen (100 to about 40 in 60 ticks, the HUD shows the bubble row)
  *       and gets it back at once inside the room;</li>
@@ -40,14 +40,14 @@ public final class SealedRoom implements Scenario {
         c.cmd("gamemode creative");
         c.cmd("ntmspace tp mun");
         c.waitTicks(40);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp mun");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp mun");
         c.cmd("tp @s 46 " + (Y + 1) + " 4");
         c.waitTicks(20);
         Fixtures.platform(c, 40, Y, 0, 8);
 
         // the room: a hollow 7 x 5 x 7 stone box, inside 5 x 3 x 5, an air vent on its floor
         c.cmd("fill 37 " + (Y + 1) + " -3 43 " + (Y + 5) + " 3 minecraft:stone hollow");
-        c.cmd("setblock 40 " + (Y + 2) + " 0 ntmspace:air_vent");
+        c.cmd("setblock 40 " + (Y + 2) + " 0 geospace:air_vent");
         furnace(c, 42, Y + 2, 2, "minecraft:coal");   // inside
         furnace(c, 45, Y + 1, 0, "minecraft:coal");   // outside, on the platform
         c.waitTicks(5);
@@ -102,7 +102,7 @@ public final class SealedRoom implements Scenario {
         int oxygen = Integer.parseInt(outside.replaceAll(".*oxygen=(-?\\d+).*", "$1"));
         Expect.that(oxygen < 60 && oxygen > 0, "60 ticks outside without a suit leave about 40 oxygen: " + oxygen);
         Expect.that(inside.contains("breathable=true") && inside.contains("room=true") && inside.contains("oxygen=100")
-                && inside.contains("hbm:oxygen=0.2"), "inside: the room's 0.2 atm of oxygen, breath restored: " + inside);
+                && inside.contains("geontm:oxygen=0.2"), "inside: the room's 0.2 atm of oxygen, breath restored: " + inside);
         if (wallGone) Expect.that(opened.contains("room=false"), "an opened room is voided: " + opened);
         Expect.logCleanSinceMark(c, "(?i)(exception|error).*(ntmspace|golem)");
     }

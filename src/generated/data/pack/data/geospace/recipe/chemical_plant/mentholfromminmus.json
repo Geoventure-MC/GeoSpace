@@ -1,0 +1,30 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.mentholfromminmus",
+  "input_items": [
+    {
+      "ingredient": "geospace:minmus_smooth",
+      "count": 40
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:steam",
+      "amount": 350
+    },
+    {
+      "type": "geontm:sulfuric_acid",
+      "amount": 500
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geospace:ingot_menthol",
+      "count": 15
+    }
+  ],
+  "duration": 50,
+  "power": 300,
+  "custom_localization": true,
+  "order": 115
+}

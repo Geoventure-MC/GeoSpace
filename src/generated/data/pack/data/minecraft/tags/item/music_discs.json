@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:record_gs",
+    "geospace:record_gp",
+    "geospace:record_el"
+  ]
+}

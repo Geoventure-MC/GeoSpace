@@ -1,0 +1,25 @@
+{
+  "type": "geontm:arc_welder",
+  "ingredients": [
+    {
+      "material": "stainless",
+      "shape": "weldedplate",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:rp_f_20_6"
+    },
+    {
+      "material": "titanium",
+      "shape": "shell",
+      "count": 6
+    }
+  ],
+  "fluid": {
+    "type": "geontm:oxygen",
+    "amount": 500
+  },
+  "output": "geospace:rp_f_20_12",
+  "duration": 250,
+  "consumption": 60000
+}

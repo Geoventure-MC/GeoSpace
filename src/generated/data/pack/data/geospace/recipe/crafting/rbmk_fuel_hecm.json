@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geontm:rbmk_fuel_empty",
+    "#c:billets/cm245",
+    "#c:billets/cm245",
+    "#c:billets/cm245",
+    "#c:billets/cm245",
+    "#c:billets/cm245",
+    "#c:billets/cm245",
+    "#c:billets/cm245",
+    "#c:billets/cm245"
+  ],
+  "result": {
+    "id": "geospace:rbmk_fuel_hecm"
+  }
+}

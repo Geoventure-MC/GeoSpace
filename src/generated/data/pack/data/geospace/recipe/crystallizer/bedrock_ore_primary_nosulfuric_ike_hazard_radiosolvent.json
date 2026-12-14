@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_nosulfuric_ike_hazard"
+  },
+  "acid": {
+    "type": "geontm:radiosolvent",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_rad_ike_hazard",
+  "duration": 200,
+  "order": 1546
+}

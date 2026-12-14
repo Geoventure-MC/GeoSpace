@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_silicon",
+    "geospace:ore_silicon_dres",
+    "geospace:ore_silicon_duna",
+    "geospace:ore_silicon_eve",
+    "geospace:ore_silicon_ike",
+    "geospace:ore_silicon_laythe",
+    "geospace:ore_silicon_minmus",
+    "geospace:ore_silicon_moho",
+    "geospace:ore_silicon_mun",
+    "geospace:ore_silicon_tekto"
+  ]
+}

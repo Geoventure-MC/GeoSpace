@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geontm:powder_desh_mix",
+    "geontm:nugget_mercury",
+    "geontm:nugget_mercury",
+    "#c:dusts/any_coke"
+  ],
+  "result": {
+    "id": "geontm:powder_desh_ready"
+  }
+}

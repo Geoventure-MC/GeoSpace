@@ -1,21 +1,21 @@
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * HBM's chemical plant as a datapack table, with NTM: Space on top (M1):
+ * GEONTM's chemical plant as a datapack table, with NTM: Space on top (M1):
  * <ul>
- *   <li>the client received the table in Golem Core's sync packet: 103 rows. HBM defines 95, 13 of them config
+ *   <li>the client received the table in GeoCore's sync packet: 103 rows. GEONTM defines 95, 13 of them config
  *       branches ({@code requires}) that leave at load under the default config; NTM: Space removes six of the rest
  *       ({@code recipe_removals/chemical_plant.json}) and the probe {@code chem.cobble}. NTM: Space adds 33, 7 of them
  *       config branches; the probe adds {@code chem.probe_gas} and the one conditional row that holds with NTM: Space:
  *       95 - 13 - 6 - 1 + 26 + 2.
- *       It includes {@code ntmspace:chemical_plant/hcl} and not {@code hbm:chemical_plant/oxygen};</li>
+ *       It includes {@code geospace:chemical_plant/hcl} and not {@code geontm:chemical_plant/oxygen};</li>
  *   <li>the machine's recipe selector lists the addon's row: searching "hydrochloric" finds it, a click picks it and the
  *       machine saves {@code chem.hcl} (10-selector-search, 11-machine-tooltip);</li>
  *   <li>searching "oxygen" finds nothing in the chemical plant (12-oxygen-gone).</li>
@@ -45,32 +45,32 @@ public final class SpaceChemicalPlant implements Scenario {
         c.markLog();
 
         JsonObject params = new JsonObject();
-        params.addProperty("table", "hbm:chemical_plant");
+        params.addProperty("table", "geontm:chemical_plant");
         JsonObject table = c.query("recipe_table", params);
         List<String> ids = new ArrayList<>();
         for (JsonElement id : table.getAsJsonArray("ids")) ids.add(id.getAsString());
         System.out.println("[chem] " + c.node() + " client received " + ids.size() + " chemical plant rows");
         Expect.equal(103, ids.size(), "chemical plant rows the client received (95 - 13 - 6 - 1 + 26 + 2)");
-        Expect.that(!ids.contains("hbm:chemical_plant/biogas") && ids.contains("ntmspace:chemical_plant/biogas")
-                && !ids.contains("hbm:chemical_plant/rubber") && ids.contains("ntmspace:chemical_plant/rubber"),
-                "NTM: Space's biogas and rubber rows replace HBM's");
-        Expect.that(ids.contains("ntmprobe:chemical_plant/probe_gas") && !ids.contains("hbm:chemical_plant/cobble"),
+        Expect.that(!ids.contains("geontm:chemical_plant/biogas") && ids.contains("geospace:chemical_plant/biogas")
+                && !ids.contains("geontm:chemical_plant/rubber") && ids.contains("geospace:chemical_plant/rubber"),
+                "NTM: Space's biogas and rubber rows replace GEONTM's");
+        Expect.that(ids.contains("ntmprobe:chemical_plant/probe_gas") && !ids.contains("geontm:chemical_plant/cobble"),
                 "the probe addon's row is on the client and the row it removes is not");
-        Expect.that(ids.contains("ntmspace:chemical_plant/hcl"), "the client has NTM: Space's chem.hcl row");
-        Expect.that(!ids.contains("hbm:chemical_plant/oxygen") && !ids.contains("hbm:chemical_plant/birkeland"),
+        Expect.that(ids.contains("geospace:chemical_plant/hcl"), "the client has NTM: Space's chem.hcl row");
+        Expect.that(!ids.contains("geontm:chemical_plant/oxygen") && !ids.contains("geontm:chemical_plant/birkeland"),
                 "the air recipes NTM: Space switches off are not on the client");
-        Expect.that(ids.contains("hbm:chemical_plant/hydrogen"), "HBM's own rows are on the client");
+        Expect.that(ids.contains("geontm:chemical_plant/hydrogen"), "GEONTM's own rows are on the client");
 
         Fixtures.platform(c, CHEM_X, Y, Z, 8);
         c.cmd("fill -8 " + L + " -8 8 " + (L + 5) + " 8 minecraft:air");
         c.cmd("gamerule sendCommandFeedback false");
-        Fixtures.giveOnly(c, "hbm:machine_chemical_plant", 1);
+        Fixtures.giveOnly(c, "geontm:machine_chemical_plant", 1);
         standAt(c, CHEM_X + 0.5, L, Z + 1 + 2 + 0.5);
         c.lookAt(CHEM_X + 0.5, Y + 0.98, Z + 1 + 0.5);
         c.waitTicks(3);
         c.use(2);
         c.waitTicks(4);
-        Expect.block(c, CHEM_X, L, Z, "hbm:machine_chemical_plant");
+        Expect.block(c, CHEM_X, L, Z, "geontm:machine_chemical_plant");
 
         open(c);
         JsonObject s = c.screen();

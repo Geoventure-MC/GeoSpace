@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_washed_tekto_heavy"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_lead",
+      "count": 9
+    },
+    "geospace:bedrock_ore_crumbs_tekto_heavy"
+  ],
+  "order": 927
+}

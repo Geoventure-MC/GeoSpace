@@ -1,0 +1,130 @@
+{
+  "entries": [
+    {
+      "item": "geontm:nugget_u235",
+      "min": 3,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "geontm:nugget_pu238",
+      "min": 3,
+      "max": 12,
+      "weight": 5
+    },
+    {
+      "item": "geontm:nugget_ra226",
+      "min": 3,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "geospace:oxy_pinwheel",
+      "min": 1,
+      "max": 1,
+      "weight": 1
+    },
+    {
+      "item": "geontm:gas_mask_m65",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "geontm:gas_mask_mono",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "geontm:gas_mask_filter",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "geontm:powder_iodine",
+      "min": 1,
+      "max": 1,
+      "weight": 1
+    },
+    {
+      "item": "geontm:powder_bromine",
+      "min": 1,
+      "max": 2,
+      "weight": 1
+    },
+    {
+      "item": "geontm:hazmat_kit",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "geontm:gun_carbine",
+      "min": 1,
+      "max": 1,
+      "weight": 2
+    },
+    {
+      "item": "geontm:ammo_standard_r762_fmj",
+      "min": 8,
+      "max": 32,
+      "weight": 4
+    },
+    {
+      "item": "geontm:yellow_barrel",
+      "min": 1,
+      "max": 3,
+      "weight": 3
+    },
+    {
+      "item": "geontm:powder_neptunium",
+      "min": 1,
+      "max": 1,
+      "weight": 1
+    },
+    {
+      "item": "geontm:pwr_fuel_meu",
+      "min": 1,
+      "max": 3,
+      "weight": 3
+    },
+    {
+      "item": "geontm:pwr_fuel_mep",
+      "min": 1,
+      "max": 3,
+      "weight": 3
+    },
+    {
+      "item": "geontm:pwr_fuel_heu235",
+      "min": 1,
+      "max": 3,
+      "weight": 4
+    },
+    {
+      "item": "minecraft:paper",
+      "min": 1,
+      "max": 6,
+      "weight": 5
+    },
+    {
+      "item": "minecraft:clock",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "minecraft:compass",
+      "min": 1,
+      "max": 1,
+      "weight": 3
+    },
+    {
+      "item": "minecraft:book",
+      "min": 1,
+      "max": 5,
+      "weight": 4
+    }
+  ]
+}

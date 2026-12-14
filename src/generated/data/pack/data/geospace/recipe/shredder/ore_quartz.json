@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:ore_quartz",
+  "output": {
+    "id": "geontm:powder_quartz",
+    "count": 2
+  }
+}

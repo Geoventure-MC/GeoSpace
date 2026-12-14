@@ -1,0 +1,12 @@
+{
+  "type": "geontm:combination",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_byproduct_duna_light"
+  },
+  "item_output": "geospace:bedrock_ore_sulfuric_roasted_duna_light",
+  "fluid_output": {
+    "type": "geontm:vitriol",
+    "amount": 50
+  },
+  "order": 125
+}

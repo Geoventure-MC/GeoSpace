@@ -1,0 +1,31 @@
+{
+  "type": "geontm:component_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "items": [
+        "geospace:powder_coffee"
+      ]
+    },
+    {
+      "items": [
+        "minecraft:milk_bucket"
+      ]
+    },
+    {
+      "items": [
+        "minecraft:potion"
+      ],
+      "remainder": "minecraft:air",
+      "potion": "minecraft:water"
+    },
+    {
+      "items": [
+        "minecraft:sugar"
+      ]
+    }
+  ],
+  "result": {
+    "id": "geontm:coffee"
+  }
+}

@@ -1,4 +1,4 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * NTM: Space's skies and weather on a real client (hbm-space {@code SkyProviderCelestial}, {@code WorldProviderCelestial}
@@ -10,26 +10,26 @@ import dev.golem.harness.api.*;
  *       {@code <body>-zenith}. A human checks the sun, the sunset fan (blue on Duna, green on Eve, none in vacuum but the
  *       airless charged-dust specks on the Mun, Minmus, Ike, Dres and Moho), the atmosphere glow around Kerbin, Duna,
  *       Eve, Laythe and Jool, Sarnus' rings from Tekto, and Dres' own rings over its horizon. {@code <body>-sunset-ground}
- *       looks down at the platform: its light is 1.7's light map from the body's sun brightness (Golem
+ *       looks down at the platform: its light is 1.7's light map from the body's sun brightness (GeoCore
  *       {@code Lightmaps.useClassicFormula} on 26.1). The body's weather is cleared first and Eve's shots are taken
  *       between lightning flashes, so every node shoots the same sky.</li>
  *   <li>Eve's weather ({@code /ntmspace weather thunder}): the level's rain and thunder follow the body's weather trait
- *       (query {@code ntmspace_sky}: rain and thunder above 0.6), then a lightning flash ({@code eve_flash} above 0.3, 1.7's
+ *       (query {@code geospace_sky}: rain and thunder above 0.6), then a lightning flash ({@code eve_flash} above 0.3, 1.7's
  *       hash schedule, up to a minute): {@code eve-lightning} (the rumble plays then). Then {@code /ntmspace weather clear}.</li>
  *   <li>Duna's dust storm ({@code /ntmspace duststorm 1}): the client's eased strength passes 0.7 in 200 ticks and the fog
  *       thickens (fog density above 0.03): {@code duna-storm-horizon}, {@code duna-storm-down}. Then calm again.</li>
  *   <li>Laythe: the camera in water uses 1.7's clearer water fog (density 0.03): {@code laythe-water}; at midnight the
  *       ground under Jool's light map tint: {@code laythe-night-ground}.</li>
- *   <li>Clouds ({@code CloudProviderCelestial} through Golem {@code Clouds}, fancy clouds switched on for the check):
+ *   <li>Clouds ({@code CloudProviderCelestial} through GeoCore {@code Clouds}, fancy clouds switched on for the check):
  *       Eve's three purple layers, Laythe's and Tekto's one tinted layer, none on the Mun and on Duna (0.1 atm), one white
- *       layer on a terraformed Duna; query {@code ntmspace_clouds} plus {@code <body>-clouds-below/-horizon/-above}. Kerbin
+ *       layer on a terraformed Duna; query {@code geospace_clouds} plus {@code <body>-clouds-below/-horizon/-above}. Kerbin
  *       keeps vanilla's clouds and adds the upper decks its atmosphere gives.</li>
  *   <li>Kerbin at night: a mapper satellite launched on frequency 4711 and a station launched over Kerbin show in the
- *       client's sky cache (query {@code ntmspace_sky}: satellite 4711 at 100 km, at least one station) and in the sky with
+ *       client's sky cache (query {@code geospace_sky}: satellite 4711 at 100 km, at least one station) and in the sky with
  *       the "Bobmazon" delivery satellite: {@code kerbin-satellites-*}. Holding a satellite shows its orbit line:
  *       {@code kerbin-held-satellite}.</li>
- *   <li>The shader-drawn sky layers (hbm-space's GLSL through Golem {@code Sky.shaderQuads}), each with a positive
- *       signal - the layer's Golem draw counter grows while it should show (query {@code ntmspace_sky_shaders},
+ *   <li>The shader-drawn sky layers (hbm-space's GLSL through GeoCore {@code Sky.shaderQuads}), each with a positive
+ *       signal - the layer's GeoCore draw counter grows while it should show (query {@code geospace_sky_shaders},
  *       {@code draws}) - and screenshots: from the Mun, Kerbin's clouds ({@code sky_atmosphere}) at
  *       {@code mun-kerbin-*}; its city lights and their glow ({@code /ntmspace skytrait lights kerbin 20000}:
  *       {@code sky_nightlights}, {@code sky_atmosphere_emissive}) at {@code mun-kerbin-lights-*}; lightning in its clouds
@@ -38,15 +38,15 @@ import dev.golem.harness.api.*;
  *       {@code mun-kerbin-nuke-*}; the black hole of a destroyed Kerbol ({@code sky_blackhole}) at {@code mun-blackhole*};
  *       the flesh sky of an infected Mun ({@code sky_flesh}) at {@code mun-flesh-*}; Jool's gas bands from Laythe at
  *       {@code laythe-jool-*}. Each trait is removed again.</li>
- *   <li>Tinted rain (hbm-space {@code WeatherProviderCelestial} through Golem {@code Precipitation}): on Eve in a
- *       thunderstorm Golem draws the level's weather ({@code weather_custom}, {@code weather_quads} growing) in mercury's
+ *   <li>Tinted rain (hbm-space {@code WeatherProviderCelestial} through GeoCore {@code Precipitation}): on Eve in a
+ *       thunderstorm GeoCore draws the level's weather ({@code weather_custom}, {@code weather_quads} growing) in mercury's
  *       grey (0.502, 0.502, 0.502): {@code eve-rain-tint}; on Kerbin in rain, water's desaturated blue
  *       (0.259, 0.259, 0.539): {@code kerbin-rain-tint}.</li>
  *   <li>Eve's fog: 1.7's {@code GL_EXP} of density 0.05 (5 atm) drawn as a linear fog from the eye to where the
- *       exponential one is 95 % opaque, {@code ln 20 / 0.05} = 59.9 blocks (query {@code fog_end}; Golem no longer
+ *       exponential one is 95 % opaque, {@code ln 20 / 0.05} = 59.9 blocks (query {@code fog_end}; GeoCore no longer
  *       overrides vanilla's fog include, user decision 2026-10-11): {@code eve-fog-linear-horizon},
  *       {@code eve-fog-linear-down}.</li>
- *   <li>Thatmo's own sky (hbm-space {@code SkyProviderThatmo}, query {@code ntmspace_thatmo}): the level reads Kerbin's
+ *   <li>Thatmo's own sky (hbm-space {@code SkyProviderThatmo}, query {@code geospace_thatmo}): the level reads Kerbin's
  *       traits (1.7 gave the body Thatmo no dimension), so it has no battlefield by default; with the battlefield trait on
  *       Kerbin ({@code /ntmspace skytrait battle kerbin}, cleared afterwards) the battle runs on the client (meteors and smoke pile up, the showers of orange beams fall) and the railgun's
  *       black silhouette is drawn ({@code model}, {@code frames}, {@code billboards} and {@code beam_quads} grow):
@@ -89,12 +89,12 @@ public final class SkiesWeather implements Scenario {
         // The bodies' places in the sky follow the world's age (1.7 getTotalWorldTime), which differs between the
         // nodes' saves (about 300 ticks on a fresh 1.20.1 snapshot, 13,500 on 26.1's): pin the time the client's sky
         // orbits use, so every node draws the same sky (the Mun inside the Thatmo shield view, as on 26.1's age).
-        com.google.gson.JsonObject astro = c.query("ntmspace_sky", jsonOf("pin_ticks", SKY_TICKS)).getAsJsonObject("astro");
+        com.google.gson.JsonObject astro = c.query("geospace_sky", jsonOf("pin_ticks", SKY_TICKS)).getAsJsonObject("astro");
         Expect.that(astro.has("game_time"), "the sky query reports its astronomy: " + astro);
         try {
             skies(c);
         } finally {
-            c.query("ntmspace_sky", jsonOf("pin_ticks", -1));
+            c.query("geospace_sky", jsonOf("pin_ticks", -1));
         }
     }
 
@@ -108,7 +108,7 @@ public final class SkiesWeather implements Scenario {
         for (String body : BODIES) {
             c.cmd("ntmspace tp " + body);
             c.waitTicks(40);
-            Expect.equal("ntmspace:" + body, c.status().get("dimension").getAsString(), "dimension after /ntmspace tp " + body);
+            Expect.equal("geospace:" + body, c.status().get("dimension").getAsString(), "dimension after /ntmspace tp " + body);
             c.teleport(0.5, Y + 1, 0.5);
             c.waitTicks(10);
             Fixtures.platform(c, 0, Y, 0, 4, "minecraft:smooth_stone");
@@ -119,7 +119,7 @@ public final class SkiesWeather implements Scenario {
                 c.markLog();
                 c.cmd("ntmspace skytime " + phase);
                 c.waitTicks(10);
-                Expect.that(!c.logSinceMark("space_skytime dim=ntmspace:" + body).isEmpty(), "skytime " + phase + " on " + body);
+                Expect.that(!c.logSinceMark("space_skytime dim=geospace:" + body).isEmpty(), "skytime " + phase + " on " + body);
                 c.setOption("hide_gui", "true");
                 c.look(90, -15); // west
                 c.waitTicks(5);
@@ -160,7 +160,7 @@ public final class SkiesWeather implements Scenario {
         com.google.gson.JsonObject sky = null;
         for (int i = 0; i < 30; i++) {
             c.waitTicks(10);
-            sky = c.query("ntmspace_sky", new com.google.gson.JsonObject());
+            sky = c.query("geospace_sky", new com.google.gson.JsonObject());
             if (sky.get("rain").getAsFloat() > 0.6F && sky.get("thunder").getAsFloat() > 0.6F) break;
         }
         Expect.that(sky != null && sky.get("rain").getAsFloat() > 0.6F, "Eve's level rains with its weather trait: " + sky);
@@ -172,7 +172,7 @@ public final class SkiesWeather implements Scenario {
         float flash = 0;
         for (int i = 0; i < 400 && flash <= 0.3F; i++) {
             c.waitTicks(3);
-            flash = c.query("ntmspace_sky", new com.google.gson.JsonObject()).get("eve_flash").getAsFloat();
+            flash = c.query("geospace_sky", new com.google.gson.JsonObject()).get("eve_flash").getAsFloat();
         }
         c.screenshot("eve-lightning");
         c.setOption("hide_gui", "false");
@@ -186,7 +186,7 @@ public final class SkiesWeather implements Scenario {
         c.cmd("ntmspace skytime noon");
         c.cmd("ntmspace duststorm 1 6000");
         c.waitTicks(200);
-        sky = c.query("ntmspace_sky", new com.google.gson.JsonObject());
+        sky = c.query("geospace_sky", new com.google.gson.JsonObject());
         Expect.that(sky.get("dust_storm").getAsFloat() == 1.0F, "the client got Duna's storm strength: " + sky);
         Expect.that(sky.get("dust_storm_smoothed").getAsFloat() > 0.7F, "the client eased into the storm: " + sky);
         Expect.that(sky.get("fog_density").getAsFloat() > 0.03F, "the storm thickens the fog: " + sky);
@@ -210,7 +210,7 @@ public final class SkiesWeather implements Scenario {
         c.cmd("fill -2 " + (Y + 1) + " -2 2 " + (Y + 3) + " 2 minecraft:water");
         c.teleport(0.5, Y + 1.2, 0.5);
         c.waitTicks(20);
-        sky = c.query("ntmspace_sky", new com.google.gson.JsonObject());
+        sky = c.query("geospace_sky", new com.google.gson.JsonObject());
         Expect.that(Math.abs(sky.get("fog_density").getAsFloat() - 0.03F) < 1e-6, "Laythe's water fog density is 0.03: " + sky);
         c.setOption("hide_gui", "true");
         c.look(90, 0);
@@ -227,23 +227,23 @@ public final class SkiesWeather implements Scenario {
         c.screenshot("laythe-night-ground");
         c.setOption("hide_gui", "false");
 
-        // ---- clouds: hbm-space CloudProviderCelestial through Golem Clouds (one renderer path per node, same layers)
+        // ---- clouds: hbm-space CloudProviderCelestial through GeoCore Clouds (one renderer path per node, same layers)
         clouds(c);
 
         // ---- Kerbin at night: satellites and a station in the sky
         c.cmd("execute in minecraft:overworld run tp @s 0 " + (Y + 1) + " 0");
         c.waitTicks(40);
-        com.google.gson.JsonObject kerbinClouds = c.query("ntmspace_clouds", new com.google.gson.JsonObject());
+        com.google.gson.JsonObject kerbinClouds = c.query("geospace_clouds", new com.google.gson.JsonObject());
         Expect.that("additive".equals(kerbinClouds.get("mode").getAsString()),
                 "Kerbin (the overworld) keeps vanilla's clouds and adds hbm-space's upper decks: " + kerbinClouds);
         Fixtures.platform(c, 0, Y, 0, 4, "minecraft:smooth_stone");
         c.cmd("time set 18000");
         c.cmd("weather clear");
-        c.cmd("item replace entity @s weapon.mainhand with hbm:satellite_spy");
+        c.cmd("item replace entity @s weapon.mainhand with geontm:satellite_spy");
         c.cmd("ntmsatellites orbit 4711");
         c.cmd("ntmstations launch 3 -2 kerbin");
         c.waitTicks(20);
-        sky = c.query("ntmspace_sky", new com.google.gson.JsonObject());
+        sky = c.query("geospace_sky", new com.google.gson.JsonObject());
         boolean found = false;
         for (com.google.gson.JsonElement e : sky.getAsJsonArray("satellites")) {
             com.google.gson.JsonObject o = e.getAsJsonObject();
@@ -263,7 +263,7 @@ public final class SkiesWeather implements Scenario {
         c.waitTicks(5);
         c.screenshot("kerbin-satellites-zenith");
         c.setOption("hide_gui", "false");
-        c.cmd("item replace entity @s weapon.mainhand with hbm:satellite_spy");
+        c.cmd("item replace entity @s weapon.mainhand with geontm:satellite_spy");
         c.waitTicks(5);
         c.look(0, -60);
         c.waitTicks(5);
@@ -286,7 +286,7 @@ public final class SkiesWeather implements Scenario {
         c.cmd("ntmspace weather clear 6000");
         com.google.gson.JsonObject sky = null;
         for (int i = 0; i < 40; i++) {
-            sky = c.query("ntmspace_sky", new com.google.gson.JsonObject());
+            sky = c.query("geospace_sky", new com.google.gson.JsonObject());
             if (sky.get("rain").getAsFloat() == 0.0F && sky.get("thunder").getAsFloat() == 0.0F) break;
             c.waitTicks(10);
         }
@@ -305,12 +305,12 @@ public final class SkiesWeather implements Scenario {
             return;
         }
         for (int attempt = 0; attempt < 40; attempt++) {
-            if (c.query("ntmspace_sky", new com.google.gson.JsonObject()).get("eve_flash").getAsFloat() > 0) {
+            if (c.query("geospace_sky", new com.google.gson.JsonObject()).get("eve_flash").getAsFloat() > 0) {
                 c.waitTicks(5);
                 continue;
             }
             c.screenshot(name);
-            if (c.query("ntmspace_sky", new com.google.gson.JsonObject()).get("eve_flash").getAsFloat() == 0) return;
+            if (c.query("geospace_sky", new com.google.gson.JsonObject()).get("eve_flash").getAsFloat() == 0) return;
         }
         throw new AssertionError("no flash-free moment on Eve for " + name);
     }
@@ -318,7 +318,7 @@ public final class SkiesWeather implements Scenario {
     // ------------------------------------------------------------------------------------------------ Thatmo
 
     private static com.google.gson.JsonObject thatmoQuery(Client c) throws Exception {
-        return c.query("ntmspace_thatmo", new com.google.gson.JsonObject());
+        return c.query("geospace_thatmo", new com.google.gson.JsonObject());
     }
 
     /** One screenshot without the GUI, looking at yaw / pitch. */
@@ -333,7 +333,7 @@ public final class SkiesWeather implements Scenario {
     private static void thatmo(Client c) throws Exception {
         c.cmd("ntmspace tp thatmo");
         c.waitTicks(40);
-        Expect.equal("ntmspace:thatmo", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp thatmo");
+        Expect.equal("geospace:thatmo", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp thatmo");
         c.teleport(0.5, Y + 1, 0.5);
         c.waitTicks(10);
         Fixtures.platform(c, 0, Y, 0, 4, "minecraft:smooth_stone");
@@ -342,7 +342,7 @@ public final class SkiesWeather implements Scenario {
         c.waitTicks(10);
         // Kerbin's sky on Thatmo at the pinned orbit time: the Mun at 1.7's metric angle for that time (the same on
         // every node; it stands south-east, inside the shield views below)
-        com.google.gson.JsonObject astro = c.query("ntmspace_sky", new com.google.gson.JsonObject()).getAsJsonObject("astro");
+        com.google.gson.JsonObject astro = c.query("geospace_sky", new com.google.gson.JsonObject()).getAsJsonObject("astro");
         Expect.that(astro.get("pinned").getAsBoolean() && astro.get("sky_ticks").getAsDouble() == SKY_TICKS
                 && astro.get("body").getAsString().equals("kerbin"), "Thatmo draws Kerbin's sky at the pinned time: " + astro);
         for (com.google.gson.JsonElement e : astro.getAsJsonArray("bodies")) {
@@ -376,7 +376,7 @@ public final class SkiesWeather implements Scenario {
     private static void thatmoBattle(Client c) throws Exception {
         // the railgun's cycle from its start (a client that saw a battle before may be anywhere in it): no flash or
         // shield glow lights the sky in the battle and railgun shots
-        c.query("ntmspace_thatmo", jsonOf("charge", 0));
+        c.query("geospace_thatmo", jsonOf("charge", 0));
         com.google.gson.JsonObject q = thatmoQuery(c);
         Expect.that(q.get("thatmo").getAsBoolean() && q.get("battlefield").getAsBoolean(),
                 "Thatmo has the battlefield trait on the client (Kerbin's): " + q);
@@ -406,7 +406,7 @@ public final class SkiesWeather implements Scenario {
 
         // the railgun fires: flashd eases to 100 over 61 ticks (test hook: the charge counter at 1001)
         long flashes = q.get("flash").getAsLong();
-        c.query("ntmspace_thatmo", jsonOf("charge", 1001));
+        c.query("geospace_thatmo", jsonOf("charge", 1001));
         c.waitTicks(4);
         q = thatmoQuery(c);
         Expect.that(q.get("flashd").getAsFloat() > 0 && q.get("flashd").getAsFloat() < 100, "the railgun's flash runs: " + q);
@@ -417,7 +417,7 @@ public final class SkiesWeather implements Scenario {
 
         // the shield hit: from charge 300 the orange beam grows (1.5 a tick) and the shield eases out
         long shields = q.get("shield_frames").getAsLong();
-        c.query("ntmspace_thatmo", jsonOf("charge", 299));
+        c.query("geospace_thatmo", jsonOf("charge", 299));
         // Shoot early in the hit, keyed on the state, not on a fixed wait (client ticks per waited tick vary between
         // runs): the shockwave plane's alpha is 1 - nmass / 100 and nmass passes 100 about 26 client ticks after the
         // shield appears, so a late shot catches the outer ellipse at an alpha between 0.1 and 0 depending on frame
@@ -439,10 +439,10 @@ public final class SkiesWeather implements Scenario {
 
     private static final String[] VIEWS = {"south", "west", "north", "east", "zenith"};
 
-    /** How often Golem has drawn {@code shader} (an {@code ntmspace:sky_*} id) on this client. */
+    /** How often GeoCore has drawn {@code shader} (an {@code geospace:sky_*} id) on this client. */
     private static long draws(Client c, String shader) throws Exception {
-        com.google.gson.JsonObject q = c.query("ntmspace_sky_shaders", new com.google.gson.JsonObject());
-        com.google.gson.JsonElement e = q.getAsJsonObject("draws").get("ntmspace:" + shader);
+        com.google.gson.JsonObject q = c.query("geospace_sky_shaders", new com.google.gson.JsonObject());
+        com.google.gson.JsonElement e = q.getAsJsonObject("draws").get("geospace:" + shader);
         return e == null ? 0 : e.getAsLong();
     }
 
@@ -498,7 +498,7 @@ public final class SkiesWeather implements Scenario {
     private static void shaderLayers(Client c) throws Exception {
         c.cmd("ntmspace tp mun");
         c.waitTicks(40);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp mun");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp mun");
         c.teleport(0.5, Y + 1, 0.5);
         c.waitTicks(10);
         Fixtures.platform(c, 0, Y, 0, 4, "minecraft:smooth_stone");
@@ -512,7 +512,7 @@ public final class SkiesWeather implements Scenario {
 
             // city lights: CBT_Lights above 10,000 is citylights_3; the emissive glow needs Kerbin's clouds
             skytrait(c, "lights kerbin 20000", "space_skytrait body=kerbin trait=lights");
-            com.google.gson.JsonObject q = c.query("ntmspace_sky_shaders", jsonOf("body", "kerbin"));
+            com.google.gson.JsonObject q = c.query("geospace_sky_shaders", jsonOf("body", "kerbin"));
             Expect.equal(3, q.get("light_intensity").getAsInt(), "Kerbin's light intensity on the client: " + q);
             expectDrawn(c, "sky_nightlights", "Kerbin's city lights");
             expectDrawn(c, "sky_atmosphere_emissive", "the glow of Kerbin's city lights in its clouds");
@@ -531,7 +531,7 @@ public final class SkiesWeather implements Scenario {
 
             // a nuclear blast on Kerbin: its flash and ring for 220 ticks
             skytrait(c, "nuke kerbin 140", "space_skytrait body=kerbin trait=nuke");
-            q = c.query("ntmspace_sky_shaders", jsonOf("body", "kerbin"));
+            q = c.query("geospace_sky_shaders", jsonOf("body", "kerbin"));
             Expect.that(q.get("nuke_shocks").getAsInt() >= 1, "the client has Kerbin's nuke shock: " + q);
             expectDrawn(c, "sky_nuke", "the nuke flash and ring on Kerbin");
             views(c, "mun-kerbin-nuke");
@@ -583,7 +583,7 @@ public final class SkiesWeather implements Scenario {
         com.google.gson.JsonObject sky = null;
         for (int i = 0; i < 30; i++) {
             c.waitTicks(10);
-            sky = c.query("ntmspace_sky", new com.google.gson.JsonObject());
+            sky = c.query("geospace_sky", new com.google.gson.JsonObject());
             if (sky.get("rain").getAsFloat() > 0.6F) break;
         }
         Expect.that(sky != null && sky.get("rain").getAsFloat() > 0.6F, body + " rains for the tint check: " + sky);
@@ -601,13 +601,13 @@ public final class SkiesWeather implements Scenario {
         c.cmd("ntmspace weather thunder 600");
         try {
             waitForRain(c, "Eve");
-            com.google.gson.JsonObject q = c.query("ntmspace_sky_shaders", new com.google.gson.JsonObject());
-            Expect.that(q.get("weather_custom").getAsBoolean(), "Golem draws Eve's weather: " + q);
+            com.google.gson.JsonObject q = c.query("geospace_sky_shaders", new com.google.gson.JsonObject());
+            Expect.that(q.get("weather_custom").getAsBoolean(), "GeoCore draws Eve's weather: " + q);
             expectColour(q, 0.501961F, 0.501961F, 0.501961F, "Eve's rain is mercury grey");
             long before = q.get("weather_quads").getAsLong();
             c.waitTicks(10);
-            long drawn = c.query("ntmspace_sky_shaders", new com.google.gson.JsonObject()).get("weather_quads").getAsLong() - before;
-            Expect.that(drawn > 0, "Golem drew Eve's rain columns (" + drawn + " quads in 10 ticks)");
+            long drawn = c.query("geospace_sky_shaders", new com.google.gson.JsonObject()).get("weather_quads").getAsLong() - before;
+            Expect.that(drawn > 0, "GeoCore drew Eve's rain columns (" + drawn + " quads in 10 ticks)");
             c.setOption("hide_gui", "true");
             c.look(90, 10);
             c.waitTicks(5);
@@ -641,8 +641,8 @@ public final class SkiesWeather implements Scenario {
         c.cmd("weather rain 600");
         try {
             waitForRain(c, "Kerbin");
-            com.google.gson.JsonObject q = c.query("ntmspace_sky_shaders", new com.google.gson.JsonObject());
-            Expect.that(q.get("weather_custom").getAsBoolean(), "Golem draws Kerbin's weather: " + q);
+            com.google.gson.JsonObject q = c.query("geospace_sky_shaders", new com.google.gson.JsonObject());
+            Expect.that(q.get("weather_custom").getAsBoolean(), "GeoCore draws Kerbin's weather: " + q);
             expectColour(q, 0.259280F, 0.259280F, 0.539280F, "Kerbin's rain is water's desaturated blue");
             c.setOption("hide_gui", "true");
             c.look(90, 10);
@@ -666,8 +666,8 @@ public final class SkiesWeather implements Scenario {
     private static final int CLOUD_ABOVE_Y = 175;
 
     /**
-     * The bodies' clouds (hbm-space {@code CloudProviderCelestial}): the client's layers (query {@code ntmspace_clouds},
-     * values from the 1.7 formulas at noon without rain), that Golem actually draws them on this node ({@code drawn}
+     * The bodies' clouds (hbm-space {@code CloudProviderCelestial}): the client's layers (query {@code geospace_clouds},
+     * values from the 1.7 formulas at noon without rain), that GeoCore actually draws them on this node ({@code drawn}
      * grows by at least one per layer while they are on screen), and screenshots from below and above. Eve: three layers
      * at 128 / 140 / 152, alpha 0.8 / 0.672 / 0.608, purple (0.769, 0.603, 0.935). Laythe: one layer, xenon-tinted
      * (0.930, 0.817, 0.975). Tekto: one green layer (0.572, 0.935, 0.781). The Mun: none at all (the legacy nodes used to
@@ -684,13 +684,13 @@ public final class SkiesWeather implements Scenario {
             cloudBody(c, "duna", "duna", new float[0], new float[0], null);
 
             c.markLog();
-            c.cmd("ntmspace clouds air duna 1.0 ntmspace:dunaair");
+            c.cmd("ntmspace clouds air duna 1.0 geospace:dunaair");
             c.waitTicks(20);
             Expect.that(!c.logSinceMark("space_clouds_air body=duna").isEmpty(), "Duna terraformed to 1 atm of Duna air");
             cloudBody(c, "duna", "duna-terraformed", new float[] {128}, new float[] {0.8F}, new float[] {1.0F, 1.0F, 1.0F});
             c.cmd("ntmspace clouds reset duna");
             c.waitTicks(20);
-            com.google.gson.JsonObject after = c.query("ntmspace_clouds", new com.google.gson.JsonObject());
+            com.google.gson.JsonObject after = c.query("geospace_clouds", new com.google.gson.JsonObject());
             Expect.that(after.getAsJsonArray("layers").isEmpty(), "Duna's clouds are gone after the reset: " + after);
         } finally {
             c.setOption("hide_gui", "false");
@@ -702,7 +702,7 @@ public final class SkiesWeather implements Scenario {
     private static void cloudBody(Client c, String body, String label, float[] heights, float[] alphas, float[] colour) throws Exception {
         c.cmd("ntmspace tp " + body);
         c.waitTicks(40);
-        Expect.equal("ntmspace:" + body, c.status().get("dimension").getAsString(), "dimension after /ntmspace tp " + body);
+        Expect.equal("geospace:" + body, c.status().get("dimension").getAsString(), "dimension after /ntmspace tp " + body);
         c.teleport(0.5, CLOUD_BELOW_Y + 1, 0.5);
         c.waitTicks(10);
         c.cmd("fill -3 " + (CLOUD_BELOW_Y + 1) + " -3 3 " + (CLOUD_BELOW_Y + 8) + " 3 minecraft:air");
@@ -713,13 +713,13 @@ public final class SkiesWeather implements Scenario {
         com.google.gson.JsonObject sky = null;
         for (int i = 0; i < 30; i++) {
             c.waitTicks(10);
-            sky = c.query("ntmspace_sky", new com.google.gson.JsonObject());
+            sky = c.query("geospace_sky", new com.google.gson.JsonObject());
             if (sky.get("rain").getAsFloat() == 0.0F && sky.get("thunder").getAsFloat() == 0.0F) break;
         }
         Expect.that(sky != null && sky.get("rain").getAsFloat() == 0.0F, body + ": no rain for the cloud check: " + sky);
 
-        com.google.gson.JsonObject clouds = c.query("ntmspace_clouds", new com.google.gson.JsonObject());
-        Expect.that(clouds.get("custom").getAsBoolean(), body + ": Golem draws this level's clouds: " + clouds);
+        com.google.gson.JsonObject clouds = c.query("geospace_clouds", new com.google.gson.JsonObject());
+        Expect.that(clouds.get("custom").getAsBoolean(), body + ": GeoCore draws this level's clouds: " + clouds);
         com.google.gson.JsonArray layers = clouds.getAsJsonArray("layers");
         Expect.equal(heights.length, layers.size(), body + " cloud layers: " + clouds);
         for (int i = 0; i < Math.min(heights.length, layers.size()); i++) {
@@ -733,11 +733,11 @@ public final class SkiesWeather implements Scenario {
 
         c.setOption("hide_gui", "true");
         c.look(0, -35);
-        long drawnBefore = c.query("ntmspace_clouds", new com.google.gson.JsonObject()).get("drawn").getAsLong();
+        long drawnBefore = c.query("geospace_clouds", new com.google.gson.JsonObject()).get("drawn").getAsLong();
         c.waitTicks(10);
-        long drawn = c.query("ntmspace_clouds", new com.google.gson.JsonObject()).get("drawn").getAsLong() - drawnBefore;
+        long drawn = c.query("geospace_clouds", new com.google.gson.JsonObject()).get("drawn").getAsLong() - drawnBefore;
         if (heights.length > 0) {
-            Expect.that(drawn >= heights.length, body + ": Golem drew its cloud layers (" + drawn + " layer draws in 10 ticks)");
+            Expect.that(drawn >= heights.length, body + ": GeoCore drew its cloud layers (" + drawn + " layer draws in 10 ticks)");
         } else {
             Expect.that(drawn == 0, body + ": no clouds drawn on an airless body (" + drawn + " layer draws)");
         }

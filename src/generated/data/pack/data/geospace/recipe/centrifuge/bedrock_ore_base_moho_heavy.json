@@ -1,0 +1,11 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_moho_heavy"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_moho_heavy",
+    "minecraft:gravel"
+  ],
+  "order": 495
+}

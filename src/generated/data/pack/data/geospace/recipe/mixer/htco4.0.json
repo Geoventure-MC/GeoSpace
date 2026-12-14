@@ -1,0 +1,23 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.htco4.0",
+  "input_items": [
+    {
+      "ingredient": "geontm:nugget_technetium"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:nitric_acid",
+      "amount": 500
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:htco4",
+      "amount": 250
+    }
+  ],
+  "duration": 50,
+  "order": 40
+}

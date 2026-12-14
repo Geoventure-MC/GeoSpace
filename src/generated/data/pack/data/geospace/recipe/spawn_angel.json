@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "geontm:ingot_meteorite",
+    "S": "geospace:divine_shard",
+    "B": "geontm:egg_balefire_shard"
+  },
+  "pattern": [
+    "MSM",
+    "SBS",
+    "MSM"
+  ],
+  "result": {
+    "id": "geospace:spawn_angel"
+  }
+}

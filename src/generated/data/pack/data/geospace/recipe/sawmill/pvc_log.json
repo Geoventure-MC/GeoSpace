@@ -1,0 +1,11 @@
+{
+  "type": "geontm:sawmill",
+  "input": {
+    "ingredient": "geospace:pvc_log"
+  },
+  "output": {
+    "id": "geospace:pvc_planks",
+    "count": 6
+  },
+  "order": -1
+}

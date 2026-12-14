@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_byproduct_ike_light"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_rad_arc_ike_light",
+    "count": 2
+  },
+  "order": 434
+}

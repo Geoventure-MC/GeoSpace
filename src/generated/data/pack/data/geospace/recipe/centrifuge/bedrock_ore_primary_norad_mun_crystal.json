@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_norad_mun_crystal"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_quartz",
+      "count": 18
+    },
+    "geospace:bedrock_ore_crumbs_mun_crystal"
+  ],
+  "order": 310
+}

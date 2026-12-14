@@ -1,0 +1,17 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_sulfuric_minmus_heavy"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_primary_nosulfuric_minmus_heavy",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_sulfuric_byproduct_minmus_heavy",
+      "count": 2
+    }
+  ],
+  "order": 333
+}

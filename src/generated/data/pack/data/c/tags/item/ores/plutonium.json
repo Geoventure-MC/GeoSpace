@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_plutonium",
+    "geospace:ore_plutonium_dres",
+    "geospace:ore_plutonium_duna",
+    "geospace:ore_plutonium_eve",
+    "geospace:ore_plutonium_ike",
+    "geospace:ore_plutonium_laythe",
+    "geospace:ore_plutonium_minmus",
+    "geospace:ore_plutonium_moho",
+    "geospace:ore_plutonium_mun",
+    "geospace:ore_plutonium_tekto"
+  ]
+}

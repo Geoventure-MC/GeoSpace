@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#geontm:blast_resistant/nuclear",
+    "geospace:machine_htr3",
+    "geospace:machine_htrf4neo",
+    "geospace:machine_magma",
+    "geospace:machine_xenon_thruster"
+  ]
+}

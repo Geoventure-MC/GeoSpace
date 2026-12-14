@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:mineral_dust"
+  },
+  "acid": {
+    "type": "geontm:schrabidic",
+    "amount": 1000
+  },
+  "output": "geospace:mineral_fragment_schrabidic",
+  "duration": 300,
+  "order": 93
+}

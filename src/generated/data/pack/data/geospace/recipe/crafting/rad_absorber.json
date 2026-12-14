@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "#c:ingots/copper",
+    "C": "#c:dusts/any_coal_coke",
+    "P": "#c:dusts/lead"
+  },
+  "pattern": [
+    "ICI",
+    "CPC",
+    "ICI"
+  ],
+  "result": {
+    "id": "geontm:rad_absorber"
+  }
+}

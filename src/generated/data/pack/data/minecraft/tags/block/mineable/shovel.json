@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:astroturf",
+    "geospace:duna_sands",
+    "geospace:eve_silt",
+    "geospace:ferric_clay",
+    "geospace:laythe_silt",
+    "geospace:rubber_farmland",
+    "geospace:rubber_grass",
+    "geospace:rubber_silt",
+    "geospace:salted_fallout",
+    "geospace:tumor",
+    "geospace:vinyl_sand"
+  ]
+}

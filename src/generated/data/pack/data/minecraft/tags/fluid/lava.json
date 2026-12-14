@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "geontm:flowing_rad_lava_fluid",
+    "geontm:flowing_volcanic_lava_fluid",
+    "geontm:rad_lava_fluid",
+    "geontm:volcanic_lava_fluid"
+  ]
+}

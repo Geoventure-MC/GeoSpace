@@ -1,0 +1,27 @@
+{
+  "type": "geospace:alkylation",
+  "name": "alkylation.xylene",
+  "input_fluids": [
+    {
+      "type": "geontm:xylene",
+      "amount": 100
+    },
+    {
+      "type": "geospace:ccl",
+      "amount": 60
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:reformgas",
+      "amount": 100
+    },
+    {
+      "type": "geospace:chloromethane",
+      "amount": 50
+    }
+  ],
+  "duration": 2,
+  "power": 4000,
+  "order": 4
+}

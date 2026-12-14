@@ -1,0 +1,58 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.alkylation",
+  "input_items": [
+    {
+      "ingredient": "#c:plates/stainless",
+      "count": 12
+    },
+    {
+      "material": "steel",
+      "shape": "shell",
+      "count": 6
+    },
+    {
+      "ingredient": "geontm:circuit_capacitor",
+      "count": 8
+    },
+    {
+      "ingredient": "geontm:catalyst_clay",
+      "count": 12
+    },
+    {
+      "ingredient": "geontm:coil_tungsten",
+      "count": 8
+    }
+  ],
+  "output_items": [
+    "geospace:machine_alkylation"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90887,
+  "input_items_expensive": [
+    {
+      "ingredient": "#c:plates_welded/stainless",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:item_expensive_steel_plating",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:circuit_capacitor",
+      "count": 8
+    },
+    {
+      "ingredient": "geontm:catalyst_clay",
+      "count": 12
+    },
+    {
+      "ingredient": "geontm:coil_tungsten",
+      "count": 8
+    }
+  ],
+  "blueprint_pools_528": [
+    "528.stainless"
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "values": {
+    "geospace:ore_oil": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_mun": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_minmus": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_duna": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_moho": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_dres": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_eve": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_ike": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_laythe": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_oil_tekto": {
+      "fluid": "geontm:oil",
+      "amount": 250
+    },
+    "geospace:ore_gas": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_mun": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_minmus": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_duna": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_moho": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_dres": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_eve": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_ike": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_laythe": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_gas_tekto": {
+      "fluid": "geontm:gas",
+      "amount": 100
+    },
+    "geospace:ore_shale": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_mun": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_minmus": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_duna": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_moho": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_dres": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_eve": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_ike": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_laythe": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:ore_shale_tekto": {
+      "fluid": "geontm:gas",
+      "amount": 250,
+      "amount_528": 50
+    },
+    "geospace:bucket_mercury": {
+      "fluid": "geontm:mercury",
+      "amount": 1000,
+      "empty": "minecraft:bucket"
+    },
+    "geospace:bucket_bromine": {
+      "fluid": "geospace:bromine",
+      "amount": 1000,
+      "empty": "minecraft:bucket"
+    },
+    "geospace:bucket_ccl": {
+      "fluid": "geospace:ccl",
+      "amount": 1000,
+      "empty": "minecraft:bucket"
+    },
+    "minecraft:milk_bucket": {
+      "fluid": "geospace:milk",
+      "amount": 1000,
+      "empty": "minecraft:bucket"
+    },
+    "geospace:glass_smilk": {
+      "fluid": "geospace:smilk",
+      "amount": 100,
+      "empty": "geospace:glass_empty"
+    },
+    "geontm:coffee": {
+      "fluid": "geospace:coffee",
+      "amount": 100,
+      "empty": "geospace:cmug_empty"
+    },
+    "geospace:teacup": {
+      "fluid": "geospace:tea",
+      "amount": 100,
+      "empty": "geospace:teacup_empty"
+    },
+    "geospace:bottle_honey": {
+      "fluid": "geospace:honey",
+      "amount": 100,
+      "empty": "minecraft:glass_bottle"
+    },
+    "geospace:dry_ice": {
+      "fluid": "geontm:carbondioxide",
+      "amount": 1000
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:ore_gas_empty",
+  "output": "minecraft:gravel"
+}

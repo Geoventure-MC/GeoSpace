@@ -1,0 +1,31 @@
+{
+  "parent": "geontm:block/capacitor_tantalium",
+  "textures": {
+    "top": "geospace:blocks/capacitor_complex_top",
+    "side": "geospace:blocks/capacitor_complex_side",
+    "bottom": "geospace:blocks/capacitor_complex_bottom",
+    "inner_top": "geospace:blocks/capacitor_complex_inner_top",
+    "inner_side": "geospace:blocks/capacitor_complex_inner_side",
+    "particle": "geontm:blocks/block_cadmium"
+  },
+  "model": "geospace:models/blocks/capacitor.obj",
+  "offset_y": 0.5,
+  "skins": {
+    "top": [
+      "Top"
+    ],
+    "side": [
+      "Side"
+    ],
+    "bottom": [
+      "Bottom"
+    ],
+    "inner_top": [
+      "InnerTop"
+    ],
+    "inner_side": [
+      "InnerSide"
+    ]
+  },
+  "geocore:loader": "geontm:obj"
+}

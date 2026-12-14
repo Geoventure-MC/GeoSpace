@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "geospace:powder_wd2004_tiny",
+    "C": "geontm:powder_dineutronium"
+  },
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PPP"
+  ],
+  "result": {
+    "id": "geospace:powder_wd2004"
+  }
+}

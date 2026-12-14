@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_eve_heavy"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_arsenic",
+      "count": 6
+    },
+    "geospace:bedrock_ore_crumbs_eve_heavy"
+  ],
+  "order": 688
+}

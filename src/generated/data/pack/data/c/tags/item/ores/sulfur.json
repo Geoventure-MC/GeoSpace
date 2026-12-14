@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_sulfur",
+    "geospace:ore_sulfur_dres",
+    "geospace:ore_sulfur_duna",
+    "geospace:ore_sulfur_eve",
+    "geospace:ore_sulfur_ike",
+    "geospace:ore_sulfur_laythe",
+    "geospace:ore_sulfur_minmus",
+    "geospace:ore_sulfur_moho",
+    "geospace:ore_sulfur_mun",
+    "geospace:ore_sulfur_tekto"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:bean_roast",
+  "output": "geospace:powder_coffee"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "geontm:soldering",
+  "output": "geospace:hard_drive",
+  "duration": 200,
+  "consumption": 250,
+  "toppings": [
+    {
+      "ingredient": "geontm:circuit_chip",
+      "count": 2
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": "geontm:circuit_pcb",
+      "count": 16
+    }
+  ],
+  "solder": [
+    {
+      "material": "red_copper",
+      "shape": "wire",
+      "count": 4
+    }
+  ]
+}

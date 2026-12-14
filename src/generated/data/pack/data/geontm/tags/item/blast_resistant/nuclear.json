@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#geontm:blast_resistant/obsidian",
+    "geospace:ore_schrabidium",
+    "geospace:ore_schrabidium_dres",
+    "geospace:ore_schrabidium_duna",
+    "geospace:ore_schrabidium_eve",
+    "geospace:ore_schrabidium_ike",
+    "geospace:ore_schrabidium_laythe",
+    "geospace:ore_schrabidium_minmus",
+    "geospace:ore_schrabidium_moho",
+    "geospace:ore_schrabidium_mun",
+    "geospace:ore_schrabidium_tekto",
+    "geospace:troll_disturber"
+  ]
+}

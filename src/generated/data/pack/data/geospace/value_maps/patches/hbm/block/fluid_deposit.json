@@ -1,0 +1,11 @@
+{
+  "values": {
+    "geontm:ore_bedrock_oil": {
+      "primary": "geontm:oil",
+      "secondary": "geontm:gas",
+      "yield": 0.2,
+      "secondary_yield": 0.1,
+      "fracking_only": true
+    }
+  }
+}

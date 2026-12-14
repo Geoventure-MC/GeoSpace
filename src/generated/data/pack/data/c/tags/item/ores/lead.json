@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_lead",
+    "geospace:ore_lead_dres",
+    "geospace:ore_lead_duna",
+    "geospace:ore_lead_eve",
+    "geospace:ore_lead_ike",
+    "geospace:ore_lead_laythe",
+    "geospace:ore_lead_minmus",
+    "geospace:ore_lead_moho",
+    "geospace:ore_lead_mun",
+    "geospace:ore_lead_tekto"
+  ]
+}

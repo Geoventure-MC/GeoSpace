@@ -1,0 +1,26 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.orrery",
+  "input_items": [
+    {
+      "ingredient": "#c:glass_blocks",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:circuit_advanced",
+      "count": 12
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:tritium",
+      "amount": 2000
+    }
+  ],
+  "output_items": [
+    "geospace:orrery"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90897
+}

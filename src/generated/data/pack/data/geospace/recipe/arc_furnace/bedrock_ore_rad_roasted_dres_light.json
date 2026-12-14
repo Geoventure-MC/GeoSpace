@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_roasted_dres_light"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_rad_arc_dres_light",
+    "count": 4
+  },
+  "order": 316
+}

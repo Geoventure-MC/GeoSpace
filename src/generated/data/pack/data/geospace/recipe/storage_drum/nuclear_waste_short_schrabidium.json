@@ -1,0 +1,8 @@
+{
+  "type": "geontm:storage_drum",
+  "input": "geontm:nuclear_waste_short_schrabidium",
+  "output": "geontm:nuclear_waste_short_depleted_schrabidium",
+  "decay": "short",
+  "liquid": 250,
+  "gas": 1000
+}

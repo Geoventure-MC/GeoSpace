@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2.0,
+  "ingredient": "geospace:crystal_zinc",
+  "result": {
+    "id": "geospace:ingot_zinc",
+    "count": 2
+  }
+}

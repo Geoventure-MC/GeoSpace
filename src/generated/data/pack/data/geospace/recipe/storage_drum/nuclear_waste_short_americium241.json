@@ -1,0 +1,8 @@
+{
+  "type": "geontm:storage_drum",
+  "input": "geospace:nuclear_waste_short_americium241",
+  "output": "geospace:nuclear_waste_short_depleted_americium241",
+  "decay": "short",
+  "liquid": 150,
+  "gas": 500
+}

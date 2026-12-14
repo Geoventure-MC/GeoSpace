@@ -1,5 +1,5 @@
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * Frame cost across NTM: Space's skies: one {@code /golem profiler 15} capture per view (Kerbin ground and high
@@ -23,10 +23,10 @@ public final class SkyProfileTour implements Scenario {
             c.cmd("weather clear");
             view(c, "minecraft:overworld", 120, 6000, 90, -10, "1-kerbin-ground");
             view(c, "minecraft:overworld", 420, 18000, 0, -30, "2-kerbin-y420");
-            view(c, "ntmspace:mun", 160, 18000, 0, -40, "3-mun-night");
-            view(c, "ntmspace:eve", 160, 6000, 90, -20, "4-eve-day");
-            view(c, "ntmspace:duna", 160, 12500, 90, -10, "5-duna-dusk");
-            view(c, "ntmspace:laythe", 160, 12500, 90, -10, "6-laythe-sunset");
+            view(c, "geospace:mun", 160, 18000, 0, -40, "3-mun-night");
+            view(c, "geospace:eve", 160, 6000, 90, -20, "4-eve-day");
+            view(c, "geospace:duna", 160, 12500, 90, -10, "5-duna-dusk");
+            view(c, "geospace:laythe", 160, 12500, 90, -10, "6-laythe-sunset");
             c.cmd("ntmstations launch 3 4 kerbin");
             c.cmd("ntmstations tp 3 4");
             c.waitTicks(200);

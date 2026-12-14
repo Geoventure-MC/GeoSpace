@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_duna_actinide"
+  },
+  "acid": {
+    "type": "geontm:solvent",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_solvent_duna_actinide",
+  "duration": 200,
+  "order": 846
+}

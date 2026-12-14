@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_roasted_moho_crystal"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_rad_arc_moho_crystal",
+    "count": 4
+  },
+  "order": 309
+}

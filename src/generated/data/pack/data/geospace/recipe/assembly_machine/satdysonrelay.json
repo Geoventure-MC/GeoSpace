@@ -1,0 +1,41 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.satdysonrelay",
+  "input_items": [
+    {
+      "ingredient": "#c:plates/saturnite",
+      "count": 24
+    },
+    {
+      "ingredient": "geontm:motor_bismuth",
+      "count": 2
+    },
+    {
+      "ingredient": "geontm:circuit_advanced",
+      "count": 8
+    },
+    {
+      "type": "geontm:fluid_item",
+      "item": "geontm:fluid_barrel",
+      "fluid": "geontm:kerosene"
+    },
+    {
+      "ingredient": "geontm:thruster_small"
+    },
+    {
+      "material": "bscco",
+      "shape": "densewire",
+      "count": 64
+    },
+    {
+      "type": "geontm:battery",
+      "item": "geontm:battery_lithium"
+    }
+  ],
+  "output_items": [
+    "geospace:sat_dyson_relay"
+  ],
+  "duration": 600,
+  "power": 100,
+  "order": 90371
+}

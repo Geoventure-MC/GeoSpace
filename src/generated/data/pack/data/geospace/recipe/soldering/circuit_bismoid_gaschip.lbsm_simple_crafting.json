@@ -1,0 +1,39 @@
+{
+  "type": "geontm:soldering",
+  "output": "geontm:circuit_bismoid",
+  "duration": 400,
+  "consumption": 10000,
+  "fluid": {
+    "type": "geospace:polythylene",
+    "amount": 1000
+  },
+  "toppings": [
+    {
+      "ingredient": "geontm:circuit_chip_bismoid",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:circuit_gaschip"
+    },
+    {
+      "ingredient": "geontm:circuit_capacitor",
+      "count": 2
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": "geontm:circuit_pcb",
+      "count": 6
+    }
+  ],
+  "solder": [
+    {
+      "material": "lead",
+      "shape": "wire",
+      "count": 12
+    }
+  ],
+  "requires": [
+    "lbsm_simple_crafting"
+  ]
+}

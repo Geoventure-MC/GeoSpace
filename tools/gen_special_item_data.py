@@ -1,12 +1,12 @@
-"""Writes the HBM value-map entries of NTM: Space's special items (registry/SpaceSpecialItems) from hbm-space's values.
+"""Writes the GEONTM value-map entries of NTM: Space's special items (registry/SpaceSpecialItems) from hbm-space's values.
 
-  data/ntmspace/value_maps/patches/hbm/item/watz_pellet.json  the nine Watz pellets hbm-space added to EnumWatzType, and
-                                                              HBM's twelve at hbm-space's doubled yield
-  data/ntmspace/value_maps/patches/hbm/item/rtg_pellet.json   pellet_rtg_berkelium / cf251 / cf252
-  data/ntmspace/value_maps/patches/hbm/item/hazards.json      HazardRegistry rows of these items
+  data/geospace/value_maps/patches/hbm/item/watz_pellet.json  the nine Watz pellets hbm-space added to EnumWatzType, and
+                                                              GEONTM's twelve at hbm-space's doubled yield
+  data/geospace/value_maps/patches/hbm/item/rtg_pellet.json   pellet_rtg_berkelium / cf251 / cf252
+  data/geospace/value_maps/patches/hbm/item/hazards.json      HazardRegistry rows of these items
 
 Each file is merged: entries this script owns are replaced, any other entry (written by another family) is kept, and
-"replace": false is set so HBM's own entries stay. Float arithmetic follows 1.7's Java float math (numpy float32). Run
+"replace": false is set so GEONTM's own entries stay. Float arithmetic follows 1.7's Java float math (numpy float32). Run
 from the repository root:  python -I new-hbm-space/tools/gen_special_item_data.py
 """
 import json
@@ -15,8 +15,8 @@ import os
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-MAPS = os.path.join(ROOT, "new-hbm-space", "src", "main", "resources", "data", "ntmspace", "value_maps", "patches", "hbm", "item")
-NS = "ntmspace:"
+MAPS = os.path.join(ROOT, "new-hbm-space", "src", "main", "resources", "data", "geospace", "value_maps", "patches", "geontm", "item")
+NS = "geospace:"
 
 f32 = np.float32
 
@@ -39,11 +39,11 @@ WATZ = {
     "cf252": (0x7879B4, 0x4D4E89, 1050, 120, 0.0015, 1.8, 8.85 / 28.8, 10.0 * 10.0),
     "es253": (0xB9BFB2, 0x594E44, 3750, 70, 0.0001, 1.3, 7.0 / 27.7, 10.0 * 10.0),
 }
-# hbm-space raised every pellet's yield to 1e9 (original-hbm: 5e8, HBM's default). User rule 2026-10-11: with the addon
-# installed HBM's own twelve pellets get hbm-space's yield too, so they are restated here (a value-map patch replaces a
-# whole entry) from HBM's own map, whose other values equal hbm-space's (EnumWatzType differs only in the yield line).
+# hbm-space raised every pellet's yield to 1e9 (original-geontm: 5e8, GEONTM's default). User rule 2026-10-11: with the addon
+# installed GEONTM's own twelve pellets get hbm-space's yield too, so they are restated here (a value-map patch replaces a
+# whole entry) from GEONTM's own map, whose other values equal hbm-space's (EnumWatzType differs only in the yield line).
 WATZ_YIELD = 1_000_000_000.0
-HBM_WATZ = os.path.join(ROOT, "NTM-Continuum", "src", "main", "resources", "data", "hbm", "value_maps", "item", "watz_pellet.json")
+HBM_WATZ = os.path.join(ROOT, "GeoNTM", "src", "main", "resources", "data", "geontm", "value_maps", "item", "watz_pellet.json")
 
 
 def watz():
@@ -84,9 +84,9 @@ def rtg():
                                       "decays_to": NS + "pellet_rtg_depleted_americium"},
         # VersatileConfig.rtgDecay() ? 600 : 200
         NS + "pellet_rtg_cf251": {"heat": 200, "heat_decaying": 600, "lifespan": lifespan(1.0, "SHORT", 2.5),
-                                  "decays_to": "hbm:pellet_rtg_depleted_lead"},
+                                  "decays_to": "geontm:pellet_rtg_depleted_lead"},
         NS + "pellet_rtg_cf252": {"heat": 200, "heat_decaying": 600, "lifespan": lifespan(1.0, "SHORT", 2.5),
-                                  "decays_to": "hbm:pellet_rtg_depleted_lead"},
+                                  "decays_to": "geontm:pellet_rtg_depleted_lead"},
     }
 
 
@@ -97,18 +97,18 @@ BK247, CF252, CMRG, CMF, AMRG, PU241, ES253 = f32(10.5), f32(15.3), f32(6.0), f3
 
 
 def rad(level):
-    return {"entries": [{"type": "hbm:radiation", "level": fl(level)}]}
+    return {"entries": [{"type": "geontm:radiation", "level": fl(level)}]}
 
 
 def rbmk_rod(base, dep):
     return {"entries": [
-        {"type": "hbm:radiation", "level": fl(base), "modifiers": [{"target": fl(dep), "type": "hbm:rbmk_radiation"}]},
-        {"type": "hbm:hot", "level": 0.0, "modifiers": [{"type": "hbm:rbmk_hot"}]}]}
+        {"type": "geontm:radiation", "level": fl(base), "modifiers": [{"target": fl(dep), "type": "geontm:rbmk_radiation"}]},
+        {"type": "geontm:hot", "level": 0.0, "modifiers": [{"type": "geontm:rbmk_hot"}]}]}
 
 
 def rbmk_pellet(base, dep):
     return {"entries": [
-        {"type": "hbm:radiation", "level": fl(base), "modifiers": [{"target": fl(dep), "type": "hbm:rbmk_radiation"}]}]}
+        {"type": "geontm:radiation", "level": fl(base), "modifiers": [{"target": fl(dep), "type": "geontm:rbmk_radiation"}]}]}
 
 
 def hazards():

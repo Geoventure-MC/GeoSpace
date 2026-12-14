@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "#c:sands",
+  "output": {
+    "id": "geontm:dust",
+    "count": 2
+  }
+}

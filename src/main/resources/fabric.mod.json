@@ -3,11 +3,11 @@
     "id": "${mod_id}",
     "version": "${mod_version}",
     "name": "${mod_name}",
-    "description": "${mod_description}@golem.credits@",
+    "description": "${mod_description}@geocore.credits@",
     "contact": {
-        "homepage": "@golem.homepage@",
-        "sources": "@golem.sources@",
-        "issues": "@golem.issues@"
+        "homepage": "@geocore.homepage@",
+        "sources": "@geocore.sources@",
+        "issues": "@geocore.issues@"
     },
     "authors": [
         "${mod_author}"
@@ -16,30 +16,30 @@
     "icon": "assets/${mod_id}/icon.png",
     "environment": "*",
     "entrypoints": {
-        "golemcore:entry": [
-            "com.ntmspace.SpaceEntry",
-            "com.ntmspace.gametest.GameTestEntry"
+        "geocore:entry": [
+            "fr.geoventure.geospace.SpaceEntry",
+            "fr.geoventure.geospace.gametest.GameTestEntry"
         ],
         "client": [
-            "com.ntmspace.platform.fabric.FabricClientInit"
+            "fr.geoventure.geospace.platform.fabric.FabricClientInit"
         ],
         "jei_mod_plugin": [
-            "com.ntmspace.jei.SpaceJeiPluginFabric"
+            "fr.geoventure.geospace.jei.SpaceJeiPluginFabric"
         ],
         "fabric-gametest": [
-            "com.ntmspace.platform.fabric.FabricGameTests"
+            "fr.geoventure.geospace.platform.fabric.FabricGameTests"
         ]
     },
     "mixins": [],
     "depends": {
         "fabricloader": ">=${fabric_loader}",
         "fabric-api": "*",
-        "golemcore": ">=${golemcore_version}",
-        "hbm": ">=${hbm_version}",
+        "geocore": ">=${geocore_version}",
+        "geontm": ">=${geontm_version}",
         "minecraft": "${minecraft_range}",
         "java": ">=${java_version}"
     },
     "breaks": {
-        "gemrender": "<0.2.0"
+        "georender": "<0.2.0"
     }
 }

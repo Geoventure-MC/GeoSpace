@@ -1,0 +1,21 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_solvent_eve_actinide"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_primary_nosolvent_eve_actinide",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_sulfuric_byproduct_eve_actinide",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_solvent_byproduct_eve_actinide",
+      "count": 2
+    }
+  ],
+  "order": 709
+}

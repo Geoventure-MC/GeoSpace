@@ -1,13 +1,13 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * NTM: Space's orbit and orbital stations (M3), on a real client:
  *
  * <ul>
  *   <li>{@code /ntmstations launch 3 4 kerbin} marks grid square 3, 4 as a station orbiting Kerbin, and
- *       {@code /ntmstations tp 3 4} moves the player into {@code ntmspace:orbit} at the square's centre (3584, 130, 4608)
- *       and places the station core ({@code ntmspace:orbital_station}) at y 127 under it (1.7 {@code OrbitalStation.spawn});</li>
+ *       {@code /ntmstations tp 3 4} moves the player into {@code geospace:orbit} at the square's centre (3584, 130, 4608)
+ *       and places the station core ({@code geospace:orbital_station}) at y 127 under it (1.7 {@code OrbitalStation.spawn});</li>
  *   <li>the orbit is void: the column beside the station is air down to y 0;</li>
  *   <li>free fall: standing still in the air for two seconds the player drifts at most a few blocks (1.7's zero-g motion,
  *       not vanilla's fall);</li>
@@ -46,9 +46,9 @@ public final class StationOrbit implements Scenario {
         c.cmd("ntmstations tp " + GX + " " + GZ);
         c.waitTicks(60);
         String dim = c.status().get("dimension").getAsString();
-        Expect.equal("ntmspace:orbit", dim, "dimension after /ntmstations tp");
+        Expect.equal("geospace:orbit", dim, "dimension after /ntmstations tp");
 
-        Expect.block(c, X, CORE_Y, Z, "ntmspace:orbital_station");
+        Expect.block(c, X, CORE_Y, Z, "geospace:orbital_station");
         for (int y = 0; y < 120; y += 7) Expect.block(c, X + 40, y, Z + 40, "minecraft:air");
 
         // free fall: 1.7's zero-g, a held position drifts only slowly
@@ -71,9 +71,9 @@ public final class StationOrbit implements Scenario {
 
         // the computer, on the north rim
         int cx = X, cy = CORE_Y + 2, cz = Z - 2;
-        c.cmd("setblock " + cx + " " + cy + " " + cz + " ntmspace:orbital_station_computer[facing=south]");
+        c.cmd("setblock " + cx + " " + cy + " " + cz + " geospace:orbital_station_computer[facing=south]");
         c.waitTicks(5);
-        Expect.block(c, cx, cy, cz, "ntmspace:orbital_station_computer");
+        Expect.block(c, cx, cy, cz, "geospace:orbital_station_computer");
         c.cmd("clear @s");
         c.teleport(cx + 0.5, cy, cz + 2.5);
         c.lookAt(cx + 0.5, cy + 0.5, cz + 0.5);

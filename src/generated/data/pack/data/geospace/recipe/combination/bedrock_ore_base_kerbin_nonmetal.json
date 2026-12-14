@@ -1,0 +1,12 @@
+{
+  "type": "geontm:combination",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_kerbin_nonmetal"
+  },
+  "item_output": "geospace:bedrock_ore_base_roasted_kerbin_nonmetal",
+  "fluid_output": {
+    "type": "geontm:vitriol",
+    "amount": 50
+  },
+  "order": 63
+}

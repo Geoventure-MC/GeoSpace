@@ -1,8 +1,8 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 /** The solar renderer receives live server capability changes through the real client packet path. */
 public final class SolarForeignArms implements Scenario {
@@ -14,8 +14,8 @@ public final class SolarForeignArms implements Scenario {
         client.waitTicks(10);
         client.markLog();
         Fixtures.platform(client, 60, 100, -400, 6);
-        Fixtures.placeOnTop(client, "ntmspace:machine_solar", 60, 100, -400);
-        Expect.block(client, 60, 101, -400, "ntmspace:machine_solar");
+        Fixtures.placeOnTop(client, "geospace:machine_solar", 60, 100, -400);
+        Expect.block(client, 60, 101, -400, "geospace:machine_solar");
         client.teleport(64.5, 104, -395.5);
         client.lookAt(60.5, 101.5, -399.5);
         client.waitTicks(5);
@@ -27,7 +27,7 @@ public final class SolarForeignArms implements Scenario {
         expectMask(client, at, 0);
         client.screenshot("00-solar-disconnected");
         try {
-            client.cmd("setblock 60 101 -399 hbm:test_fe_cell");
+            client.cmd("setblock 60 101 -399 geontm:test_fe_cell");
             expectMask(client, at, 8);
             client.screenshot("01-solar-foreign-connected");
             client.cmd("setblock 60 101 -399 minecraft:air");

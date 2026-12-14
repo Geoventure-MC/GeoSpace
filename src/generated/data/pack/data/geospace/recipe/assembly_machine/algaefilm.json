@@ -1,0 +1,44 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.algaefilm",
+  "input_items": [
+    {
+      "ingredient": "#c:plates/aluminium",
+      "count": 8
+    },
+    {
+      "ingredient": "geospace:saltleaf",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:fan"
+    },
+    {
+      "ingredient": "geontm:steel_beam",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:fence_metal",
+      "count": 2
+    }
+  ],
+  "output_items": [
+    "geospace:algae_film"
+  ],
+  "duration": 100,
+  "power": 100,
+  "order": 90885,
+  "input_items_expensive": [
+    {
+      "ingredient": "geospace:item_expensive_stainless_beam"
+    },
+    {
+      "ingredient": "geospace:saltleaf",
+      "count": 24
+    },
+    {
+      "ingredient": "geontm:fence_metal",
+      "count": 4
+    }
+  ]
+}

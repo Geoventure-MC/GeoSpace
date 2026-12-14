@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_copper",
+    "geospace:ore_copper_dres",
+    "geospace:ore_copper_duna",
+    "geospace:ore_copper_eve",
+    "geospace:ore_copper_ike",
+    "geospace:ore_copper_laythe",
+    "geospace:ore_copper_minmus",
+    "geospace:ore_copper_moho",
+    "geospace:ore_copper_mun",
+    "geospace:ore_copper_tekto"
+  ]
+}

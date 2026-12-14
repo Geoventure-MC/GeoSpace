@@ -1,0 +1,36 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.rpstationcore20",
+  "input_items": [
+    {
+      "ingredient": "geospace:orbital_station_port"
+    },
+    {
+      "material": "aluminium",
+      "shape": "castplate",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:circuit_avionics"
+    }
+  ],
+  "output_items": [
+    "geospace:rp_sc_20"
+  ],
+  "duration": 200,
+  "power": 100,
+  "order": 90900,
+  "input_items_expensive": [
+    {
+      "ingredient": "geospace:orbital_station_port"
+    },
+    {
+      "material": "aluminium",
+      "shape": "castplate",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:item_expensive_avionics"
+    }
+  ]
+}

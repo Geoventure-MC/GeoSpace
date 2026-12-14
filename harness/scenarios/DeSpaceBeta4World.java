@@ -1,5 +1,5 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -35,12 +35,12 @@ public class DeSpaceBeta4World implements Scenario {
         Expect.logCleanSinceMark(c, "/(ERROR|WARN)[]].*(Failed to load|Skipping BlockEntity|Unknown structure|invalid item|Tried to load)");
 
         c.cmd("gamemode creative");
-        c.cmd("execute in ntmspace:mun run tp @s 8.5 72 8.5");
+        c.cmd("execute in geospace:mun run tp @s 8.5 72 8.5");
         c.waitTicks(60);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "DE: Space's Mun is NTM: Space's");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "DE: Space's Mun is NTM: Space's");
         JsonObject be = c.blockEntity(8, 70, 8);
         String chest = be.has("nbt") ? be.get("nbt").getAsString() : "";
-        Expect.that(chest.contains("\"hbm:unstable_timer\": 42"), "the Mun's chest moved with its fuse: " + chest);
+        Expect.that(chest.contains("\"geontm:unstable_timer\": 42"), "the Mun's chest moved with its fuse: " + chest);
         Expect.that(!chest.contains("unstable_at") && !chest.contains("create_motor"), "its stacks converted: " + chest);
         c.cmd("execute in minecraft:overworld run tp @s 0 -50 0");
         c.leaveWorld(60000);

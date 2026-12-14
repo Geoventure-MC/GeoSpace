@@ -1,5 +1,5 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -40,25 +40,25 @@ public class DeSpaceBeta6World implements Scenario {
         c.cmd("tp @s 4 -58 6");
         c.waitTicks(40);
         String chest = nbt(c, 4, -60, 4);
-        Expect.that(chest.contains("hbm:nugget_raw_titanium") && chest.contains("hbm:singularity_standard") && !chest.contains("plate_fuel"),
+        Expect.that(chest.contains("geontm:nugget_raw_titanium") && chest.contains("geontm:singularity_standard") && !chest.contains("plate_fuel"),
                 "the overworld chest converts: " + chest);
         Expect.that(c.block(6, -60, 4).toString().contains("shaft=true"), "the shaft brick: " + c.block(6, -60, 4));
 
-        c.cmd("execute in ntmspace:mun run tp @s 8.5 72 6.5");
+        c.cmd("execute in geospace:mun run tp @s 8.5 72 6.5");
         c.waitTicks(60);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "DE: Space's Mun is NTM: Space's");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "DE: Space's Mun is NTM: Space's");
         String mun = nbt(c, 8, 70, 8);
-        Expect.that(mun.contains("hbm:nugget_raw_titanium") && mun.contains("hbm:singularity_bhole"), "the Mun's chest converts: " + mun);
+        Expect.that(mun.contains("geontm:nugget_raw_titanium") && mun.contains("geontm:singularity_bhole"), "the Mun's chest converts: " + mun);
         Expect.that(nbt(c, 9, 70, 8).contains("p: \"highest\""), "the Mun separator's priority: " + nbt(c, 9, 70, 8));
         Expect.that(nbt(c, 10, 70, 8).contains("trapped: 1b"), "the Mun pedestal: " + nbt(c, 10, 70, 8));
 
-        c.cmd("execute in ntmspace:duna run tp @s 8.5 92 6.5");
+        c.cmd("execute in geospace:duna run tp @s 8.5 92 6.5");
         c.waitTicks(60);
         String duna = nbt(c, 8, 90, 8);
-        Expect.that(duna.contains("hbm:nugget_raw_aluminium") && !duna.contains("counter_resonant"), "Duna's chest converts: " + duna);
+        Expect.that(duna.contains("geontm:nugget_raw_aluminium") && !duna.contains("counter_resonant"), "Duna's chest converts: " + duna);
 
-        String leftovers = gunzipped(world.resolve("data/hbm_de_leftovers.dat"));
-        for (String parked : List.of("hbm:plate_fuel_mox", "hbm:singularity_counter_resonant"))
+        String leftovers = gunzipped(world.resolve("data/geontm_de_leftovers.dat"));
+        for (String parked : List.of("geontm:plate_fuel_mox", "geontm:singularity_counter_resonant"))
             Expect.that(leftovers.contains(parked), parked + " is parked, not deleted");
         c.cmd("execute in minecraft:overworld run tp @s 0 -50 0");
         c.leaveWorld(60000);

@@ -1,0 +1,12 @@
+{
+  "type": "geontm:cracking",
+  "input": "geontm:oil_ds",
+  "left": {
+    "type": "geontm:crackoil_ds",
+    "amount": 80
+  },
+  "right": {
+    "type": "geontm:petroleum",
+    "amount": 20
+  }
+}

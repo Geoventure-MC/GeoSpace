@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_gas",
+    "geospace:ore_gas_dres",
+    "geospace:ore_gas_duna",
+    "geospace:ore_gas_eve",
+    "geospace:ore_gas_ike",
+    "geospace:ore_gas_laythe",
+    "geospace:ore_gas_minmus",
+    "geospace:ore_gas_moho",
+    "geospace:ore_gas_mun",
+    "geospace:ore_gas_tekto"
+  ]
+}

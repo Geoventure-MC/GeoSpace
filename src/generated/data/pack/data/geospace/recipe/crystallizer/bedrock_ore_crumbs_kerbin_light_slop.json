@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_crumbs_kerbin_light",
+    "count": 64
+  },
+  "acid": {
+    "type": "geontm:slop",
+    "amount": 1000
+  },
+  "output": "geospace:bedrock_ore_base_washed_kerbin_light",
+  "duration": 200,
+  "order": 376
+}

@@ -1,0 +1,15 @@
+{
+  "type": "geontm:anvil_construction",
+  "inputs": [
+    {
+      "ingredient": "#c:ingots/nickel_pure"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "geospace:plate_nickel"
+    }
+  ],
+  "tier": 3,
+  "order": 3
+}

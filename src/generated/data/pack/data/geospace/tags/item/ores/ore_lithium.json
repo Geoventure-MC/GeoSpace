@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_lithium",
+    "geospace:ore_lithium_dres",
+    "geospace:ore_lithium_duna",
+    "geospace:ore_lithium_eve",
+    "geospace:ore_lithium_ike",
+    "geospace:ore_lithium_laythe",
+    "geospace:ore_lithium_minmus",
+    "geospace:ore_lithium_moho",
+    "geospace:ore_lithium_mun",
+    "geospace:ore_lithium_tekto"
+  ]
+}

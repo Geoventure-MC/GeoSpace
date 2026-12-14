@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_iron",
+    "geospace:ore_iron_dres",
+    "geospace:ore_iron_duna",
+    "geospace:ore_iron_eve",
+    "geospace:ore_iron_ike",
+    "geospace:ore_iron_laythe",
+    "geospace:ore_iron_minmus",
+    "geospace:ore_iron_moho",
+    "geospace:ore_iron_mun",
+    "geospace:ore_iron_tekto"
+  ]
+}

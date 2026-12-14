@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "geontm:crate",
+    "geontm:crate_can",
+    "geontm:pink_log",
+    "geontm:wood_structure_ceiling",
+    "geontm:wood_structure_roof",
+    "geontm:wood_structure_scaffold",
+    "geospace:bf_log",
+    "geospace:eu_log",
+    "geospace:lattice_log",
+    "geospace:laythe_root",
+    "geospace:primed_log",
+    "geospace:pvc_log",
+    "geospace:pvc_planks",
+    "geospace:vinyl_log",
+    "geospace:vinyl_planks"
+  ]
+}

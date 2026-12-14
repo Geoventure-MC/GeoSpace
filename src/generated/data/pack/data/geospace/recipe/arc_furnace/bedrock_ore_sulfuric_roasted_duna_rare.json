@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_roasted_duna_rare"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_sulfuric_arc_duna_rare",
+    "count": 4
+  },
+  "order": 224
+}

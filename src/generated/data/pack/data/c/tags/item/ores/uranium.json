@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_uranium",
+    "geospace:ore_uranium_dres",
+    "geospace:ore_uranium_duna",
+    "geospace:ore_uranium_eve",
+    "geospace:ore_uranium_ike",
+    "geospace:ore_uranium_laythe",
+    "geospace:ore_uranium_minmus",
+    "geospace:ore_uranium_moho",
+    "geospace:ore_uranium_mun",
+    "geospace:ore_uranium_tekto"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "#c:ingots/iron",
+    "P": "minecraft:piston",
+    "C": "#c:ingots/copper",
+    "S": "#c:stones"
+  },
+  "pattern": [
+    "IPI",
+    "C C",
+    "SSS"
+  ],
+  "result": {
+    "id": "geontm:machine_ammo_press"
+  }
+}

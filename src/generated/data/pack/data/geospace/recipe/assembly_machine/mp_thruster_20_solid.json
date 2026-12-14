@@ -1,0 +1,26 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.mp_thruster_20_solid",
+  "input_items": [
+    {
+      "ingredient": "geontm:seg_20"
+    },
+    {
+      "ingredient": "geontm:coil_tungsten",
+      "count": 8
+    },
+    {
+      "ingredient": "#c:ingots/dura_steel",
+      "count": 16
+    },
+    {
+      "ingredient": "#c:plates/steel"
+    }
+  ],
+  "output_items": [
+    "geontm:mp_thruster_20_solid"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90928
+}

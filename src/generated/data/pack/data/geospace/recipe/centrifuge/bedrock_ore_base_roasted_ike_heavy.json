@@ -1,0 +1,11 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_roasted_ike_heavy"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_ike_heavy",
+    "minecraft:gravel"
+  ],
+  "order": 766
+}

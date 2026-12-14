@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cobbled_deepslate",
+    "minecraft:cobblestone",
+    "minecraft:infested_cobblestone",
+    "minecraft:mossy_cobblestone",
+    "geospace:dres_rock",
+    "geospace:duna_cobble",
+    "geospace:eve_rock",
+    "geospace:ike_regolith",
+    "geospace:minmus_regolith",
+    "geospace:moho_regolith",
+    "geospace:moon_rock"
+  ]
+}

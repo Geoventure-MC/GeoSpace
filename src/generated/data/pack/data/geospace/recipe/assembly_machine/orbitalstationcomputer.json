@@ -1,0 +1,63 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.orbitalstationcomputer",
+  "input_items": [
+    {
+      "material": "aluminium",
+      "shape": "castplate",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:plates/stainless",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:ingots/any_hardplastic",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:dusts/quartz",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:circuit_molychip",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:circuit_aero",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    "geospace:orbital_station_computer"
+  ],
+  "duration": 200,
+  "power": 100,
+  "order": 90902,
+  "input_items_expensive": [
+    {
+      "material": "aluminium",
+      "shape": "castplate",
+      "count": 4
+    },
+    {
+      "ingredient": "#c:plates_cast/stainless",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:item_expensive_plastic",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:dusts/quartz",
+      "count": 16
+    },
+    {
+      "ingredient": "geospace:item_expensive_astro",
+      "count": 2
+    }
+  ],
+  "blueprint_pools_528": [
+    "528.stainless"
+  ]
+}

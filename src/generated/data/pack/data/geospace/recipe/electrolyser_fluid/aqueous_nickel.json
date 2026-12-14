@@ -1,0 +1,20 @@
+{
+  "type": "geontm:electrolyser_fluid",
+  "input": "geospace:aqueous_nickel",
+  "amount": 300,
+  "duration": 40,
+  "byproducts": [
+    {
+      "id": "geospace:powder_nickel",
+      "count": 2
+    },
+    {
+      "id": "geontm:powder_iron",
+      "count": 2
+    },
+    {
+      "id": "geontm:sulfur",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_zinc",
+    "geospace:ore_zinc_dres",
+    "geospace:ore_zinc_duna",
+    "geospace:ore_zinc_eve",
+    "geospace:ore_zinc_ike",
+    "geospace:ore_zinc_laythe",
+    "geospace:ore_zinc_minmus",
+    "geospace:ore_zinc_moho",
+    "geospace:ore_zinc_mun",
+    "geospace:ore_zinc_tekto"
+  ]
+}

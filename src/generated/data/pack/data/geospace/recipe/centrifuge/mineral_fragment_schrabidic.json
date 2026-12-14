@@ -1,0 +1,16 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:mineral_fragment_schrabidic"
+  },
+  "outputs": [
+    "geontm:powder_co60",
+    "geontm:nugget_bismuth",
+    {
+      "id": "geontm:powder_asbestos",
+      "count": 6
+    },
+    "geontm:nugget_technetium"
+  ],
+  "order": 52
+}

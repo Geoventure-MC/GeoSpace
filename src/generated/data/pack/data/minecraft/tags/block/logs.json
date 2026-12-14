@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:bf_log",
+    "geospace:eu_log",
+    "geospace:lattice_log",
+    "geospace:primed_log",
+    "geospace:pvc_log",
+    "geospace:vinyl_log"
+  ]
+}

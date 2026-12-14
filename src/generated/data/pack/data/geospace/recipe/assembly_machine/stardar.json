@@ -1,0 +1,71 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.stardar",
+  "input_items": [
+    {
+      "ingredient": "geontm:motor",
+      "count": 4
+    },
+    {
+      "material": "gold",
+      "shape": "castplate",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:photo_panel",
+      "count": 32
+    },
+    {
+      "ingredient": "geontm:magnetron",
+      "count": 32
+    },
+    {
+      "ingredient": "#c:concretes",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:steel_scaffold",
+      "count": 8
+    },
+    {
+      "ingredient": "geontm:circuit_basic",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    "geospace:machine_stardar"
+  ],
+  "duration": 200,
+  "power": 100,
+  "order": 90891,
+  "input_items_expensive": [
+    {
+      "ingredient": "geontm:motor",
+      "count": 4
+    },
+    {
+      "material": "gold",
+      "shape": "castplate",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:photo_panel",
+      "count": 32
+    },
+    {
+      "ingredient": "geontm:magnetron",
+      "count": 32
+    },
+    {
+      "ingredient": "geontm:item_expensive_heavy_frame",
+      "count": 2
+    },
+    {
+      "ingredient": "geontm:item_expensive_circuit",
+      "count": 4
+    }
+  ],
+  "blueprint_pools_528": [
+    "528.aluminium"
+  ]
+}

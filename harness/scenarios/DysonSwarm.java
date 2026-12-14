@@ -1,7 +1,7 @@
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * NTM: Space's Dyson swarm on a real client (Kerbin at noon, then the Mun):
@@ -159,7 +159,7 @@ public final class DysonSwarm implements Scenario {
 
         c.cmd("ntmspace tp mun");
         c.waitTicks(60);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp mun");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp mun");
         c.look(0, -90);
         c.waitTicks(10);
         c.screenshot("58-mun-sky-zenith");

@@ -1,0 +1,27 @@
+{
+  "type": "geospace:alkylation",
+  "name": "alkylation.petroleum",
+  "input_fluids": [
+    {
+      "type": "geontm:petroleum",
+      "amount": 100
+    },
+    {
+      "type": "geontm:sulfuric_acid",
+      "amount": 50
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:lightoil",
+      "amount": 50
+    },
+    {
+      "type": "geontm:peroxide",
+      "amount": 20
+    }
+  ],
+  "duration": 2,
+  "power": 4000,
+  "order": 3
+}

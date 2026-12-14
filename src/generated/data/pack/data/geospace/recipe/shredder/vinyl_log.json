@@ -1,0 +1,8 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:vinyl_log",
+  "output": {
+    "id": "geospace:powder_rubber",
+    "count": 4
+  }
+}

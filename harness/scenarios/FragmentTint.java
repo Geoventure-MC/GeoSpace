@@ -1,4 +1,4 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * Bedrock ore fragments of materials without a colour band (gallium: light == dark) draw 1.7's greyscale fragment tinted
@@ -11,8 +11,8 @@ public final class FragmentTint implements Scenario {
         c.waitInWorld(120_000L);
         c.cmd("gamemode creative");
         c.cmd("clear @s");
-        c.cmd("give @s ntmspace:bedrock_ore_fragment_gallium 1");
-        c.cmd("give @s ntmspace:bedrock_ore_fragment_nickel 1");
+        c.cmd("give @s geospace:bedrock_ore_fragment_gallium 1");
+        c.cmd("give @s geospace:bedrock_ore_fragment_nickel 1");
         c.hotbar(1);
         c.waitTicks(10);
         c.markLog();

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_fire",
+    "geospace:ore_fire_dres",
+    "geospace:ore_fire_duna",
+    "geospace:ore_fire_eve",
+    "geospace:ore_fire_ike",
+    "geospace:ore_fire_laythe",
+    "geospace:ore_fire_minmus",
+    "geospace:ore_fire_moho",
+    "geospace:ore_fire_mun",
+    "geospace:ore_fire_tekto"
+  ]
+}

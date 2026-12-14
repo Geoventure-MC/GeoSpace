@@ -1,0 +1,17 @@
+{
+  "type": "geospace:tekto",
+  "generator": {
+    "type": "geospace:tekto",
+    "biome_source": {
+      "type": "geospace:layered",
+      "body": "tekto",
+      "biomes": {
+        "polyvinyl_plains": "geospace:tekto_polyvinyl_plains",
+        "halogen_hills": "geospace:tekto_halogen_hills",
+        "tetrachloric_river": "geospace:tekto_tetrachloric_river",
+        "forest": "geospace:tekto_forest",
+        "vinyl_sands": "geospace:tekto_vinyl_sands"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_dres_nonmetal"
+  },
+  "acid": {
+    "type": "geontm:sulfuric_acid",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_sulfuric_dres_nonmetal",
+  "duration": 200,
+  "order": 1221
+}

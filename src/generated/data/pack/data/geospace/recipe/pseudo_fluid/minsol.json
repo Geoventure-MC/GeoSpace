@@ -1,0 +1,11 @@
+{
+  "type": "geontm:pseudo_fluid",
+  "name": "MINSOL",
+  "from": "geospace:minsol",
+  "consumed": 500,
+  "produced": 500,
+  "next": "MINSOLSEP",
+  "outputs": [
+    "geontm:powder_iron"
+  ]
+}

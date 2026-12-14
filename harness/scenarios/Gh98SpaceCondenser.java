@@ -1,8 +1,8 @@
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Scenario;
 
 /**
- * HBM GitHub issue 98: with NTM: Space installed the powered condenser and the Leviathan drew no item icon below 26.1
+ * GEONTM GitHub issue 98: with NTM: Space installed the powered condenser and the Leviathan drew no item icon below 26.1
  * (Space points both at a block_state select). Shows intact and damaged stacks of each in the hotbar and open inventory.
  */
 public final class Gh98SpaceCondenser implements Scenario {
@@ -17,10 +17,10 @@ public final class Gh98SpaceCondenser implements Scenario {
         c.cmd("clear @s");
         boolean legacy = c.node().startsWith("1.20.1");
         String damaged = legacy ? "{BlockEntityTag:{damaged:1b}}" : "[block_state={damaged:\"true\"}]";
-        c.cmd("item replace entity @s hotbar.0 with hbm:machine_condenser_powered");
-        c.cmd("item replace entity @s hotbar.1 with hbm:machine_condenser_powered" + damaged);
-        c.cmd("item replace entity @s hotbar.2 with hbm:machine_chungus");
-        c.cmd("item replace entity @s hotbar.3 with hbm:machine_chungus" + damaged);
+        c.cmd("item replace entity @s hotbar.0 with geontm:machine_condenser_powered");
+        c.cmd("item replace entity @s hotbar.1 with geontm:machine_condenser_powered" + damaged);
+        c.cmd("item replace entity @s hotbar.2 with geontm:machine_chungus");
+        c.cmd("item replace entity @s hotbar.3 with geontm:machine_chungus" + damaged);
         c.cmd("item replace entity @s hotbar.4 with minecraft:stone");
         c.hotbar(4);
         c.waitTicks(20);

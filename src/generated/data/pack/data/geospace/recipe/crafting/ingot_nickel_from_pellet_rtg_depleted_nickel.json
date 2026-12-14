@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geontm:pellet_rtg_depleted_nickel"
+  ],
+  "result": {
+    "id": "geospace:ingot_nickel",
+    "count": 2
+  }
+}

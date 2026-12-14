@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "geontm:machine_furnace_brick_off",
+    "geontm:machine_difurnace_off",
+    "geontm:machine_diesel",
+    "minecraft:furnace"
+  ]
+}

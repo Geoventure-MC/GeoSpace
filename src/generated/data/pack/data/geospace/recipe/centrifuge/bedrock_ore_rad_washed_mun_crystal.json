@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_mun_crystal"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_cinnabar",
+      "count": 3
+    },
+    "geospace:bedrock_ore_crumbs_mun_crystal"
+  ],
+  "order": 314
+}

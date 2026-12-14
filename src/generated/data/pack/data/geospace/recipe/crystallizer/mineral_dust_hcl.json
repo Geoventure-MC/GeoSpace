@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:mineral_dust"
+  },
+  "acid": {
+    "type": "geospace:hcl",
+    "amount": 500
+  },
+  "output": "geospace:mineral_fragment_hydrochloric",
+  "duration": 300,
+  "order": 93
+}

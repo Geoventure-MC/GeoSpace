@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_eve_actinide"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_neptunium",
+      "count": 6
+    },
+    "geospace:bedrock_ore_crumbs_eve_actinide"
+  ],
+  "order": 718
+}

@@ -1,0 +1,10 @@
+{
+  "type": "geospace:ike",
+  "generator": {
+    "type": "geospace:ike",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "geospace:ike"
+    }
+  }
+}

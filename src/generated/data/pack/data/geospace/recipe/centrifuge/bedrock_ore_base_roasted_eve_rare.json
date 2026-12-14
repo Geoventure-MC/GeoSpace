@@ -1,0 +1,11 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_roasted_eve_rare"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_eve_rare",
+    "minecraft:gravel"
+  ],
+  "order": 691
+}

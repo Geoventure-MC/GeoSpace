@@ -1,12 +1,12 @@
-# Builds every node (chiseledBuild) against Golem Core's and NTM - Continuum's main branches (only those nodes of Golem
-# Core) and publishes the release jars, NTM: Space's plus the matching NTM - Continuum and Golem Core jars it was built
+# Builds every node (chiseledBuild) against GeoCore's and NTM - Continuum's main branches (only those nodes of GeoCore
+# Core) and publishes the release jars, NTM: Space's plus the matching NTM - Continuum and GeoCore jars it was built
 # against, as a GitHub pre-release.
-# Runs on pushes to main that change a build input (see paths below) and on demand. The jars require the Golem Core and
-# NTM - Continuum versions they are built against (deps.golemcore, deps.hbm), and a build of main commits those
+# Runs on pushes to main that change a build input (see paths below) and on demand. The jars require the GeoCore and
+# NTM - Continuum versions they are built against (deps.geocore, deps.geontm), and a build of main commits those
 # requirements to main.
 #
-# Repository secrets: HBM_TOKEN, a fine-grained token with read access to Warfactory-Official/NTM-Continuum while
-# that repository is private (and GOLEM_CORE_TOKEN if Golem Core is private again).
+# Repository secrets: HBM_TOKEN, a fine-grained token with read access to Warfactory-Official/GeoNTM while
+# that repository is private (and GOLEM_CORE_TOKEN if GeoCore is private again).
 name: Pre-release
 
 on:
@@ -26,9 +26,9 @@ on:
   workflow_dispatch:
     inputs:
       golem_ref:
-        description: Golem Core branch, tag or commit to build against
+        description: GeoCore branch, tag or commit to build against
         default: main
-      hbm_ref:
+      geontm_ref:
         description: NTM - Continuum branch, tag or commit to build against
         default: main
 
@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
-      ORG_GRADLE_PROJECT_hbmProjectDir: ../NTM-Continuum
+      ORG_GRADLE_PROJECT_hbmProjectDir: ../_wt-geontm-amont108
     steps:
       # The three chiseled builds plus the Gradle home cache save outgrow a hosted runner's free disk; drop preinstalled
       # SDKs this job never uses.
@@ -55,23 +55,23 @@ jobs:
             /usr/local/share/boost /usr/share/swift
           df -h /
 
-      # Override the HBM composite path to match this job's checkout directory.
+      # Override the GEONTM composite path to match this job's checkout directory.
       - uses: actions/checkout@v7
         with:
           path: new-hbm-space
 
       - uses: actions/checkout@v7
         with:
-          repository: Warfactory-Official/Golem-Core
+          repository: Warfactory-Official/GeoCore
           ref: ${{ inputs.golem_ref || 'main' }}
-          path: Golem-Core
+          path: GeoCore
           token: ${{ secrets.GOLEM_CORE_TOKEN || github.token }}
 
       - uses: actions/checkout@v7
         with:
-          repository: Warfactory-Official/NTM-Continuum
-          ref: ${{ inputs.hbm_ref || 'main' }}
-          path: NTM-Continuum
+          repository: Warfactory-Official/GeoNTM
+          ref: ${{ inputs.geontm_ref || 'main' }}
+          path: GeoNTM
           token: ${{ secrets.HBM_TOKEN || github.token }}
 
       # The jars require the upstream versions they are built against (shipped in the same pre-release), so a version
@@ -80,7 +80,7 @@ jobs:
         id: req
         run: |
           prop() { grep -E "^$2=" "$1/gradle.properties" | cut -d= -f2- | tr -d '[:space:]'; }
-          requires="deps.golemcore=$(prop Golem-Core mod.version) deps.hbm=$(prop NTM-Continuum mod.version)"
+          requires="deps.geocore=$(prop GeoCore mod.version) deps.geontm=$(prop GeoNTM mod.version)"
           for req in $requires; do
             sed -i -E "s/^${req%%=*}=.*/$req/" new-hbm-space/gradle.properties
           done
@@ -99,25 +99,25 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      # Golem Core, then HBM: the obfuscated Fabric nodes resolve each upstream's jar at configuration time and refuse
+      # GeoCore, then GEONTM: the obfuscated Fabric nodes resolve each upstream's jar at configuration time and refuse
       # one older than its sources (checkCompositeJarFreshness), so both must be on disk before NTM: Space configures.
-      - name: Build Golem Core
+      - name: Build GeoCore
         # ModDevGradle builds Minecraft through its binary pipeline whenever CI=true (GitHub always sets
         # it). That jar keeps Forge's signature digests over remapped classes (SecurityException in the
         # 1.20.1 Forge tests) and loses parameter names, so build with the local recompile pipeline.
         env:
           CI: "false"
-        working-directory: Golem-Core
-        # Only the Golem Core nodes NTM: Space has (new-hbm-space/versions/*), not Core's whole matrix.
+        working-directory: GeoCore
+        # Only the GeoCore nodes NTM: Space has (new-hbm-space/versions/*), not Core's whole matrix.
         run: |
           tasks=$(for f in ../new-hbm-space/versions/*/gradle.properties; do n=$(basename "$(dirname "$f")"); echo ":$n:build"; done)
-          echo "Golem Core tasks: $tasks"
+          echo "GeoCore tasks: $tasks"
           bash ./gradlew $tasks --no-daemon --stacktrace
 
       - name: Build NTM - Continuum
         env:
           CI: "false"
-        working-directory: NTM-Continuum
+        working-directory: GeoNTM
         run: bash ./gradlew chiseledBuild --no-daemon --stacktrace
 
       - name: Build NTM Space
@@ -147,10 +147,10 @@ jobs:
         run: |
           mkdir -p dist
           # build/libs holds the release jar per node (remapJar/reobfJar/jar); devlibs is not shipped.
-          # NTM: Space's nodes, and HBM's and Golem Core's jars for those nodes only.
+          # NTM: Space's nodes, and GEONTM's and GeoCore's jars for those nodes only.
           for f in new-hbm-space/versions/*/gradle.properties; do
             node=$(basename "$(dirname "$f")")
-            for repo in new-hbm-space NTM-Continuum Golem-Core; do
+            for repo in new-hbm-space GeoNTM GeoCore; do
               find $repo/versions/$node/build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' -exec cp {} dist/ \;
             done
           done
@@ -164,8 +164,8 @@ jobs:
           version=$(grep -E '^mod.version=' new-hbm-space/gradle.properties | cut -d= -f2 | tr -d '[:space:]')
           echo "tag=v${version}-build.${{ steps.build.outputs.number }}" >> "$GITHUB_OUTPUT"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
-          echo "golem=$(git -C Golem-Core rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
-          echo "hbm=$(git -C NTM-Continuum rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "golem=$(git -C GeoCore rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "hbm=$(git -C GeoNTM rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Create pre-release
         uses: softprops/action-gh-release@v3
@@ -180,7 +180,7 @@ jobs:
             Automated pre-release build. Not for general use.
 
             Each `ntmspace-<loader>-<version>+<mc>` jar needs the `hbm-<loader>` jar (NTM - Continuum, built from
-            `${{ steps.jars.outputs.hbm }}`) and `golemcore-<loader>` jar (Golem Core, built from
+            `${{ steps.jars.outputs.hbm }}`) and `geocore-<loader>` jar (GeoCore, built from
             `${{ steps.jars.outputs.golem }}`) for the same `<mc>`, both included.
           files: dist/*.jar
 
@@ -203,7 +203,7 @@ jobs:
       # Write the requirements this build used into main, when it was built against the upstream main branches.
       # Pushes made with the workflow token start no workflow, so this does not build again.
       - name: Commit requirements to main
-        if: github.ref == 'refs/heads/main' && (inputs.golem_ref || 'main') == 'main' && (inputs.hbm_ref || 'main') == 'main'
+        if: github.ref == 'refs/heads/main' && (inputs.golem_ref || 'main') == 'main' && (inputs.geontm_ref || 'main') == 'main'
         working-directory: new-hbm-space
         env:
           REQUIRES: ${{ steps.req.outputs.requires }}

@@ -15,7 +15,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:nugget_u235",
+          "name": "geontm:nugget_u235",
           "weight": 5
         },
         {
@@ -30,7 +30,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:nugget_pu238",
+          "name": "geontm:nugget_pu238",
           "weight": 5
         },
         {
@@ -45,32 +45,32 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:nugget_ra226",
+          "name": "geontm:nugget_ra226",
           "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "ntmspace:oxy_pinwheel",
+          "name": "geospace:oxy_pinwheel",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "hbm:gas_mask_m65",
+          "name": "geontm:gas_mask_m65",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "hbm:gas_mask_mono",
+          "name": "geontm:gas_mask_mono",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "hbm:gas_mask_filter",
+          "name": "geontm:gas_mask_filter",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "hbm:powder_iodine",
+          "name": "geontm:powder_iodine",
           "weight": 1
         },
         {
@@ -85,17 +85,17 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:powder_bromine",
+          "name": "geontm:powder_bromine",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "hbm:hazmat_kit",
+          "name": "geontm:hazmat_kit",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "hbm:gun_carbine",
+          "name": "geontm:gun_carbine",
           "weight": 2
         },
         {
@@ -110,7 +110,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:ammo_standard_r762_fmj",
+          "name": "geontm:ammo_standard_r762_fmj",
           "weight": 4
         },
         {
@@ -125,12 +125,12 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:yellow_barrel",
+          "name": "geontm:yellow_barrel",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "hbm:powder_neptunium",
+          "name": "geontm:powder_neptunium",
           "weight": 1
         },
         {
@@ -145,7 +145,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:pwr_fuel_meu",
+          "name": "geontm:pwr_fuel_meu",
           "weight": 3
         },
         {
@@ -160,7 +160,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:pwr_fuel_mep",
+          "name": "geontm:pwr_fuel_mep",
           "weight": 3
         },
         {
@@ -175,7 +175,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "hbm:pwr_fuel_heu235",
+          "name": "geontm:pwr_fuel_heu235",
           "weight": 4
         },
         {
@@ -222,5 +222,5 @@
       "rolls": 1
     }
   ],
-  "random_sequence": "ntmspace_de:chests/submarine"
+  "random_sequence": "geospace_de:chests/submarine"
 }

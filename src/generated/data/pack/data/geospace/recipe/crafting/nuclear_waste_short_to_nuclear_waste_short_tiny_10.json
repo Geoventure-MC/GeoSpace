@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:nuclear_waste_short_curium244"
+  ],
+  "result": {
+    "id": "geospace:nuclear_waste_short_tiny_curium244",
+    "count": 9
+  }
+}

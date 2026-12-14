@@ -1,0 +1,12 @@
+{
+  "type": "geontm:cracking",
+  "input": "geontm:diesel_reform",
+  "left": {
+    "type": "geontm:kerosene_reform",
+    "amount": 40
+  },
+  "right": {
+    "type": "geontm:petroleum",
+    "amount": 30
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.minmusstone",
+  "input_items": [
+    {
+      "ingredient": "geospace:minmus_smooth",
+      "count": 2
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:sulfuric_acid",
+      "amount": 500
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geospace:minmus_stone",
+      "count": 2
+    }
+  ],
+  "duration": 300,
+  "power": 500,
+  "order": 117
+}

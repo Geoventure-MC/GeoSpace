@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_eve_schrabidic"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_eve_schrabidic",
+    "geospace:bedrock_ore_primary_eve_schrabidic",
+    "minecraft:gravel"
+  ],
+  "order": 722
+}

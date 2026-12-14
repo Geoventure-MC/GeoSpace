@@ -1,7 +1,7 @@
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 import java.util.List;
 import java.util.regex.Matcher;
@@ -19,7 +19,7 @@ public final class SableThrusters implements Scenario {
     private static final int Y = 100, D = Y + 1;
     private static final Pattern MASS = Pattern.compile("Mass: (-?[0-9.]+)");
     private static final String[] THRUSTERS = {
-            "ntmspace:machine_xenon_thruster", "ntmspace:machine_htr3", "hbm:machine_lpw2", "ntmspace:machine_htrf4neo"};
+            "geospace:machine_xenon_thruster", "geospace:machine_htr3", "geontm:machine_lpw2", "geospace:machine_htrf4neo"};
 
     @Override
     public void run(Client c) throws Exception {
@@ -111,9 +111,9 @@ public final class SableThrusters implements Scenario {
     private static void neoAgainstTorus(Client c) throws Exception {
         int px = 420, pz = 0;
         Fixtures.platform(c, px + 14, Y, pz, 30);
-        Fixtures.giveOnly(c, "hbm:fusion_torus", 1);
+        Fixtures.giveOnly(c, "geontm:fusion_torus", 1);
         aimEast(c, px + 21, pz);
-        Fixtures.giveOnly(c, "ntmspace:machine_htrf4neo", 1);
+        Fixtures.giveOnly(c, "geospace:machine_htrf4neo", 1);
         aimEast(c, px, pz);
         c.cmd("clear");
         String torus = c.blockEntity(px + 28, D, pz).toString();

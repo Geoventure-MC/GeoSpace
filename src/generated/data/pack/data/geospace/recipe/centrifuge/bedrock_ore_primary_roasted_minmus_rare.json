@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_minmus_rare"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_zirconium",
+      "count": 18
+    }
+  ],
+  "order": 352
+}

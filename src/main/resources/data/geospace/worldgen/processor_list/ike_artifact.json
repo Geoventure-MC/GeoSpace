@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "processor_type": "geontm:pedestal_stock",
+      "item": "geospace:divine_shard"
+    }
+  ]
+}

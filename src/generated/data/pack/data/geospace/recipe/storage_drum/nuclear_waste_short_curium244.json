@@ -1,0 +1,7 @@
+{
+  "type": "geontm:storage_drum",
+  "input": "geospace:nuclear_waste_short_curium244",
+  "output": "geospace:nuclear_waste_short_depleted_curium244",
+  "decay": "short",
+  "gas": 100
+}

@@ -1,0 +1,5 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:ingot_gallium",
+  "output": "geospace:powder_gallium"
+}

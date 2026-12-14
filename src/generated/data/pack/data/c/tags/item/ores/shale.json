@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_shale",
+    "geospace:ore_shale_dres",
+    "geospace:ore_shale_duna",
+    "geospace:ore_shale_eve",
+    "geospace:ore_shale_ike",
+    "geospace:ore_shale_laythe",
+    "geospace:ore_shale_minmus",
+    "geospace:ore_shale_moho",
+    "geospace:ore_shale_mun",
+    "geospace:ore_shale_tekto"
+  ]
+}

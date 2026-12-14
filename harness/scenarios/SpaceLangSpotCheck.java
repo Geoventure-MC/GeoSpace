@@ -1,8 +1,8 @@
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Scenario;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -12,7 +12,7 @@ import java.util.Set;
 /** Raw keys among NTM: Space's items and registries in the client's language, plus a sample of rendered names. */
 public final class SpaceLangSpotCheck implements Scenario {
 
-    private static final Set<String> RENAMED = Set.of("hbm:refueler", "hbm:machine_lpw2", "hbm:moon_turf", "hbm:fissure_bomb");
+    private static final Set<String> RENAMED = Set.of("geontm:refueler", "geontm:machine_lpw2", "geontm:moon_turf", "geontm:fissure_bomb");
 
     @Override
     public void run(Client c) throws Exception {
@@ -20,17 +20,17 @@ public final class SpaceLangSpotCheck implements Scenario {
         c.cmd("gamemode creative");
         c.waitTicks(10);
         List<String> out = new ArrayList<>();
-        JsonObject reg = c.query("hbm_lang_audit", obj("registries", "ntmspace"));
+        JsonObject reg = c.query("geontm_lang_audit", obj("registries", "geospace"));
         int raw = reg.getAsJsonArray("missing").size();
         out.add("registries checked=" + reg.get("checked") + " missing=" + reg.getAsJsonArray("missing"));
-        for (String ns : new String[] {"ntmspace", "hbm"}) {
+        for (String ns : new String[] {"geospace", "geontm"}) {
             for (int from = 0; ; from += 700) {
                 JsonObject p = obj("stacks", ns);
                 p.addProperty("from", from);
                 p.addProperty("to", from + 700);
                 p.addProperty("dump", true);
-                JsonObject r = c.query("hbm_lang_audit", p);
-                if (ns.equals("ntmspace")) {
+                JsonObject r = c.query("geontm_lang_audit", p);
+                if (ns.equals("geospace")) {
                     for (JsonElement e : r.getAsJsonArray("flagged")) {
                         raw++;
                         out.add("RAW " + e);
@@ -40,7 +40,7 @@ public final class SpaceLangSpotCheck implements Scenario {
                 for (JsonElement e : r.getAsJsonArray("dump")) {
                     JsonObject o = e.getAsJsonObject();
                     String id = o.get("id").getAsString();
-                    if (ns.equals("ntmspace") ? i++ % 25 == 0 : RENAMED.contains(id)) out.add(id + " -> " + o.get("lines"));
+                    if (ns.equals("geospace") ? i++ % 25 == 0 : RENAMED.contains(id)) out.add(id + " -> " + o.get("lines"));
                 }
                 if (from + 700 >= r.get("total").getAsInt()) break;
             }

@@ -1,0 +1,31 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.vinylrubber",
+  "input_fluids": [
+    {
+      "type": "geospace:vinyl",
+      "amount": 500
+    },
+    {
+      "type": "geontm:unsaturateds",
+      "amount": 400,
+      "pressure": 2
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geontm:ingot_rubber",
+      "count": 2
+    }
+  ],
+  "duration": 100,
+  "power": 400,
+  "custom_localization": true,
+  "order": 43,
+  "requires": [
+    "enable_528"
+  ],
+  "geocore:requires": [
+    "enable_528"
+  ]
+}

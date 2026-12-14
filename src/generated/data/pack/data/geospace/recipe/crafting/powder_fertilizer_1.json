@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:dusts/ash",
+    "#c:dusts/red_phosphorus",
+    "#c:dusts/niter",
+    "geospace:ammonium_nitrate"
+  ],
+  "result": {
+    "id": "geontm:powder_fertilizer",
+    "count": 4
+  }
+}

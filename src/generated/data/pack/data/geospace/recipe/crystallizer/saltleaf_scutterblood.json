@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:saltleaf",
+    "count": 5
+  },
+  "acid": {
+    "type": "geospace:scutterblood",
+    "amount": 1000
+  },
+  "output": "geontm:gem_sodalite",
+  "duration": 600,
+  "order": 70
+}

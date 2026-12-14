@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_fluorite",
+    "geospace:ore_fluorite_dres",
+    "geospace:ore_fluorite_duna",
+    "geospace:ore_fluorite_eve",
+    "geospace:ore_fluorite_ike",
+    "geospace:ore_fluorite_laythe",
+    "geospace:ore_fluorite_minmus",
+    "geospace:ore_fluorite_moho",
+    "geospace:ore_fluorite_mun",
+    "geospace:ore_fluorite_tekto"
+  ]
+}

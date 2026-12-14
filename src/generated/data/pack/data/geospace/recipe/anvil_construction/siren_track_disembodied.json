@@ -1,0 +1,19 @@
+{
+  "type": "geontm:anvil_construction",
+  "inputs": [
+    {
+      "ingredient": "#c:plates/steel"
+    },
+    {
+      "ingredient": "geontm:plate_polymer"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "geospace:siren_track_disembodied"
+    }
+  ],
+  "tier": 2,
+  "overlay": "construction",
+  "order": 202
+}

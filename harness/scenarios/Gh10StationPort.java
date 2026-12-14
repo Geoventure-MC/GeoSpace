@@ -1,9 +1,9 @@
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -32,28 +32,28 @@ public final class Gh10StationPort implements Scenario {
         c.cmd("fill -8 " + L + " -8 8 " + (L + 5) + " 8 minecraft:air");
         c.cmd("gamerule sendCommandFeedback false");
 
-        Fixtures.giveOnly(c, "hbm:machine_assembly_machine", 1);
+        Fixtures.giveOnly(c, "geontm:machine_assembly_machine", 1);
         standAt(c, X + 0.5, L, Z + 3.5);
         c.lookAt(X + 0.5, Y + 0.98, Z + 1.5);
         c.waitTicks(3);
         c.use(2);
         c.waitTicks(4);
-        Expect.block(c, X, L, Z, "hbm:machine_assembly_machine");
+        Expect.block(c, X, L, Z, "geontm:machine_assembly_machine");
 
         selectRecipe(c, "station port");
         c.cmd("data merge block " + X + " " + L + " " + Z + " {power:100000L}");
-        put(c, 4, "hbm:plate_welded_titanium", 6);
-        put(c, 5, "hbm:motor", 4);
+        put(c, 4, "geontm:plate_welded_titanium", 6);
+        put(c, 5, "geontm:motor", 4);
         put(c, 6, "minecraft:glass", 8);
-        put(c, 7, "hbm:ingot_polymer", 8);
-        put(c, 8, "hbm:circuit_basic", 4);
-        put(c, 9, "ntmspace:plate_stainless", 4);
+        put(c, 7, "geontm:ingot_polymer", 8);
+        put(c, 8, "geontm:circuit_basic", 4);
+        put(c, 9, "geospace:plate_stainless", 4);
         open(c);
         c.waitTicks(20);
         c.screenshot("01-station-port-running");
         int made = 0;
         for (int t = 0; t <= 600 && made < 1; t += 10) {
-            made = count(nbt(c), "ntmspace:orbital_station_port");
+            made = count(nbt(c), "geospace:orbital_station_port");
             if (made < 1) c.waitTicks(10);
         }
         c.screenshot("02-station-port-done");

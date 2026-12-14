@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:orbital_station",
+    "geospace:ore_bedrock_oil"
+  ]
+}

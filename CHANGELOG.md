@@ -5,7 +5,7 @@ Each release has a `## <version>` section; the release workflow uploads only the
 
 ## 1.0.5
 
-Requires Golem Core 1.0.8 and NTM - Continuum 1.0.8. Use GemRender 0.2.0; older versions are refused.
+Requires GeoCore 1.0.8 and NTM - Continuum 1.0.8. Use GemRender 0.2.0; older versions are refused.
 
 ### Added
 - Bedrock ore fragments Space adds craft nine to one into their dust or ingot, as in hbm-space (issue 12).
@@ -24,7 +24,7 @@ Requires Golem Core 1.0.8 and NTM - Continuum 1.0.8. Use GemRender 0.2.0; older 
 
 ## 1.0.4
 
-Requires Golem Core 1.0.7 and NTM - Continuum 1.0.7. Use GemRender 0.1.22; older versions are refused. Fabric needs
+Requires GeoCore 1.0.7 and NTM - Continuum 1.0.7. Use GemRender 0.1.22; older versions are refused. Fabric needs
 Fabric Loader 0.20.1, and on 1.20.1 Fabric the client needs Indium (with Sodium).
 
 Follows hbm-space X5853 (was X5778).
@@ -45,7 +45,7 @@ Follows hbm-space X5853 (was X5778).
 - The electrolyser has no extra side ports and the fluid barrel no longer ruptures or makes an antimatter blast.
 - The relay satellite assembly recipe makes the radar relay, as hbm-space does.
 - Schrabidic acid, mercury, alkyl bromide and CCl are no longer in `#minecraft:water`, which other mods read as real
-  water; they still behave as water in the world (NTM - Continuum issue 237, through Golem Core 1.0.7).
+  water; they still behave as water in the world (NTM - Continuum issue 237, through GeoCore 1.0.7).
 - DE: Space world import follows DE: Space 0.1.0-beta.5 (with NTM - Continuum 1.0.7's DE beta.15 import).
 
 ### Removed
@@ -58,7 +58,7 @@ Follows hbm-space X5853 (was X5778).
 
 ## 1.0.3
 
-Requires Golem Core 1.0.6 and NTM - Continuum 1.0.6. The 26.1 NeoForge jar accepts NeoForge 26.1.2.114 again.
+Requires GeoCore 1.0.6 and NTM - Continuum 1.0.6. The 26.1 NeoForge jar accepts NeoForge 26.1.2.114 again.
 
 ### Added
 - German, French, Italian, Japanese, Polish, Portuguese, Russian, Ukrainian and Chinese translations.
@@ -71,14 +71,14 @@ Requires Golem Core 1.0.6 and NTM - Continuum 1.0.6. The 26.1 NeoForge jar accep
 - The HTR-F NEO got no plasma from a torus it touched; its plasma end takes power and coolant again, and the station
   computer reads its plasma.
 - Thrusters other than the xenon thruster lost their model or some blocks when placed onto a Sable ship (fixed in NTM -
-  Continuum 1.0.6 and Golem Core 1.0.6).
+  Continuum 1.0.6 and GeoCore 1.0.6).
 
 ## 1.0.2
 
-Requires Golem Core 1.0.5 and NTM - Continuum 1.0.5.
+Requires GeoCore 1.0.5 and NTM - Continuum 1.0.5.
 
 ### Added
-- Generated item tags for Space items (the NTM - Continuum categories, plus `hbm:hazardous/neutron`).
+- Generated item tags for Space items (the NTM - Continuum categories, plus `geontm:hazardous/neutron`).
 
 ### Changed
 - With Particle Rain or Pretty Rain installed, the overworld's rain is left to them; other bodies keep Space's weather
@@ -91,7 +91,7 @@ Requires Golem Core 1.0.5 and NTM - Continuum 1.0.5.
 - The glitch hazard tooltip could crash the game when the creative search or JEI built tooltips off the main thread,
   for example with C2ME (issue 4).
 - A boarded rocket launched at once without waiting for jump (issue 8).
-- The pilot floated beside the capsule in third person during transfer (issue 8, fixed in Golem Core 1.0.5).
+- The pilot floated beside the capsule in third person during transfer (issue 8, fixed in GeoCore 1.0.5).
 - Crops and Duna ores drew on black or blue squares on legacy Fabric, and tinted items were grey on 1.21.1 and 1.20.1
   (issue 8; NTM - Continuum issue 157).
 - Neutron-activated items re-equipped in hand every tick (issue 6, fixed in NTM - Continuum 1.0.5).
@@ -99,11 +99,11 @@ Requires Golem Core 1.0.5 and NTM - Continuum 1.0.5.
   was listed twice in NTM - Continuum's machines tab, which crashed the NeoForge creative inventory and dropped the tab
   from JEI (issue 7).
 - The Mun and Thatmo biome names were missing (NTM - Continuum issue 108).
-- Space's sun, planets and skyboxes vanished under shader packs on 1.20.1 and 1.21.1 (fixed in Golem Core 1.0.5).
+- Space's sun, planets and skyboxes vanished under shader packs on 1.20.1 and 1.21.1 (fixed in GeoCore 1.0.5).
 
 ## 1.0.1
 
-Requires Golem Core 1.0.4 and NTM - Continuum 1.0.4.
+Requires GeoCore 1.0.4 and NTM - Continuum 1.0.4.
 
 ### Fixed
 - Vacuum and toxic-atmosphere damage knocked players around in a random direction (GitHub issue 1).
@@ -115,4 +115,4 @@ Requires Golem Core 1.0.4 and NTM - Continuum 1.0.4.
 
 First release of **NTM: Space**, the space addon for NTM - Continuum.
 
-Requires Golem Core 1.0.3 and NTM - Continuum 1.0.3.
+Requires GeoCore 1.0.3 and NTM - Continuum 1.0.3.

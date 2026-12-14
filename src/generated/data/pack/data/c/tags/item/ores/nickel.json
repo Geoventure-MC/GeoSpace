@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_nickel",
+    "geospace:ore_nickel_dres",
+    "geospace:ore_nickel_duna",
+    "geospace:ore_nickel_eve",
+    "geospace:ore_nickel_ike",
+    "geospace:ore_nickel_laythe",
+    "geospace:ore_nickel_minmus",
+    "geospace:ore_nickel_moho",
+    "geospace:ore_nickel_mun",
+    "geospace:ore_nickel_tekto"
+  ]
+}

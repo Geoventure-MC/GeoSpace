@@ -1,0 +1,43 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.gasdock",
+  "input_items": [
+    {
+      "material": "steel",
+      "shape": "weldedplate",
+      "count": 5
+    },
+    {
+      "ingredient": "#c:ingots/any_rubber",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:thruster_small"
+    },
+    {
+      "ingredient": "geospace:circuit_avionics"
+    }
+  ],
+  "output_items": [
+    "geospace:gas_dock"
+  ],
+  "duration": 200,
+  "power": 100,
+  "order": 90890,
+  "input_items_expensive": [
+    {
+      "ingredient": "geontm:item_expensive_steel_plating",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:ingots/any_rubber",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:thruster_small"
+    },
+    {
+      "ingredient": "geospace:item_expensive_avionics"
+    }
+  ]
+}

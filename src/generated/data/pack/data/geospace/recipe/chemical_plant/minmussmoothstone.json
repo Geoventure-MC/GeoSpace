@@ -1,0 +1,37 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.minmussmoothstone",
+  "input_items": [
+    {
+      "ingredient": "minecraft:ice",
+      "count": 4
+    },
+    {
+      "ingredient": "geospace:mint_leaves",
+      "count": 2
+    },
+    {
+      "ingredient": "geospace:minmus_smooth",
+      "count": 2
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:milk",
+      "amount": 350
+    },
+    {
+      "type": "geospace:emilk",
+      "amount": 250
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geospace:minmus_smooth",
+      "count": 4
+    }
+  ],
+  "duration": 200,
+  "power": 1000,
+  "order": 113
+}

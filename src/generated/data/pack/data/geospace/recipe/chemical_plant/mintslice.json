@@ -1,0 +1,32 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.mintslice",
+  "input_items": [
+    {
+      "ingredient": "geospace:billet_menthol",
+      "count": 3
+    },
+    {
+      "ingredient": "geospace:minmus_stone"
+    },
+    {
+      "ingredient": "minecraft:sugar",
+      "count": 6
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:milk",
+      "amount": 350
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geospace:chocolate_mint_billet",
+      "count": 3
+    }
+  ],
+  "duration": 50,
+  "power": 100,
+  "order": 116
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "geospace:vinyl_planks"
+  },
+  "pattern": [
+    "LL"
+  ],
+  "result": {
+    "id": "minecraft:paper",
+    "count": 3
+  }
+}

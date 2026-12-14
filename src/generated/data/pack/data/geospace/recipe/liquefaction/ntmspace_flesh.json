@@ -1,0 +1,8 @@
+{
+  "type": "geontm:liquefaction",
+  "input": "geospace:flesh",
+  "output": {
+    "type": "geontm:blood",
+    "amount": 100
+  }
+}

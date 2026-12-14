@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_ike_hazard"
+  },
+  "molten_outputs": [
+    {
+      "material": "plutonium",
+      "amount": 144
+    }
+  ],
+  "order": 471
+}

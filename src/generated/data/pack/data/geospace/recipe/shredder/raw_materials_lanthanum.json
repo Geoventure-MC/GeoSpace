@@ -1,0 +1,9 @@
+{
+  "type": "geontm:shredder",
+  "input": "#c:raw_materials/lanthanum",
+  "output": {
+    "id": "geontm:powder_lanthanium",
+    "count": 2
+  },
+  "chance": 0.667
+}

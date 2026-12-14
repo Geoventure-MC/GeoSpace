@@ -1,0 +1,15 @@
+{
+  "type": "geontm:anvil_construction",
+  "inputs": [
+    {
+      "ingredient": "#c:dusts/lignite_coke"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "geontm:coke_lignite"
+    }
+  ],
+  "tier": 3,
+  "order": 24
+}

@@ -1,0 +1,16 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.butter",
+  "input_fluids": [
+    {
+      "type": "geospace:emilk",
+      "amount": 1000
+    }
+  ],
+  "output_items": [
+    "geospace:butter"
+  ],
+  "duration": 100,
+  "power": 100,
+  "order": 110
+}

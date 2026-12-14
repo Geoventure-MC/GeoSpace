@@ -1,0 +1,12 @@
+{
+  "type": "geontm:cracking",
+  "input": "geospace:elbowgrease",
+  "left": {
+    "type": "geontm:mercury",
+    "amount": 70
+  },
+  "right": {
+    "type": "geontm:sourgas",
+    "amount": 50
+  }
+}

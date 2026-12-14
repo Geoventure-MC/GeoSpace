@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:mineral_dust"
+  },
+  "acid": {
+    "type": "geontm:nitric_acid",
+    "amount": 500
+  },
+  "output": "geospace:mineral_fragment_nitric",
+  "duration": 300,
+  "order": 93
+}

@@ -1,0 +1,8 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "jukebox_song.ntmspace.gp"
+  },
+  "length_in_seconds": 240.789,
+  "sound_event": "geospace:music.record_goop"
+}

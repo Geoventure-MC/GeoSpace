@@ -1,0 +1,14 @@
+{
+  "type": "geontm:electrolyser_fluid",
+  "input": "geospace:lithcarbonate",
+  "amount": 1000,
+  "output1": {
+    "type": "geontm:oxygen",
+    "amount": 12000
+  },
+  "duration": 10,
+  "byproducts": [
+    "geontm:powder_lithium",
+    "geontm:ingot_graphite"
+  ]
+}

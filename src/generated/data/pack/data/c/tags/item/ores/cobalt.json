@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_cobalt",
+    "geospace:ore_cobalt_dres",
+    "geospace:ore_cobalt_duna",
+    "geospace:ore_cobalt_eve",
+    "geospace:ore_cobalt_ike",
+    "geospace:ore_cobalt_laythe",
+    "geospace:ore_cobalt_minmus",
+    "geospace:ore_cobalt_moho",
+    "geospace:ore_cobalt_mun",
+    "geospace:ore_cobalt_tekto"
+  ]
+}

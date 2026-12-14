@@ -1,0 +1,19 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:mineral_fragment_solvent"
+  },
+  "outputs": [
+    {
+      "id": "geontm:powder_cobalt",
+      "count": 4
+    },
+    {
+      "id": "geospace:powder_gallium",
+      "count": 2
+    },
+    "geontm:powder_niobium",
+    "geontm:powder_coltan"
+  ],
+  "order": 52
+}

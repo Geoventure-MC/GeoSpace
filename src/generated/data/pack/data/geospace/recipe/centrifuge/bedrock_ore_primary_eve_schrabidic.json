@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_eve_schrabidic"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_schrabidium",
+      "count": 18
+    }
+  ],
+  "order": 726
+}

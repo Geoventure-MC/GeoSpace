@@ -1,0 +1,14 @@
+{
+  "type": "geontm:outgasser",
+  "name": "outgasser.co60_ingot",
+  "input_items": [
+    {
+      "ingredient": "#c:ingots/cobalt"
+    }
+  ],
+  "output_items": [
+    "geontm:ingot_co60"
+  ],
+  "duration": 10000,
+  "order": 6
+}

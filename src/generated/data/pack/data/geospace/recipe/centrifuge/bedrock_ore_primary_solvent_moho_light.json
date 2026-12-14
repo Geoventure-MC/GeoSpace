@@ -1,0 +1,21 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_solvent_moho_light"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_primary_nosolvent_moho_light",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_sulfuric_byproduct_moho_light",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_solvent_byproduct_moho_light",
+      "count": 2
+    }
+  ],
+  "order": 484
+}

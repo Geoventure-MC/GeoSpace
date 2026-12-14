@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_lapis",
+    "geospace:ore_lapis_dres",
+    "geospace:ore_lapis_duna",
+    "geospace:ore_lapis_eve",
+    "geospace:ore_lapis_ike",
+    "geospace:ore_lapis_laythe",
+    "geospace:ore_lapis_minmus",
+    "geospace:ore_lapis_moho",
+    "geospace:ore_lapis_mun",
+    "geospace:ore_lapis_tekto"
+  ]
+}

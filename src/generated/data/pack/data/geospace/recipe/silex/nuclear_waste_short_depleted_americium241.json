@@ -1,0 +1,28 @@
+{
+  "type": "geontm:silex",
+  "input": {
+    "ingredient": "geospace:nuclear_waste_short_depleted_americium241"
+  },
+  "fluid_produced": 900,
+  "fluid_consumed": 100,
+  "laser_strength": "visible",
+  "outputs": [
+    {
+      "data": "geospace:nugget_cm_mix",
+      "weight": 50
+    },
+    {
+      "data": "geontm:nugget_pu239",
+      "weight": 20
+    },
+    {
+      "data": "geontm:nuclear_waste_tiny",
+      "weight": 20
+    },
+    {
+      "data": "geospace:nugget_cm242",
+      "weight": 10
+    }
+  ],
+  "order": 297
+}

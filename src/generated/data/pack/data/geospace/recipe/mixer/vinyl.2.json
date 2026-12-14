@@ -1,0 +1,27 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.vinyl.2",
+  "input_items": [
+    {
+      "ingredient": "geontm:powder_cadmium"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:hgas",
+      "amount": 500
+    },
+    {
+      "type": "geontm:unsaturateds",
+      "amount": 250
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:vinyl",
+      "amount": 500
+    }
+  ],
+  "duration": 20,
+  "order": 48
+}

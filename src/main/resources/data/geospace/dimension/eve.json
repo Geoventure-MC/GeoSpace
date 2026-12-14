@@ -1,0 +1,17 @@
+{
+  "type": "geospace:eve",
+  "generator": {
+    "type": "geospace:eve",
+    "biome_source": {
+      "type": "geospace:layered",
+      "body": "eve",
+      "biomes": {
+        "plains": "geospace:eve_plains",
+        "mountains": "geospace:eve_mountains",
+        "ocean": "geospace:eve_ocean",
+        "seismic_plains": "geospace:eve_seismic_plains",
+        "river": "geospace:eve_river"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "geontm:arc_welder",
+  "ingredients": [
+    {
+      "ingredient": "#c:plates/combine_steel",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:ingots/u238"
+    }
+  ],
+  "fluid": {
+    "type": "geospace:neon",
+    "amount": 2000
+  },
+  "output": "geospace:insert_cmb",
+  "duration": 600,
+  "consumption": 50000,
+  "order": 41
+}

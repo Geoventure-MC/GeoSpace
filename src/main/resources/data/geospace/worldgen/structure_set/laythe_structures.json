@@ -1,0 +1,25 @@
+{
+  "structures": [
+    {
+      "structure": "geospace:meteor_dungeon_laythe",
+      "weight": 1
+    },
+    {
+      "structure": "geospace:laythe_nuke_sub",
+      "weight": 6
+    },
+    {
+      "structure": "geospace:laythe_vertibird",
+      "weight": 6
+    },
+    {
+      "structure": "geospace:laythe_crashed_vertibird",
+      "weight": 6
+    }
+  ],
+  "placement": {
+    "type": "geontm:config_spread",
+    "salt": 996583974,
+    "key": "ntm"
+  }
+}

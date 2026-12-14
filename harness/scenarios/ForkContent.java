@@ -1,17 +1,17 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
- * hbm-space's non-space fork content on a real client (package {@code com.ntmspace.fork}):
+ * hbm-space's non-space fork content on a real client (package {@code fr.geoventure.geospace.fork}):
  *
  * <ul>
  *   <li>the NITAN flask is drunk by holding use: the player gets Ambrosia ({@code effect.ntmspace.nitan}) and
  *       Resistance; the inventory screen shows the effect icons (00-nitan-inventory: the 1.7 potion-sheet bottle icon);</li>
- *   <li>{@code ntmspace:det_salt} (cobalt top) and {@code ntmspace:salted_fallout} (HBM's ash layer) stand on a platform
- *       next to HBM's {@code det_nuke} (01-det-salt);</li>
+ *   <li>{@code geospace:det_salt} (cobalt top) and {@code geospace:salted_fallout} (GEONTM's ash layer) stand on a platform
+ *       next to GEONTM's {@code det_nuke} (01-det-salt);</li>
  *   <li>a Leviathan turbine placed by hand is wrecked with {@code data merge ... {damaged:1b}} (what an NBT structure
  *       does); looking at it shows hbm-space's repair overlay ("Repair with:", "Tool: Blowtorch") (02-chungus-damaged);</li>
- *   <li>a derrick-less check of the per-body oil ore: {@code ntmspace:ore_oil[body=duna]} is placed for the screenshot
+ *   <li>a derrick-less check of the per-body oil ore: {@code geospace:ore_oil[body=duna]} is placed for the screenshot
  *       (03-duna-oil), the drilling itself is covered by the GameTest {@code fork_fluid_deposits}.</li>
  * </ul>
  */
@@ -46,13 +46,13 @@ public final class ForkContent implements Scenario {
         c.cmd("effect give @s minecraft:hunger 3 100 true");
         c.waitTicks(70);
         c.cmd("effect clear @s");
-        Fixtures.giveOnly(c, "hbm:med_ipecac", 1);
+        Fixtures.giveOnly(c, "geontm:med_ipecac", 1);
         c.use(45);
         c.waitTicks(5);
         c.cmd("effect clear @s");
 
         // NITAN flask: 32 ticks of drinking
-        Fixtures.giveOnly(c, "ntmspace:flask_infusion_nitan", 1);
+        Fixtures.giveOnly(c, "geospace:flask_infusion_nitan", 1);
         c.use(45);
         c.waitTicks(5);
         String effects = c.player().get("effects").toString();
@@ -71,11 +71,11 @@ public final class ForkContent implements Scenario {
         JsonObject pos = c.player();
         int x = pos.get("block_x").getAsInt() + 6, y = pos.get("block_y").getAsInt() + 20, z = pos.get("block_z").getAsInt();
         Fixtures.platform(c, x, y, z, 8);
-        Fixtures.setBlock(c, x - 1, y + 1, z, "hbm:det_nuke");
-        Fixtures.setBlock(c, x, y + 1, z, "ntmspace:det_salt");
-        Fixtures.setBlock(c, x + 1, y + 1, z, "ntmspace:salted_fallout");
-        Expect.block(c, x, y + 1, z, "ntmspace:det_salt");
-        Expect.block(c, x + 1, y + 1, z, "ntmspace:salted_fallout");
+        Fixtures.setBlock(c, x - 1, y + 1, z, "geontm:det_nuke");
+        Fixtures.setBlock(c, x, y + 1, z, "geospace:det_salt");
+        Fixtures.setBlock(c, x + 1, y + 1, z, "geospace:salted_fallout");
+        Expect.block(c, x, y + 1, z, "geospace:det_salt");
+        Expect.block(c, x + 1, y + 1, z, "geospace:salted_fallout");
         c.teleport(x + 0.5, y + 2.5, z + 3.5);
         c.lookAt(x + 0.5, y + 1.3, z + 0.5);
         c.waitTicks(20);
@@ -83,7 +83,7 @@ public final class ForkContent implements Scenario {
 
         // a wrecked Leviathan
         int tx = x, ty = y, tz = z - 6;
-        JsonObject placed = Fixtures.placeOnTop(c, "hbm:machine_chungus", tx, ty, tz);
+        JsonObject placed = Fixtures.placeOnTop(c, "geontm:machine_chungus", tx, ty, tz);
         System.out.println("[fork] chungus placed: " + placed);
         int[] core = findCore(c, tx, ty + 1, tz);
         Expect.that(core != null, "the Leviathan placed a core near " + tx + "," + (ty + 1) + "," + tz);
@@ -99,8 +99,8 @@ public final class ForkContent implements Scenario {
         c.screenshot("02-chungus-damaged");
 
         // a Duna oil deposit block
-        Fixtures.setBlock(c, x + 3, y + 1, z, "ntmspace:ore_oil[body=duna]");
-        Expect.block(c, x + 3, y + 1, z, "ntmspace:ore_oil");
+        Fixtures.setBlock(c, x + 3, y + 1, z, "geospace:ore_oil[body=duna]");
+        Expect.block(c, x + 3, y + 1, z, "geospace:ore_oil");
         c.teleport(x + 3.5, y + 2.5, z + 2.5);
         c.lookAt(x + 3.5, y + 1.5, z + 0.5);
         c.waitTicks(10);

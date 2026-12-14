@@ -1,8 +1,8 @@
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * Discord report B follow-up: the VAB's drive slots hold ghost copies like the mass storage type slot, so vanilla's
@@ -29,15 +29,15 @@ public final class DcSpaceDriveDupe implements Scenario {
                 + " minecraft:stone");
         c.cmd("ntmrocket place vab " + VAB_X + " " + VAB_Y + " " + VAB_Z);
         c.waitTicks(5);
-        Expect.block(c, VAB_X, VAB_Y, VAB_Z, "ntmspace:machine_rocket_assembly");
+        Expect.block(c, VAB_X, VAB_Y, VAB_Z, "geospace:machine_rocket_assembly");
         c.cmd("gamemode survival");
         c.cmd("effect give @s minecraft:resistance 1000 255 true");
 
-        int plain = run(c, "ntmspace:hard_drive_full_mun", "00-drive");
+        int plain = run(c, "geospace:hard_drive_full_mun", "00-drive");
         Expect.that(plain == 1, "a navigation drive was duplicated: 1 -> " + plain);
 
         if (!c.node().startsWith("1.20.1")) {
-            int stacking = run(c, "ntmspace:hard_drive_full_mun[minecraft:max_stack_size=4]", "01-drive-stacking");
+            int stacking = run(c, "geospace:hard_drive_full_mun[minecraft:max_stack_size=4]", "01-drive-stacking");
             System.out.println("[DcSpaceDriveDupe] command-made stacking drive: 1 -> " + stacking);
             Expect.that(stacking == 1, "the drive slots gave up their copies: 1 -> " + stacking);
         }
@@ -79,7 +79,7 @@ public final class DcSpaceDriveDupe implements Scenario {
         int n = 0;
         for (JsonElement e : c.inventory().getAsJsonArray("slots")) {
             JsonObject s = e.getAsJsonObject();
-            if (s.get("id").getAsString().startsWith("ntmspace:hard_drive")) n += s.get("count").getAsInt();
+            if (s.get("id").getAsString().startsWith("geospace:hard_drive")) n += s.get("count").getAsInt();
         }
         System.out.println("[DcSpaceDriveDupe] " + shot + ": drives after " + n);
         return n;
@@ -89,7 +89,7 @@ public final class DcSpaceDriveDupe implements Scenario {
         for (JsonElement e : c.screen().getAsJsonArray("slots")) {
             JsonObject s = e.getAsJsonObject();
             if (s.get("player_inventory").getAsBoolean() && !s.get("empty").getAsBoolean()
-                    && s.get("id").getAsString().startsWith("ntmspace:hard_drive")) return s.get("index").getAsInt();
+                    && s.get("id").getAsString().startsWith("geospace:hard_drive")) return s.get("index").getAsInt();
         }
         throw new AssertionError("no drive in the player inventory");
     }

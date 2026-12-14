@@ -1,0 +1,12 @@
+{
+  "type": "geospace:body_nbt",
+  "biomes": [
+    "geospace:dres_plains",
+    "geospace:dres_canyon"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn": "dres_rbmk",
+  "body": "dres"
+}

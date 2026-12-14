@@ -1,0 +1,12 @@
+{
+  "type": "geontm:electrolyser_metal",
+  "input": "geospace:bedrock_ore_crumbs_laythe_actinide",
+  "molten": [
+    {
+      "material": "uranium",
+      "amount": 288
+    }
+  ],
+  "duration": 20,
+  "order": 127
+}

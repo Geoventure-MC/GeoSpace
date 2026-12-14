@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:billet_cf251",
+    "geospace:billet_cf252",
+    "geospace:billet_cn989",
+    "geospace:billet_es253",
+    "geospace:ingot_cf251",
+    "geospace:ingot_cf252",
+    "geospace:ingot_cn989",
+    "geospace:ingot_es253",
+    "geospace:nuclear_waste_short_americium241",
+    "geospace:nuclear_waste_short_berkelium247",
+    "geospace:nuclear_waste_short_curium244",
+    "geospace:nuclear_waste_short_curium245",
+    "geospace:nuclear_waste_short_tiny_americium241",
+    "geospace:nuclear_waste_short_tiny_berkelium247",
+    "geospace:nuclear_waste_short_tiny_curium244",
+    "geospace:nuclear_waste_short_tiny_curium245",
+    "geospace:nugget_cf251",
+    "geospace:nugget_cf252",
+    "geospace:nugget_cn989",
+    "geospace:nugget_es253",
+    "geospace:plate_cn989",
+    "geospace:powder_cn989"
+  ]
+}

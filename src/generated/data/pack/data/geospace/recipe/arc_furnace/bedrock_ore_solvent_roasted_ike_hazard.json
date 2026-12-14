@@ -1,0 +1,11 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_roasted_ike_hazard"
+  },
+  "solid_output": {
+    "id": "geospace:bedrock_ore_solvent_arc_ike_hazard",
+    "count": 4
+  },
+  "order": 465
+}

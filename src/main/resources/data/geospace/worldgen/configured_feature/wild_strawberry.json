@@ -1,0 +1,8 @@
+{
+  "type": "geontm:legacy_flowers",
+  "config": {
+    "state": {
+      "Name": "geospace:plant_flower_strawberry"
+    }
+  }
+}

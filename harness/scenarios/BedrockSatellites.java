@@ -1,9 +1,9 @@
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 import java.util.List;
 
 /**
@@ -12,8 +12,8 @@ import java.util.List;
  * <ul>
  *   <li>Duna: the ore density scanner's HUD lists Duna's six types (Actinide among them, which Kerbin has not) with a
  *       tier line (00-duna-scanner-hud); {@code /ntmbedrock sample} collects raw bedrock ore in the column through
- *       HBM's per-level {@code ItemBedrockOreBase.setOreAmount} and logs {@code bedrock_sample ntmspace:duna duna}
- *       (the sample's ore set) with six {@code ntmspace:duna_*} amounts; the same on Kerbin gives four {@code ntmspace:kerbin_*} and none of HBM's six;</li>
+ *       GEONTM's per-level {@code ItemBedrockOreBase.setOreAmount} and logs {@code bedrock_sample geospace:duna duna}
+ *       (the sample's ore set) with six {@code geospace:duna_*} amounts; the same on Kerbin gives four {@code geospace:kerbin_*} and none of GEONTM's six;</li>
  *   <li>one processing step in the real centrifuge, through its menu: a Duna light-metal BASE ore gives a Duna
  *       light-metal primary fraction and gravel (10-duna-centrifuge-loaded, 11-duna-centrifuge-done);</li>
  *   <li>the Mun: the satellite ID manager copies a chip's frequency (20-mun-linker, the "linker reading"); a mapper
@@ -48,11 +48,11 @@ public final class BedrockSatellites implements Scenario {
         c.cmd("effect give @s minecraft:resistance 1000 255 true");
 
         // ---------------------------------------------------------------- Duna: scanner and raw ore
-        c.cmd("execute in ntmspace:duna run tp @s 0 " + G + " 0");
+        c.cmd("execute in geospace:duna run tp @s 0 " + G + " 0");
         c.waitTicks(40);
-        Expect.equal("ntmspace:duna", c.status().get("dimension").getAsString(), "dimension after the Duna teleport");
+        Expect.equal("geospace:duna", c.status().get("dimension").getAsString(), "dimension after the Duna teleport");
         Fixtures.platform(c, 0, Y, 0, 8);
-        Fixtures.giveOnly(c, "hbm:ore_density_scanner", 1);
+        Fixtures.giveOnly(c, "geontm:ore_density_scanner", 1);
         c.waitTicks(30);
         String info = info(c);
         Expect.that(info.contains("Tier"), "the scanner's tier line on Duna: " + info);
@@ -66,9 +66,9 @@ public final class BedrockSatellites implements Scenario {
         List<String> sample = c.logSinceMark("bedrock_sample");
         Expect.that(!sample.isEmpty(), "/ntmbedrock sample logged a sample");
         String duna = sample.get(sample.size() - 1);
-        Expect.that(duna.contains("ntmspace:duna duna ") && count(duna, "ntmspace:duna_") == 6,
+        Expect.that(duna.contains("geospace:duna duna ") && count(duna, "geospace:duna_") == 6,
                 "raw ore on Duna carries Duna's six types: " + duna);
-        Expect.inventoryHolds(c, "hbm:bedrock_ore_base", 1);
+        Expect.inventoryHolds(c, "geontm:bedrock_ore_base", 1);
 
         c.cmd("execute in minecraft:overworld run tp @s 0 " + G + " 0");
         c.waitTicks(40);
@@ -79,58 +79,58 @@ public final class BedrockSatellites implements Scenario {
         sample = c.logSinceMark("bedrock_sample");
         Expect.that(!sample.isEmpty(), "/ntmbedrock sample logged a sample on Kerbin");
         String kerbin = sample.get(sample.size() - 1);
-        Expect.that(kerbin.contains("minecraft:overworld kerbin ") && count(kerbin, "ntmspace:kerbin_") == 4 && !kerbin.contains(" light="),
-                "raw ore on Kerbin carries Kerbin's four types, none of HBM's six: " + kerbin);
+        Expect.that(kerbin.contains("minecraft:overworld kerbin ") && count(kerbin, "geospace:kerbin_") == 4 && !kerbin.contains(" light="),
+                "raw ore on Kerbin carries Kerbin's four types, none of GEONTM's six: " + kerbin);
 
         // ---------------------------------------------------------------- Duna: one centrifuge step
-        c.cmd("execute in ntmspace:duna run tp @s 0 " + G + " 0");
+        c.cmd("execute in geospace:duna run tp @s 0 " + G + " 0");
         c.waitTicks(40);
         int cx = 0, cz = 0;
-        placeMachine(c, "hbm:machine_centrifuge", cx, cz);
+        placeMachine(c, "geontm:machine_centrifuge", cx, cz);
         int[] cent = findCore(c, cx, G, cz, "TileEntityMachineCentrifuge");
         Expect.that(cent != null, "the centrifuge was placed on Duna");
         c.cmd("data merge block " + cent[0] + " " + cent[1] + " " + cent[2] + " {power:100000L}");
         c.cmd("clear");
-        c.cmd("give @s ntmspace:bedrock_ore_base_duna_light 1");
+        c.cmd("give @s geospace:bedrock_ore_base_duna_light 1");
         c.waitTicks(3);
         c.teleport(cx + 0.5, G, cz - 2.5);
         c.waitTicks(2);
         Fixtures.interact(c, cent[0], cent[1], cent[2]);
         c.waitScreen("GUICentrifuge", 5000);
         Expect.screenStaysOpen(c, "GUICentrifuge", 5);
-        clickFromInventory(c, "ntmspace:bedrock_ore_base_duna_light", 0);
+        clickFromInventory(c, "geospace:bedrock_ore_base_duna_light", 0);
         c.screenshot("10-duna-centrifuge-loaded");
         c.waitTicks(240);
         c.screenshot("11-duna-centrifuge-done");
-        Expect.slotHolds(c, 2, "ntmspace:bedrock_ore_primary_duna_light", 1);
+        Expect.slotHolds(c, 2, "geospace:bedrock_ore_primary_duna_light", 1);
         Expect.slotHolds(c, 3, "minecraft:gravel", 1);
         close(c);
 
         // ---------------------------------------------------------------- the Mun: linker and a launched satellite
-        c.cmd("execute in ntmspace:mun run tp @s 0 " + G + " 0");
+        c.cmd("execute in geospace:mun run tp @s 0 " + G + " 0");
         c.waitTicks(40);
-        Expect.equal("ntmspace:mun", c.status().get("dimension").getAsString(), "dimension after the Mun teleport");
+        Expect.equal("geospace:mun", c.status().get("dimension").getAsString(), "dimension after the Mun teleport");
         Fixtures.platform(c, 0, Y, 0, 8);
-        placeMachine(c, "hbm:machine_satlinker", 0, 0);
-        Expect.block(c, 0, G, 0, "hbm:machine_satlinker");
+        placeMachine(c, "geontm:machine_satlinker", 0, 0);
+        Expect.block(c, 0, G, 0, "geontm:machine_satlinker");
         c.cmd("clear");
-        c.cmd("give @s hbm:satellite_spy 1");
-        c.cmd("give @s hbm:sat_coord 1");
+        c.cmd("give @s geontm:satellite_spy 1");
+        c.cmd("give @s geontm:sat_coord 1");
         c.waitTicks(3);
         c.teleport(0.5, G, -2.5);
         c.waitTicks(2);
         Fixtures.interact(c, 0, G, 0);
         c.waitScreen("SatLinker", 5000);
-        clickFromInventory(c, "hbm:satellite_spy", 0);
-        clickFromInventory(c, "hbm:sat_coord", 1);
+        clickFromInventory(c, "geontm:satellite_spy", 0);
+        clickFromInventory(c, "geontm:sat_coord", 1);
         c.waitTicks(10);
         c.screenshot("20-mun-linker");
-        Expect.slotHolds(c, 0, "hbm:satellite_spy", 1);
-        Expect.slotHolds(c, 1, "hbm:sat_coord", 1);
+        Expect.slotHolds(c, 0, "geontm:satellite_spy", 1);
+        Expect.slotHolds(c, 1, "geontm:sat_coord", 1);
         close(c);
 
         int freq = 700_000 + (int) (System.currentTimeMillis() % 100_000);
-        Fixtures.giveOnly(c, "hbm:satellite_spy", 1);
+        Fixtures.giveOnly(c, "geontm:satellite_spy", 1);
         c.markLog();
         c.cmd("ntmsatellites orbit " + freq);
         c.waitTicks(10);
@@ -146,16 +146,16 @@ public final class BedrockSatellites implements Scenario {
         c.waitTicks(10);
         List<String> kerbinList = c.logSinceMark(freq + " - ");
 
-        c.cmd("execute in ntmspace:mun run tp @s 0 " + G + " 0");
+        c.cmd("execute in geospace:mun run tp @s 0 " + G + " 0");
         c.waitTicks(40);
         c.cmd("ntmsatellites descend " + freq);
         c.waitTicks(5);
 
         System.out.println("[BedrockSatellites] " + c.node() + " duna=" + duna + " kerbin=" + kerbin + " mun list=" + munList
                 + " kerbin list=" + kerbinList);
-        Expect.that(!munList.isEmpty() && munList.get(0).contains("[ntmspace:mun] " + freq + " - SatelliteMapper"),
+        Expect.that(!munList.isEmpty() && munList.get(0).contains("[geospace:mun] " + freq + " - SatelliteMapper"),
                 "the mapper launched on the Mun is listed under the Mun: " + munList);
-        Expect.that(kerbinList.size() == 1 && kerbinList.get(0).contains("[ntmspace:mun] " + freq),
+        Expect.that(kerbinList.size() == 1 && kerbinList.get(0).contains("[geospace:mun] " + freq),
                 "Kerbin lists the Mun's mapper under the Mun, not as its own: " + kerbinList);
         Expect.logCleanSinceMark(c, "(?i)(exception|error).*(ntmspace|golem)");
     }
@@ -166,11 +166,11 @@ public final class BedrockSatellites implements Scenario {
         return n;
     }
 
-    /** The info HUD, polled for up to five seconds until it shows anything (HBM's {@code hbm_info} query). */
+    /** The info HUD, polled for up to five seconds until it shows anything (GEONTM's {@code geontm_info} query). */
     private static String info(Client c) {
         String info = "";
         for (int i = 0; i < 25; i++) {
-            info = c.query("hbm_info", new JsonObject()).toString();
+            info = c.query("geontm_info", new JsonObject()).toString();
             if (!info.contains("\"messages\":[]")) break;
             c.waitTicks(4);
         }

@@ -1,4 +1,4 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * hbm-space's planet structures (M3 structures family), on a real client. For each body: a teleport into terrain of
@@ -57,9 +57,9 @@ public final class PlanetStructures implements Scenario {
             // search from terrain no earlier run generated: a chunk generated before (by an earlier scenario, or an
             // older build) keeps the structure starts it was made with, so the 1.7 pick near the origin may hold none
             long fresh = 8000 + (System.currentTimeMillis() / 1000 % 50_000) * 64 + i * 4096L;
-            c.cmd("execute in ntmspace:" + body + " run tp @s " + fresh + ".5 200 " + fresh + ".5");
+            c.cmd("execute in geospace:" + body + " run tp @s " + fresh + ".5 200 " + fresh + ".5");
             c.waitTicks(40);
-            Expect.equal("ntmspace:" + body, c.status().get("dimension").getAsString(), "dimension after the teleport to " + body);
+            Expect.equal("geospace:" + body, c.status().get("dimension").getAsString(), "dimension after the teleport to " + body);
 
             c.markLog();
             c.cmd("ntmspace structure goto " + spawn);

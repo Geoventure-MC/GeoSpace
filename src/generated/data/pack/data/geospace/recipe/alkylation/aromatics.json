@@ -1,0 +1,27 @@
+{
+  "type": "geospace:alkylation",
+  "name": "alkylation.aromatics",
+  "input_fluids": [
+    {
+      "type": "geontm:aromatics",
+      "amount": 100
+    },
+    {
+      "type": "geontm:radiosolvent",
+      "amount": 40
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:xylene",
+      "amount": 100
+    },
+    {
+      "type": "geontm:chlorine",
+      "amount": 10
+    }
+  ],
+  "duration": 2,
+  "power": 4000,
+  "order": 2
+}

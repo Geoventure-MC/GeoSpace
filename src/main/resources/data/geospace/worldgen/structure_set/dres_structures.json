@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "geospace:meteor_dungeon_dres",
+      "weight": 1
+    },
+    {
+      "structure": "geospace:dres_rbmk",
+      "weight": 8
+    }
+  ],
+  "placement": {
+    "type": "geontm:config_spread",
+    "salt": 996583977,
+    "key": "ntm"
+  }
+}

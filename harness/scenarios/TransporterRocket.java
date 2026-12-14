@@ -1,6 +1,6 @@
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * NTM: Space's cargo transporter (hbm-space {@code BlockTransporterRocket} + {@code ItemTransporterLinker}), on a real
@@ -89,7 +89,7 @@ public final class TransporterRocket implements Scenario {
         Expect.that(nbt(c, a).contains("name:\"Depot\""), "the pad was renamed from its screen: " + nbt(c, a));
 
         // the linker: save both, then link from the first
-        Fixtures.giveOnly(c, "ntmspace:transporter_linker", 1);
+        Fixtures.giveOnly(c, "geospace:transporter_linker", 1);
         c.hotbar(1);
         c.markLog();
         for (int[] pad : new int[][] {a, b}) {
@@ -149,7 +149,7 @@ public final class TransporterRocket implements Scenario {
 
     /** Places a pad by hand on block (x, Y, Z), the player looking west; returns its core (the block entity). */
     private static int[] place(Client c, int x) {
-        Fixtures.placeOnTop(c, "ntmspace:transporter_rocket", x, Y, Z);
+        Fixtures.placeOnTop(c, "geospace:transporter_rocket", x, Y, Z);
         c.waitTicks(5);
         // facing east (look west): the core is one block west of the clicked-on cell (offset 1)
         int[][] candidates = {{x - 1, L, Z}, {x, L, Z}, {x + 1, L, Z}};

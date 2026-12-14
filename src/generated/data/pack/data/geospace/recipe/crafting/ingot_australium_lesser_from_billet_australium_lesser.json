@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geontm:billet_australium_lesser",
+    "geontm:billet_australium_lesser",
+    "geontm:billet_australium_lesser"
+  ],
+  "result": {
+    "id": "geospace:ingot_australium_lesser",
+    "count": 2
+  }
+}

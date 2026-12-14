@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geospace:ingot_gaas"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "geospace:billet_gaas",
+    "count": 3
+  }
+}

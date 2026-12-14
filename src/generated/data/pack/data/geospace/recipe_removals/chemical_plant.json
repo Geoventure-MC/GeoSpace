@@ -1,0 +1,11 @@
+{
+  "recipes": [
+    "geontm:chemical_plant/biogas",
+    "geontm:chemical_plant/birkeland",
+    "geontm:chemical_plant/oxygen",
+    "geontm:chemical_plant/rubber",
+    "geontm:chemical_plant/rubber.enable_528_pressurized",
+    "geontm:chemical_plant/xenon",
+    "geontm:chemical_plant/xenonoxy"
+  ]
+}

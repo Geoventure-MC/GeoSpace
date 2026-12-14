@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geontm:flowing_schrabidic_fluid",
+    "geontm:flowing_sulfuric_acid_fluid",
+    "geontm:schrabidic_fluid",
+    "geontm:sulfuric_acid_fluid",
+    "geospace:bromine_fluid",
+    "geospace:ccl_fluid",
+    "geospace:flowing_bromine_fluid",
+    "geospace:flowing_ccl_fluid",
+    "geospace:flowing_mercury_fluid",
+    "geospace:mercury_fluid"
+  ]
+}

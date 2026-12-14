@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:foods/cheese",
+    "#c:foods/cheese",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "geontm:cheese_quesadilla",
+    "count": 3
+  }
+}

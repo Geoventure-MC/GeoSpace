@@ -1,0 +1,16 @@
+{
+  "type": "geospace:laythe",
+  "generator": {
+    "type": "geospace:laythe",
+    "biome_source": {
+      "type": "geospace:layered",
+      "body": "laythe",
+      "biomes": {
+        "islands": "geospace:laythe_islands",
+        "ocean": "geospace:laythe_ocean",
+        "polar": "geospace:laythe_polar",
+        "coast": "geospace:laythe_coast"
+      }
+    }
+  }
+}

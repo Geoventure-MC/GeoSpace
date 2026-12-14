@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_moho_actinide"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_australium",
+      "count": 18
+    }
+  ],
+  "order": 532
+}

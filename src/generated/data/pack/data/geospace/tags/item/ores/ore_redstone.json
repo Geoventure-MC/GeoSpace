@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_redstone",
+    "geospace:ore_redstone_dres",
+    "geospace:ore_redstone_duna",
+    "geospace:ore_redstone_eve",
+    "geospace:ore_redstone_ike",
+    "geospace:ore_redstone_laythe",
+    "geospace:ore_redstone_minmus",
+    "geospace:ore_redstone_moho",
+    "geospace:ore_redstone_mun",
+    "geospace:ore_redstone_tekto"
+  ]
+}

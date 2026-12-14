@@ -1,0 +1,15 @@
+{
+  "type": "geospace:body_nbt",
+  "biomes": [
+    "geospace:tekto_polyvinyl_plains",
+    "geospace:tekto_halogen_hills",
+    "geospace:tekto_tetrachloric_river",
+    "geospace:tekto_forest",
+    "geospace:tekto_vinyl_sands"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn": "meteor_dungeon",
+  "body": "tekto"
+}

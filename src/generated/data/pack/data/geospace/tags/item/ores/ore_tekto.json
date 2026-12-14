@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_tekto",
+    "geospace:ore_tekto_dres",
+    "geospace:ore_tekto_duna",
+    "geospace:ore_tekto_eve",
+    "geospace:ore_tekto_ike",
+    "geospace:ore_tekto_laythe",
+    "geospace:ore_tekto_minmus",
+    "geospace:ore_tekto_moho",
+    "geospace:ore_tekto_mun",
+    "geospace:ore_tekto_tekto"
+  ]
+}

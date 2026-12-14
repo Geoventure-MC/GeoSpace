@@ -1,0 +1,32 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.strawberryicecream",
+  "input_items": [
+    {
+      "ingredient": "#c:foods/butter",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:packed_ice"
+    },
+    {
+      "ingredient": "#c:crops/strawberry",
+      "count": 4
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:cream",
+      "amount": 1000
+    }
+  ],
+  "output_items": [
+    {
+      "id": "geospace:s_cream",
+      "count": 4
+    }
+  ],
+  "duration": 150,
+  "power": 100,
+  "order": 111
+}

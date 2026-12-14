@@ -1,0 +1,24 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.lithydro.0",
+  "input_items": [
+    {
+      "ingredient": "geontm:powder_lithium",
+      "count": 3
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:brine",
+      "amount": 125
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:lithydro",
+      "amount": 1000
+    }
+  ],
+  "duration": 100,
+  "order": 48
+}

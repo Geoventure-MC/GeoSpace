@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "geospace:block_osmiridium"
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "id": "geontm:ingot_osmiridium",
+    "count": 9
+  }
+}

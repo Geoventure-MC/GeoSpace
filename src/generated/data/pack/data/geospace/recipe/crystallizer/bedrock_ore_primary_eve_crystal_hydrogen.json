@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_eve_crystal"
+  },
+  "acid": {
+    "type": "geontm:hydrogen",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_first_eve_crystal",
+  "duration": 200,
+  "order": 1441
+}

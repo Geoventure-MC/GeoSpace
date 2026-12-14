@@ -1,0 +1,6 @@
+{
+  "type": "geontm:solidification",
+  "input": "geontm:carbondioxide",
+  "amount": 1000,
+  "output": "geospace:dry_ice"
+}

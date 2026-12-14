@@ -1,0 +1,6 @@
+{
+  "type": "geontm:solidification",
+  "input": "geospace:vinyl",
+  "amount": 1000,
+  "output": "geontm:ingot_pvc"
+}

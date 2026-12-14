@@ -1,0 +1,25 @@
+{
+  "type": "geospace:vacuum_circuit",
+  "name": "vacuum.processt2",
+  "input_items": [
+    {
+      "ingredient": "geospace:circuit_gaschip",
+      "count": 16
+    },
+    {
+      "ingredient": "geontm:circuit_basic",
+      "count": 4
+    },
+    {
+      "ingredient": "geontm:circuit_capacitor",
+      "count": 32
+    }
+  ],
+  "output_items": [
+    "geospace:circuit_processt2"
+  ],
+  "duration": 400,
+  "power": 1000,
+  "order": 1,
+  "wafers": 1
+}

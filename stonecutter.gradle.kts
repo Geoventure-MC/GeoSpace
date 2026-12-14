@@ -2,7 +2,7 @@ plugins {
     id("dev.kikugie.stonecutter")
 }
 
-stonecutter active "26.1-neoforge" /* [SC] DO NOT EDIT */
+stonecutter active "1.20.1-forge" /* [SC] DO NOT EDIT */
 
 // Biome templates are authoring inputs; Dejson writes the final biome resources for every node.
 allprojects {
@@ -21,7 +21,7 @@ tasks.register("chiseledBuild") {
     dependsOn(stonecutter.tasks.named("build"))
 }
 
-// Uploads every node's jar to Modrinth and CurseForge (Golem-Core/gradle/mod/publish.gradle.kts). Add
+// Uploads every node's jar to Modrinth and CurseForge (GeoCore/gradle/mod/publish.gradle.kts). Add
 // -Ppublish.dryRun=true to build and log the uploads without making them.
 tasks.register("publishAllMods") {
     group = "publishing"
@@ -42,21 +42,21 @@ stonecutter parameters {
 
     // True only where the node declares JEI coordinates, so the integration compiles out elsewhere.
     constants["jei"] = !(node.project.findProperty("deps.jei") as String?).isNullOrBlank()
-    // True only where the node declares KubeJS coordinates (an optional peer; dev.golem.core.kubejs in Golem Core).
+    // True only where the node declares KubeJS coordinates (an optional peer; fr.geoventure.geocore.kubejs in GeoCore).
     constants["kubejs"] = !(node.project.findProperty("deps.kubejs") as String?).isNullOrBlank()
-    // Mechanical renames, declared 26.1 -> older because 26.1 is the source of truth. The same set as NTM-Continuum's
-    // stonecutter.gradle.kts, so addon code reads like HBM's on every node; keep the two in step.
+    // Mechanical renames, declared 26.1 -> older because 26.1 is the source of truth. The same set as GeoNTM's
+    // stonecutter.gradle.kts, so addon code reads like GEONTM's on every node; keep the two in step.
     replacements {
-        // Id construction changed twice across the supported range. Keep it behind Golem Core so
+        // Id construction changed twice across the supported range. Keep it behind GeoCore so
         // callers survive the Identifier -> ResourceLocation source rename without version branches.
         string(true) {
-            replace("net.minecraft.resources.Identifier.fromNamespaceAndPath(", "dev.golem.core.Ids.of(")
-            replace("Identifier.fromNamespaceAndPath(", "dev.golem.core.Ids.of(")
-            replace("ResourceLocation.fromNamespaceAndPath(", "dev.golem.core.Ids.of(")
-            replace("Identifier.parse(", "dev.golem.core.Ids.parse(")
-            replace("ResourceLocation.parse(", "dev.golem.core.Ids.parse(")
-            replace("Identifier.withDefaultNamespace(", "dev.golem.core.Ids.minecraft(")
-            replace("ResourceLocation.withDefaultNamespace(", "dev.golem.core.Ids.minecraft(")
+            replace("net.minecraft.resources.Identifier.fromNamespaceAndPath(", "fr.geoventure.geocore.Ids.of(")
+            replace("Identifier.fromNamespaceAndPath(", "fr.geoventure.geocore.Ids.of(")
+            replace("ResourceLocation.fromNamespaceAndPath(", "fr.geoventure.geocore.Ids.of(")
+            replace("Identifier.parse(", "fr.geoventure.geocore.Ids.parse(")
+            replace("ResourceLocation.parse(", "fr.geoventure.geocore.Ids.parse(")
+            replace("Identifier.withDefaultNamespace(", "fr.geoventure.geocore.Ids.minecraft(")
+            replace("ResourceLocation.withDefaultNamespace(", "fr.geoventure.geocore.Ids.minecraft(")
         }
         // Match the vanilla type token, preserving names such as FluidIdentifierData in both directions.
         regex(current.parsed < "1.21.11") {
@@ -96,7 +96,7 @@ stonecutter parameters {
         }
         // Vanilla renames between 1.21.1 and 26.1. Each string below is distinctive enough that a
         // substring swap cannot hit an unrelated symbol — the lesson from "Identifier", which had to
-        // become a helper because it appeared inside HBM's own class names.
+        // become a helper because it appeared inside GEONTM's own class names.
         string(current.parsed < "26.1") {
             replace("getMinY()", "getMinBuildHeight()")
             replace("getMaxY()", "getMaxBuildHeight()")

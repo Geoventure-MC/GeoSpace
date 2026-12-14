@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_nosolvent_kerbin_light"
+  },
+  "acid": {
+    "type": "geontm:hydrogen",
+    "amount": 250
+  },
+  "output": "geospace:bedrock_ore_primary_first_kerbin_light",
+  "duration": 200,
+  "order": 373
+}

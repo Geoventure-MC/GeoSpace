@@ -1,0 +1,11 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_roasted_duna_heavy"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_duna_heavy",
+    "minecraft:gravel"
+  ],
+  "order": 406
+}

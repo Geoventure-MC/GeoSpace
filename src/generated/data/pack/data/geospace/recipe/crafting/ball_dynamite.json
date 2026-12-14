@@ -1,0 +1,32 @@
+{
+  "type": "geontm:component_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "items": [
+        "#c:dusts/niter"
+      ]
+    },
+    {
+      "items": [
+        "minecraft:sugar"
+      ]
+    },
+    {
+      "items": [
+        "#c:sands"
+      ]
+    },
+    {
+      "items": [
+        "geontm:chemistry_set",
+        "geontm:chemistry_set_boron"
+      ],
+      "degrade": true
+    }
+  ],
+  "result": {
+    "id": "geontm:ball_dynamite",
+    "count": 2
+  }
+}

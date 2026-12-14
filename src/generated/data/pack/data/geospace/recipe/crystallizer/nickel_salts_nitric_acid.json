@@ -1,0 +1,13 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "geospace:nickel_salts"
+  },
+  "acid": {
+    "type": "geontm:nitric_acid",
+    "amount": 500
+  },
+  "output": "geospace:crystal_nickel",
+  "duration": 600,
+  "order": 70
+}

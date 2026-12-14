@@ -1,0 +1,19 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:mineral_fragment_hydrochloric"
+  },
+  "outputs": [
+    {
+      "id": "geontm:powder_zirconium",
+      "count": 4
+    },
+    {
+      "id": "geontm:powder_neodymium",
+      "count": 2
+    },
+    "geontm:powder_niobium",
+    "geontm:powder_cobalt"
+  ],
+  "order": 52
+}

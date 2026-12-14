@@ -1,0 +1,11 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_dres_actinide"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_dres_actinide",
+    "minecraft:gravel"
+  ],
+  "order": 615
+}

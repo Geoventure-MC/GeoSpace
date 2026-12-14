@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "#c:ingots/any_rubber",
+    "C": "#c:dusts/any_coal_coke",
+    "D": "geontm:ducttape"
+  },
+  "pattern": [
+    "RCR",
+    "CDC",
+    "RCR"
+  ],
+  "result": {
+    "id": "geontm:cladding_rubber"
+  }
+}

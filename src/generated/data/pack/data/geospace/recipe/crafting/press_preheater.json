@@ -1,0 +1,33 @@
+{
+  "type": "geontm:component_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "items": [
+        "geontm:plate_copper"
+      ]
+    },
+    "S": {
+      "items": [
+        "#c:stones"
+      ]
+    },
+    "L": {
+      "fluid": "LAVA",
+      "fluid_amount": 1000
+    },
+    "T": {
+      "items": [
+        "geontm:ingot_tungsten"
+      ]
+    }
+  },
+  "pattern": [
+    "CCC",
+    "SLS",
+    "TST"
+  ],
+  "result": {
+    "id": "geontm:press_preheater"
+  }
+}

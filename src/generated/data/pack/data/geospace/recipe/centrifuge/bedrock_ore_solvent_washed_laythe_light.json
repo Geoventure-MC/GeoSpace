@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_laythe_light"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_gallium",
+      "count": 6
+    },
+    "geospace:bedrock_ore_crumbs_laythe_light"
+  ],
+  "order": 823
+}

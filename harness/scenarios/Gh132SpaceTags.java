@@ -1,32 +1,32 @@
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 import java.util.List;
 
 /**
- * NTM: Space's items and blocks in HBM's category and convention tags (HBM GitHub issue 132), merged with HBM's own
+ * NTM: Space's items and blocks in GEONTM's category and convention tags (GEONTM GitHub issue 132), merged with GEONTM's own
  * members. Asked through {@code /clear @s <tag> 0} on a held item and {@code /execute if block} on a placed one. NTM: Space
- * adds no guns or armour, so an HBM gun stands in for the gun tag.
+ * adds no guns or armour, so an GEONTM gun stands in for the gun tag.
  */
 public final class Gh132SpaceTags implements Scenario {
 
     private static final String[][] ITEMS = {
-            {"hbm:food", "ntmspace:strawberry"},
-            {"c:foods", "ntmspace:strawberry"},
-            {"hbm:missiles", "ntmspace:rp_pod_20"},
-            {"hbm:bombs", "ntmspace:nuke_antimatter"},
-            {"hbm:machines", "ntmspace:machine_magma"},
-            {"hbm:hazardous/radioactive", "ntmspace:ingot_cf252"},
-            {"hbm:hazardous/neutron", "ntmspace:ingot_cf252"},
-            {"hbm:hazardous/neutron", "hbm:ingot_pu240"},
-            {"hbm:hazardous", "ntmspace:ingot_cf252"},
-            {"c:ingots", "ntmspace:ingot_cf252"},
-            {"hbm:blast_resistant/nuclear", "ntmspace:ore_schrabidium"},
-            {"hbm:blast_resistant", "ntmspace:ore_schrabidium"},
-            {"hbm:guns", "hbm:gun_light_revolver"},
-            {"hbm:food", "hbm:apple_lead"},
+            {"geontm:food", "geospace:strawberry"},
+            {"c:foods", "geospace:strawberry"},
+            {"geontm:missiles", "geospace:rp_pod_20"},
+            {"geontm:bombs", "geospace:nuke_antimatter"},
+            {"geontm:machines", "geospace:machine_magma"},
+            {"geontm:hazardous/radioactive", "geospace:ingot_cf252"},
+            {"geontm:hazardous/neutron", "geospace:ingot_cf252"},
+            {"geontm:hazardous/neutron", "geontm:ingot_pu240"},
+            {"geontm:hazardous", "geospace:ingot_cf252"},
+            {"c:ingots", "geospace:ingot_cf252"},
+            {"geontm:blast_resistant/nuclear", "geospace:ore_schrabidium"},
+            {"geontm:blast_resistant", "geospace:ore_schrabidium"},
+            {"geontm:guns", "geontm:gun_light_revolver"},
+            {"geontm:food", "geontm:apple_lead"},
     };
 
     private static final int Y = 100, G = 101;
@@ -42,15 +42,15 @@ public final class Gh132SpaceTags implements Scenario {
             String tag = row[0].startsWith("c:") ? convention + row[0].substring(2) : row[0];
             Expect.that(counts(c, tag, row[1]), tag + " holds " + row[1]);
         }
-        Expect.that(!counts(c, "hbm:hazardous", "ntmspace:strawberry"), "a strawberry is harmless");
+        Expect.that(!counts(c, "geontm:hazardous", "geospace:strawberry"), "a strawberry is harmless");
 
-        Fixtures.setBlock(c, 0, G, 2, "ntmspace:ore_schrabidium");
-        Expect.that(blockIs(c, "hbm:blast_resistant/nuclear"), "schrabidium ore is a nuclear-tier block");
-        Expect.that(!blockIs(c, "hbm:blast_resistant/obsidian"), "schrabidium ore is below the obsidian tier");
-        Fixtures.setBlock(c, 0, G, 2, "ntmspace:ore_bedrock_oil");
-        Expect.that(blockIs(c, "hbm:blast_resistant/obsidian"), "bedrock oil is an obsidian-tier block");
-        Fixtures.setBlock(c, 0, G, 2, "hbm:cmb_brick");
-        Expect.that(blockIs(c, "hbm:blast_resistant/obsidian"), "HBM's CMB bricks keep their tier");
+        Fixtures.setBlock(c, 0, G, 2, "geospace:ore_schrabidium");
+        Expect.that(blockIs(c, "geontm:blast_resistant/nuclear"), "schrabidium ore is a nuclear-tier block");
+        Expect.that(!blockIs(c, "geontm:blast_resistant/obsidian"), "schrabidium ore is below the obsidian tier");
+        Fixtures.setBlock(c, 0, G, 2, "geospace:ore_bedrock_oil");
+        Expect.that(blockIs(c, "geontm:blast_resistant/obsidian"), "bedrock oil is an obsidian-tier block");
+        Fixtures.setBlock(c, 0, G, 2, "geontm:cmb_brick");
+        Expect.that(blockIs(c, "geontm:blast_resistant/obsidian"), "GEONTM's CMB bricks keep their tier");
         Expect.logCleanSinceMark(c, "(?i)(exception|\\[ERROR\\]).*(hbm|ntmspace|golem|tag)");
         System.out.println("[Gh132Space] PASS");
     }

@@ -1,0 +1,14 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "#geospace:ores/ore_mineral"
+  },
+  "acid": {
+    "type": "geontm:peroxide",
+    "amount": 500
+  },
+  "output": "geospace:crystal_mineral",
+  "duration": 600,
+  "productivity": 0.05,
+  "order": 20
+}

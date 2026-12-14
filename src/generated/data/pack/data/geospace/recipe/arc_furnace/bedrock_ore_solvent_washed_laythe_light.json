@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_laythe_light"
+  },
+  "molten_outputs": [
+    {
+      "material": "gallium",
+      "amount": 144
+    }
+  ],
+  "order": 481
+}

@@ -1,0 +1,25 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_rad_ike_rare"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_primary_norad_ike_rare",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_sulfuric_byproduct_ike_rare",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_solvent_byproduct_ike_rare",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_rad_byproduct_ike_rare",
+      "count": 2
+    }
+  ],
+  "order": 785
+}

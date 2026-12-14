@@ -5,11 +5,11 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "hbm:chests/office_trash"
+          "value": "geontm:chests/office_trash"
         }
       ],
       "rolls": {
-        "type": "ntmspace_de:wand_loot_scaled",
+        "type": "geospace_de:wand_loot_scaled",
         "value": {
           "type": "minecraft:uniform",
           "max": 7.0,
@@ -18,5 +18,5 @@
       }
     }
   ],
-  "random_sequence": "ntmspace_de:chests/office_trash_4_7"
+  "random_sequence": "geospace_de:chests/office_trash_4_7"
 }

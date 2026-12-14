@@ -1,0 +1,13 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_roasted_ike_light"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_copper",
+      "count": 18
+    }
+  ],
+  "order": 757
+}

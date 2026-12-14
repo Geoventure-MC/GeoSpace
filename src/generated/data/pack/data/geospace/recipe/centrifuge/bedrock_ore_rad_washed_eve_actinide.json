@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_rad_washed_eve_actinide"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_pu239",
+      "count": 3
+    },
+    "geospace:bedrock_ore_crumbs_eve_actinide"
+  ],
+  "order": 719
+}

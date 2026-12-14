@@ -1,8 +1,8 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * NTM: Space's progression machines, part one (cryogenic distiller, milk reformer, alkylation unit):
@@ -43,9 +43,9 @@ public final class MachinesA implements Scenario {
         int x = 0, z = 0;
         Fixtures.platform(c, x, Y, z, 10);
         c.cmd("gamerule sendCommandFeedback false");
-        Fixtures.placeOnTop(c, "ntmspace:machine_cryo_distill", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:machine_cryo_distill", x, Y, z);
         int[] cryo = core(c, x, L + 2, z, 3);
-        Expect.block(c, cryo[0], cryo[1], cryo[2], "ntmspace:machine_cryo_distill");
+        Expect.block(c, cryo[0], cryo[1], cryo[2], "geospace:machine_cryo_distill");
         // the front-bottom cell the player clicked on sits where the item went
         open(c, x, L, z, "GUIMachineCryoDistill");
         c.screenshot("20-cryo-gui");
@@ -55,7 +55,7 @@ public final class MachinesA implements Scenario {
         String nbt = nbt(c, cryo);
         Expect.that(nbt.contains("input:200") && nbt.contains("o1:60") && nbt.contains("o2:25") && nbt.contains("o3:10")
                 && nbt.contains("o4:5") && nbt.contains("power:0L"), "one cryo step (1.7: 100 mB air -> 60/25/10/5); nbt " + nbt);
-        Expect.that(nbt.contains("input_type:\"ntmspace:earthair\"") && nbt.contains("o1_type:\"ntmspace:nitrogen\""),
+        Expect.that(nbt.contains("input_type:\"geospace:earthair\"") && nbt.contains("o1_type:\"geospace:nitrogen\""),
                 "cryo tanks saved by fluid name; nbt " + nbt);
         c.teleport(x + 8.5, L + 4, z + 8.5);
         c.lookAt(cryo[0] + 0.5, cryo[1], cryo[2] + 0.5);
@@ -65,9 +65,9 @@ public final class MachinesA implements Scenario {
         // ---------------------------------------------------------------- milk reformer (offset 1)
         x = 40;
         Fixtures.platform(c, x, Y, z, 8);
-        Fixtures.placeOnTop(c, "ntmspace:machine_milk_reformer", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:machine_milk_reformer", x, Y, z);
         int[] milk = core(c, x, L, z, 1);
-        Expect.block(c, milk[0], milk[1], milk[2], "ntmspace:machine_milk_reformer");
+        Expect.block(c, milk[0], milk[1], milk[2], "geospace:machine_milk_reformer");
         open(c, x, L, z, "GUIMilkReformer");
         c.screenshot("22-milk-gui");
         close(c);
@@ -84,16 +84,16 @@ public final class MachinesA implements Scenario {
         // ---------------------------------------------------------------- alkylation unit (offset 2, no GUI)
         x = 80;
         Fixtures.platform(c, x, Y, z, 8);
-        Fixtures.placeOnTop(c, "ntmspace:machine_alkylation", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:machine_alkylation", x, Y, z);
         int[] alk = core(c, x, L, z, 2);
-        Expect.block(c, alk[0], alk[1], alk[2], "ntmspace:machine_alkylation");
+        Expect.block(c, alk[0], alk[1], alk[2], "geospace:machine_alkylation");
         c.cmd("data merge block " + alk[0] + " " + alk[1] + " " + alk[2]
-                + " {power:4000L,t0:100,t0_type:\"hbm:petroleum\",t1:50,t1_type:\"hbm:sulfuric_acid\"}");
+                + " {power:4000L,t0:100,t0_type:\"geontm:petroleum\",t1:50,t1_type:\"geontm:sulfuric_acid\"}");
         c.waitTicks(10);
         nbt = nbt(c, alk);
         Expect.that(nbt.contains("t2:50") && nbt.contains("t3:20") && nbt.contains("t0:0") && nbt.contains("t1:0"),
                 "one alkylation step (1.7: petroleum 100 + sulfuric acid 50 -> light oil 50 + peroxide 20); nbt " + nbt);
-        Expect.that(nbt.contains("t2_type:\"hbm:lightoil\"") && nbt.contains("t3_type:\"hbm:peroxide\""), "alkylation outputs; nbt " + nbt);
+        Expect.that(nbt.contains("t2_type:\"geontm:lightoil\"") && nbt.contains("t3_type:\"geontm:peroxide\""), "alkylation outputs; nbt " + nbt);
         c.teleport(x + 6.5, L + 3, z + 6.5);
         c.lookAt(alk[0] + 0.5, alk[1] + 1, alk[2] + 0.5);
         c.waitTicks(10);

@@ -1,0 +1,10 @@
+{
+  "type": "geontm:material_distribution",
+  "input": "geospace:stone_resource_calcium",
+  "materials": [
+    {
+      "material": "flux",
+      "amount": 864
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import dev.golem.harness.api.*;
+import fr.geoventure.harness.api.*;
 
 /**
  * NTM: Space's flora (M3 flora family) on a real client:
@@ -57,31 +57,31 @@ public final class FloraLaytheTekto implements Scenario {
     private static void laythe(Client c) {
         c.cmd("ntmspace tp laythe");
         c.waitTicks(40);
-        Expect.equal("ntmspace:laythe", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp laythe");
+        Expect.equal("geospace:laythe", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp laythe");
         c.cmd("tp @s 0 " + (Y + 2) + " -6");
         c.waitTicks(20);
         // a glass-walled pool, silt floor at Y, water Y+1..Y+4
         c.cmd("fill -6 " + (Y - 1) + " -6 6 " + (Y + 8) + " 6 minecraft:air");
         c.cmd("fill -5 " + (Y - 1) + " -2 5 " + (Y + 4) + " 4 minecraft:glass");
-        c.cmd("fill -4 " + Y + " -1 4 " + Y + " 3 ntmspace:laythe_silt");
+        c.cmd("fill -4 " + Y + " -1 4 " + Y + " 3 geospace:laythe_silt");
         c.cmd("fill -4 " + (Y + 1) + " -1 4 " + (Y + 4) + " 3 minecraft:water");
         c.waitTicks(5);
         int y = Y + 1;
-        Fixtures.setBlock(c, -3, y, 0, "ntmspace:laythe_seagrass");
-        Fixtures.setBlock(c, -2, y, 0, "ntmspace:laythe_glowgrass");
-        Fixtures.setBlock(c, -1, y, 0, "ntmspace:plant_tall_laythe[half=lower]");
-        Fixtures.setBlock(c, -1, y + 1, 0, "ntmspace:plant_tall_laythe[half=upper]");
-        Fixtures.setBlock(c, 0, y, 0, "ntmspace:laythe_kelp[top=false]");
-        Fixtures.setBlock(c, 0, y + 1, 0, "ntmspace:laythe_kelp[top=false]");
-        Fixtures.setBlock(c, 0, y + 2, 0, "ntmspace:laythe_kelp[top=true]");
+        Fixtures.setBlock(c, -3, y, 0, "geospace:laythe_seagrass");
+        Fixtures.setBlock(c, -2, y, 0, "geospace:laythe_glowgrass");
+        Fixtures.setBlock(c, -1, y, 0, "geospace:plant_tall_laythe[half=lower]");
+        Fixtures.setBlock(c, -1, y + 1, 0, "geospace:plant_tall_laythe[half=upper]");
+        Fixtures.setBlock(c, 0, y, 0, "geospace:laythe_kelp[top=false]");
+        Fixtures.setBlock(c, 0, y + 1, 0, "geospace:laythe_kelp[top=false]");
+        Fixtures.setBlock(c, 0, y + 2, 0, "geospace:laythe_kelp[top=true]");
         String[] corals = {"tube", "brain", "bubble", "fire", "horn"};
         for (int i = 0; i < corals.length; i++) {
-            Fixtures.setBlock(c, -3 + i * 2, y, 2, "ntmspace:laythe_coral[type=" + corals[i] + "]");
+            Fixtures.setBlock(c, -3 + i * 2, y, 2, "geospace:laythe_coral[type=" + corals[i] + "]");
         }
         // a coral block with a coral beside it: the plant leans away from the block (placed with an update)
-        Fixtures.setBlock(c, 3, y, 0, "ntmspace:laythe_coral_block[type=fire]");
+        Fixtures.setBlock(c, 3, y, 0, "geospace:laythe_coral_block[type=fire]");
         Fixtures.setBlock(c, 2, y + 1, 0, "minecraft:water");
-        Fixtures.setBlock(c, 2, y, 0, "ntmspace:laythe_coral[type=fire]");
+        Fixtures.setBlock(c, 2, y, 0, "geospace:laythe_coral[type=fire]");
         // a neighbour change above: the coral recomputes its lean (east is checked before up)
         Fixtures.setBlock(c, 2, y + 1, 0, "minecraft:stone");
         Fixtures.setBlock(c, 2, y + 1, 0, "minecraft:water");
@@ -102,39 +102,39 @@ public final class FloraLaytheTekto implements Scenario {
     private static void tekto(Client c) {
         c.cmd("ntmspace tp tekto");
         c.waitTicks(40);
-        Expect.equal("ntmspace:tekto", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp tekto");
+        Expect.equal("geospace:tekto", c.status().get("dimension").getAsString(), "dimension after /ntmspace tp tekto");
         c.cmd("tp @s 0 " + (Y + 2) + " -8");
         c.waitTicks(20);
         c.cmd("fill -10 " + (Y - 1) + " -10 10 " + (Y + 16) + " 10 minecraft:air");
-        c.cmd("fill -9 " + Y + " -9 9 " + Y + " 9 ntmspace:rubber_grass");
+        c.cmd("fill -9 " + Y + " -9 9 " + Y + " 9 geospace:rubber_grass");
         c.waitTicks(5);
         int y = Y + 1;
         String[] shorts = {"grass", "fern", "shrub"};
         String[] talls = {"cact", "bush", "flower"};
         for (int i = 0; i < 3; i++) {
-            Fixtures.setBlock(c, -4 + i, y, -4, "ntmspace:rubber_plant[type=" + shorts[i] + "]");
-            Fixtures.setBlock(c, -4 + i * 2, y, -2, "ntmspace:rubber_tall[type=" + talls[i] + "]");
+            Fixtures.setBlock(c, -4 + i, y, -4, "geospace:rubber_plant[type=" + shorts[i] + "]");
+            Fixtures.setBlock(c, -4 + i * 2, y, -2, "geospace:rubber_tall[type=" + talls[i] + "]");
         }
-        Fixtures.setBlock(c, 2, y, -4, "ntmspace:sapling[type=vinyl]");
-        Fixtures.setBlock(c, 3, y, -4, "ntmspace:sapling[type=pvc]");
+        Fixtures.setBlock(c, 2, y, -4, "geospace:sapling[type=vinyl]");
+        Fixtures.setBlock(c, 3, y, -4, "geospace:sapling[type=pvc]");
         // woods
         String[] logs = {"pvc_log", "vinyl_log", "lattice_log", "bf_log", "primed_log", "eu_log"};
-        for (int i = 0; i < logs.length; i++) Fixtures.setBlock(c, -5 + i, y, 2, "ntmspace:" + logs[i]);
-        Fixtures.setBlock(c, 1, y, 2, "ntmspace:vinyl_planks");
-        Fixtures.setBlock(c, 2, y, 2, "ntmspace:pvc_planks");
-        Fixtures.setBlock(c, 3, y, 2, "ntmspace:astroturf");
-        Fixtures.setBlock(c, -5, y + 1, 2, "ntmspace:rubber_leaves");
-        Fixtures.setBlock(c, -4, y + 1, 2, "ntmspace:pet_leaves");
-        Fixtures.setBlock(c, -5, y, 1, "ntmspace:vinyl_vine[south=true]");
+        for (int i = 0; i < logs.length; i++) Fixtures.setBlock(c, -5 + i, y, 2, "geospace:" + logs[i]);
+        Fixtures.setBlock(c, 1, y, 2, "geospace:vinyl_planks");
+        Fixtures.setBlock(c, 2, y, 2, "geospace:pvc_planks");
+        Fixtures.setBlock(c, 3, y, 2, "geospace:astroturf");
+        Fixtures.setBlock(c, -5, y + 1, 2, "geospace:rubber_leaves");
+        Fixtures.setBlock(c, -4, y + 1, 2, "geospace:pet_leaves");
+        Fixtures.setBlock(c, -5, y, 1, "geospace:vinyl_vine[south=true]");
         // farmland with the five ripe crops
         String[] crops = {"strawberry", "mint", "coffee", "tea", "paraffin"};
         for (int i = 0; i < crops.length; i++) {
-            Fixtures.setBlock(c, -4 + i, Y, 5, "ntmspace:rubber_farmland[moisture=" + (i % 2) + "]");
-            Fixtures.setBlock(c, -4 + i, y, 5, "ntmspace:crop_" + crops[i] + "[age=7]");
+            Fixtures.setBlock(c, -4 + i, Y, 5, "geospace:rubber_farmland[moisture=" + (i % 2) + "]");
+            Fixtures.setBlock(c, -4 + i, y, 5, "geospace:crop_" + crops[i] + "[age=7]");
         }
         // geysers
-        Fixtures.setBlock(c, 6, Y, 6, "ntmspace:geysir_chloric");
-        Fixtures.setBlock(c, 6, Y, -6, "ntmspace:geysir_electric");
+        Fixtures.setBlock(c, 6, Y, 6, "geospace:geysir_chloric");
+        Fixtures.setBlock(c, 6, Y, -6, "geospace:geysir_electric");
         c.waitTicks(10);
 
         c.teleport(-2.5, y, -8.5);
@@ -163,19 +163,19 @@ public final class FloraLaytheTekto implements Scenario {
         c.waitTicks(2);
         c.use(2);
         c.waitTicks(5);
-        Expect.block(c, 6, Y, 0, "ntmspace:rubber_farmland");
-        Fixtures.giveOnly(c, "ntmspace:paraffin_seeds", 4);
+        Expect.block(c, 6, Y, 0, "geospace:rubber_farmland");
+        Fixtures.giveOnly(c, "geospace:paraffin_seeds", 4);
         c.lookAt(6.5, Y + 0.98, 0.5);
         c.waitTicks(2);
         c.use(2);
         c.waitTicks(5);
-        Expect.block(c, 6, y, 0, "ntmspace:crop_paraffin");
+        Expect.block(c, 6, y, 0, "geospace:crop_paraffin");
 
         // grow a PVC sapling with bonemeal, in creative: a survival player on Tekto suffocates (no PLSS) and is pushed
         // about by the damage over the 40 tries, off the platform out of reach (bonemeal works the same in creative)
         c.cmd("gamemode creative");
         c.cmd("fill -9 " + y + " -9 -1 " + (y + 16) + " -6 minecraft:air");
-        Fixtures.setBlock(c, -6, y, -8, "ntmspace:sapling[type=pvc]");
+        Fixtures.setBlock(c, -6, y, -8, "geospace:sapling[type=pvc]");
         Fixtures.giveOnly(c, "minecraft:bone_meal", 64);
         c.teleport(-3.5, y, -7.5);
         c.lookAt(-5.5, y + 0.3, -7.5);
@@ -184,7 +184,7 @@ public final class FloraLaytheTekto implements Scenario {
         for (int i = 0; i < 40 && !grown; i++) {
             c.use(2);
             c.waitTicks(5);
-            grown = c.block(-6, y, -8).get("block").getAsString().equals("ntmspace:pvc_log");
+            grown = c.block(-6, y, -8).get("block").getAsString().equals("geospace:pvc_log");
             if (!grown) c.lookAt(-5.5, y + 0.3, -7.5);
         }
         Expect.that(grown, "bonemeal grows the PVC sapling into a PVC tree");

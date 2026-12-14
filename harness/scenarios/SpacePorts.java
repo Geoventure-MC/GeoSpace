@@ -1,8 +1,8 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -30,20 +30,20 @@ public final class SpacePorts implements Scenario {
 
         int x = 120, z = 0;
         Fixtures.platform(c, x, Y, z, 8);
-        Fixtures.placeOnTop(c, "ntmspace:machine_milk_reformer", x, Y, z);
+        Fixtures.placeOnTop(c, "geospace:machine_milk_reformer", x, Y, z);
         int cx = x - 1, cy = L, cz = z;
-        Expect.block(c, cx, cy, cz, "ntmspace:machine_milk_reformer");
+        Expect.block(c, cx, cy, cz, "geospace:machine_milk_reformer");
 
         // the middle of the east face is no 1.7 point
-        Fixtures.setBlock(c, cx + 3, cy, cz, "hbm:creative_generator");
-        Fixtures.setBlock(c, cx + 2, cy, cz, "hbm:red_cable");
+        Fixtures.setBlock(c, cx + 3, cy, cz, "geontm:creative_generator");
+        Fixtures.setBlock(c, cx + 2, cy, cz, "geontm:red_cable");
         c.waitTicks(40);
         long off = number(c, cx, cy, cz, "power");
         Expect.that(off == 0, "a cable off the 1.7 points must not power the reformer, power " + off);
 
         // (x + 2, z + 1) is one
-        Fixtures.setBlock(c, cx + 2, cy, cz + 1, "hbm:red_cable");
-        Fixtures.setBlock(c, cx - 2, cy, cz + 1, "hbm:barrel_steel{mode:2s,tank:16000,tank_max:16000,tank_type:\"ntmspace:milk\"}");
+        Fixtures.setBlock(c, cx + 2, cy, cz + 1, "geontm:red_cable");
+        Fixtures.setBlock(c, cx - 2, cy, cz + 1, "geontm:barrel_steel{mode:2s,tank:16000,tank_max:16000,tank_type:\"geospace:milk\"}");
         c.cmd("ntmserver set DEBUG_PORT_VIEW true");
         c.teleport(cx + 6.5, cy + 3, cz + 6.5);
         c.lookAt(cx + 0.5, cy, cz + 0.5);

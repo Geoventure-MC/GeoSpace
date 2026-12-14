@@ -1,0 +1,11 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_moho_actinide"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_moho_actinide",
+    "minecraft:gravel"
+  ],
+  "order": 525
+}

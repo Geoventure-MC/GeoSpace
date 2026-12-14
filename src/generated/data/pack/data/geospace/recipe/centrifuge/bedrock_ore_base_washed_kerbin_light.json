@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_kerbin_light"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_kerbin_light",
+    "geospace:bedrock_ore_primary_kerbin_light",
+    "minecraft:gravel"
+  ],
+  "order": 182
+}

@@ -1,0 +1,22 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.ethanol.0",
+  "input_fluids": [
+    {
+      "type": "geospace:chloroethane",
+      "amount": 250
+    },
+    {
+      "type": "geontm:redmud",
+      "amount": 300
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:ethanol",
+      "amount": 450
+    }
+  ],
+  "duration": 30,
+  "order": 43
+}

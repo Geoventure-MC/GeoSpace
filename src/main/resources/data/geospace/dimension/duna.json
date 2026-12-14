@@ -1,0 +1,17 @@
+{
+  "type": "geospace:duna",
+  "generator": {
+    "type": "geospace:duna",
+    "biome_source": {
+      "type": "geospace:layered",
+      "body": "duna",
+      "biomes": {
+        "plains": "geospace:duna_plains",
+        "lowlands": "geospace:duna_lowlands",
+        "polar": "geospace:duna_polar",
+        "hills": "geospace:duna_hills",
+        "polar_hills": "geospace:duna_polar_hills"
+      }
+    }
+  }
+}

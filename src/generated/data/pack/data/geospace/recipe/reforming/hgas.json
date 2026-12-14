@@ -1,0 +1,18 @@
+{
+  "type": "geontm:reforming",
+  "input": "geospace:hgas",
+  "outputs": [
+    {
+      "type": "geontm:aromatics",
+      "amount": 60
+    },
+    {
+      "type": "geospace:chloromethane",
+      "amount": 25
+    },
+    {
+      "type": "geospace:hcl",
+      "amount": 10
+    }
+  ]
+}

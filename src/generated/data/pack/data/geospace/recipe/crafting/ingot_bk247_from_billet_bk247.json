@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geospace:billet_bk247",
+    "geospace:billet_bk247",
+    "geospace:billet_bk247"
+  ],
+  "result": {
+    "id": "geospace:ingot_bk247",
+    "count": 2
+  }
+}

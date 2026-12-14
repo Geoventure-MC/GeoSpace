@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "geospace:ore_quartz",
+    "geospace:ore_quartz_dres",
+    "geospace:ore_quartz_duna",
+    "geospace:ore_quartz_eve",
+    "geospace:ore_quartz_ike",
+    "geospace:ore_quartz_laythe",
+    "geospace:ore_quartz_minmus",
+    "geospace:ore_quartz_moho",
+    "geospace:ore_quartz_mun",
+    "geospace:ore_quartz_tekto"
+  ]
+}

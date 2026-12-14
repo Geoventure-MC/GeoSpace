@@ -1,0 +1,13 @@
+{
+  "structures": [
+    {
+      "structure": "geospace:meteor_dungeon_thatmo",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "geontm:config_spread",
+    "salt": 996583971,
+    "key": "ntm"
+  }
+}

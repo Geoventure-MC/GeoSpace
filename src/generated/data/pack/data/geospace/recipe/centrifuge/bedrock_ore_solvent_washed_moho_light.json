@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_moho_light"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_nickel_pure",
+      "count": 6
+    },
+    "geospace:bedrock_ore_crumbs_moho_light"
+  ],
+  "order": 493
+}

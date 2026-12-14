@@ -1,0 +1,14 @@
+{
+  "type": "geospace:minmus",
+  "generator": {
+    "type": "geospace:minmus",
+    "biome_source": {
+      "type": "geospace:layered",
+      "body": "minmus",
+      "biomes": {
+        "hills": "geospace:minmus_hills",
+        "basins": "geospace:minmus_basins"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "geontm:billet_pb209",
+    "geontm:billet_pb209",
+    "geontm:billet_pb209",
+    "#c:plates/nickel"
+  ],
+  "result": {
+    "id": "geontm:pellet_rtg_lead"
+  }
+}

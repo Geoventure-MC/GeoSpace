@@ -1,0 +1,37 @@
+{
+  "type": "geontm:chemical_plant",
+  "name": "chem.hydrazine",
+  "input_fluids": [
+    {
+      "type": "geontm:nitric_acid",
+      "amount": 2000
+    },
+    {
+      "type": "geospace:ammonia",
+      "amount": 1000
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:hydrazine",
+      "amount": 800
+    }
+  ],
+  "duration": 250,
+  "power": 1000,
+  "icon": {
+    "id": "geontm:canister_full",
+    "item_data": {
+      "fluid": "geospace:hydrazine",
+      "fluid_amount": 1000
+    }
+  },
+  "custom_localization": true,
+  "order": 103,
+  "requires": [
+    "!enable_528_pressurized"
+  ],
+  "geocore:requires": [
+    "!enable_528_pressurized"
+  ]
+}

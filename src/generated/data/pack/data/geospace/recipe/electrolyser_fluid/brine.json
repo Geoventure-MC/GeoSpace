@@ -1,0 +1,20 @@
+{
+  "type": "geontm:electrolyser_fluid",
+  "input": "geospace:brine",
+  "amount": 400,
+  "output1": {
+    "type": "geontm:hydrogen",
+    "amount": 200
+  },
+  "output2": {
+    "type": "geontm:oxygen",
+    "amount": 200
+  },
+  "duration": 40,
+  "byproducts": [
+    {
+      "id": "geontm:powder_sodium",
+      "count": 2
+    }
+  ]
+}

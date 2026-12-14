@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 10.0,
+  "ingredient": "geontm:ore_meteor_aluminium",
+  "result": {
+    "id": "geontm:ingot_aluminium",
+    "count": 16
+  }
+}

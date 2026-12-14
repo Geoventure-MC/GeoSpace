@@ -1,0 +1,32 @@
+{
+  "feature": "geospace:ore_zinc",
+  "placement": [
+    {
+      "type": "geontm:config",
+      "key": "2.D00_overworldOres",
+      "mode": "switch"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 8
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": 5
+        },
+        "max_inclusive": {
+          "absolute": 36
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

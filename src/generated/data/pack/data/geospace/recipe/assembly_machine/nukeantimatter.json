@@ -1,0 +1,38 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.nukeantimatter",
+  "input_items": [
+    {
+      "ingredient": "#c:plates/stainless",
+      "count": 16
+    },
+    {
+      "material": "red_copper",
+      "shape": "wire",
+      "count": 32
+    },
+    {
+      "ingredient": "geospace:ingot_hafnium",
+      "count": 2
+    },
+    {
+      "ingredient": "geontm:circuit_analog"
+    },
+    {
+      "ingredient": "geospace:billet_gaas"
+    },
+    {
+      "ingredient": "geontm:magnetron",
+      "count": 4
+    }
+  ],
+  "output_items": [
+    "geospace:nuke_antimatter"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90369,
+  "blueprint_pools_528": [
+    "528.controller"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "recipes": [
+    "geontm:coffee",
+    "geontm:laser_crystal_dnt",
+    "geontm:powder_fertilizer",
+    "geontm:powder_fertilizer_1",
+    "geontm:refueler",
+    "geontm:rtg_fuel_gold",
+    "geontm:rtg_fuel_lead"
+  ]
+}

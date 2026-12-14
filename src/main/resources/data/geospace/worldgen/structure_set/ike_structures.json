@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "geospace:meteor_dungeon_ike",
+      "weight": 1
+    },
+    {
+      "structure": "geospace:ike_artifact",
+      "weight": 4
+    }
+  ],
+  "placement": {
+    "type": "geontm:config_spread",
+    "salt": 996583979,
+    "key": "ntm"
+  }
+}

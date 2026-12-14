@@ -1,0 +1,17 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_sulfuric_dres_light"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_primary_nosulfuric_dres_light",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_sulfuric_byproduct_dres_light",
+      "count": 2
+    }
+  ],
+  "order": 573
+}

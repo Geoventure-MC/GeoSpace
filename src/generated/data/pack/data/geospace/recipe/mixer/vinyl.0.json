@@ -1,0 +1,23 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.vinyl.0",
+  "input_items": [
+    {
+      "ingredient": "geospace:pvc_log"
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geontm:radiosolvent",
+      "amount": 250
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geospace:vinyl",
+      "amount": 1000
+    }
+  ],
+  "duration": 20,
+  "order": 48
+}

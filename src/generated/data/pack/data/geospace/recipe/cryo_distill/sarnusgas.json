@@ -1,0 +1,31 @@
+{
+  "type": "geospace:cryo_distill",
+  "name": "cryo.sarnusgas",
+  "input_fluids": [
+    {
+      "type": "geospace:sarnusgas",
+      "amount": 100
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:hydrogen",
+      "amount": 45
+    },
+    {
+      "type": "geontm:helium3",
+      "amount": 35
+    },
+    {
+      "type": "geontm:gas",
+      "amount": 15
+    },
+    {
+      "type": "geospace:nitrogen",
+      "amount": 5
+    }
+  ],
+  "duration": 1,
+  "power": 20000,
+  "order": 5
+}

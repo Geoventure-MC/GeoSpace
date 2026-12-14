@@ -1,0 +1,31 @@
+{
+  "type": "geospace:cryo_distill",
+  "name": "cryo.joolgas",
+  "input_fluids": [
+    {
+      "type": "geospace:joolgas",
+      "amount": 100
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:helium3",
+      "amount": 40
+    },
+    {
+      "type": "geontm:hydrogen",
+      "amount": 30
+    },
+    {
+      "type": "geontm:chlorine",
+      "amount": 20
+    },
+    {
+      "type": "geospace:neon",
+      "amount": 10
+    }
+  ],
+  "duration": 1,
+  "power": 20000,
+  "order": 2
+}

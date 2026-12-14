@@ -1,0 +1,25 @@
+{
+  "type": "geontm:arc_welder",
+  "ingredients": [
+    {
+      "material": "tungsten",
+      "shape": "weldedplate",
+      "count": 2
+    },
+    {
+      "ingredient": "#c:plates/stainless",
+      "count": 6
+    },
+    {
+      "ingredient": "geontm:arc_electrode"
+    }
+  ],
+  "fluid": {
+    "type": "geospace:argon",
+    "amount": 1000
+  },
+  "output": "geospace:machine_xenon_thruster",
+  "duration": 200,
+  "consumption": 50000,
+  "order": 41
+}

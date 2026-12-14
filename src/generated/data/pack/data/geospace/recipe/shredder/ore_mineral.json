@@ -1,0 +1,5 @@
+{
+  "type": "geontm:shredder",
+  "input": "#geospace:ores/ore_mineral",
+  "output": "geospace:mineral_dust"
+}

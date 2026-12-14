@@ -1,7 +1,7 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * Before/after shots for the render hotspot fixes, with ticks frozen and every view shot twice (a, b) so a run proves
@@ -17,9 +17,9 @@ public final class HotspotShots implements Scenario {
             "machine_chemical_plant", "machine_mixer", "machine_crystallizer", "machine_cyclotron", "machine_radgen",
             "machine_liquefactor", "machine_assembly_machine", "machine_pumpjack", "machine_solidifier"};
     private static final String[] MOBS = {
-            "hbm:entity_glyphid", "hbm:entity_glyphid_brawler", "hbm:entity_glyphid_behemoth", "hbm:entity_glyphid_brenda",
-            "hbm:entity_glyphid_bombardier", "hbm:entity_glyphid_blaster", "hbm:entity_glyphid_scout",
-            "hbm:entity_glyphid_digger", "hbm:entity_glyphid_nuclear"};
+            "geontm:entity_glyphid", "geontm:entity_glyphid_brawler", "geontm:entity_glyphid_behemoth", "geontm:entity_glyphid_brenda",
+            "geontm:entity_glyphid_bombardier", "geontm:entity_glyphid_blaster", "geontm:entity_glyphid_scout",
+            "geontm:entity_glyphid_digger", "geontm:entity_glyphid_nuclear"};
 
     @Override
     public void run(Client c) throws Exception {
@@ -35,15 +35,15 @@ public final class HotspotShots implements Scenario {
             c.cmd("gamerule doDaylightCycle false");
             c.cmd("weather clear");
             c.cmd("gamemode spectator");
-            c.query("ntmspace_sky", pin(SKY_TICKS));
+            c.query("geospace_sky", pin(SKY_TICKS));
             sky(c, "minecraft:overworld", 6000, 90, -20, "kerbin-noon");
             sky(c, "minecraft:overworld", 12500, 90, -10, "kerbin-dusk");
             sky(c, "minecraft:overworld", 18000, 0, -60, "kerbin-night");
-            sky(c, "ntmspace:mun", 23300, -90, -5, "mun-sunrise");
-            sky(c, "ntmspace:mun", 12700, 90, -5, "mun-sunset");
-            sky(c, "ntmspace:duna", 12500, 90, -10, "duna-dusk");
-            sky(c, "ntmspace:eve", 6000, 90, -20, "eve-day");
-            c.query("ntmspace_sky", pin(-1));
+            sky(c, "geospace:mun", 23300, -90, -5, "mun-sunrise");
+            sky(c, "geospace:mun", 12700, 90, -5, "mun-sunset");
+            sky(c, "geospace:duna", 12500, 90, -10, "duna-dusk");
+            sky(c, "geospace:eve", 6000, 90, -20, "eve-day");
+            c.query("geospace_sky", pin(-1));
 
             c.cmd("execute in minecraft:overworld run tp @s " + X + " " + (G + 10) + " " + Z);
             c.cmd("forceload add " + forceload);
@@ -53,7 +53,7 @@ public final class HotspotShots implements Scenario {
             c.cmd("gamemode spectator");
             c.cmd("time set 6000");
             for (int i = 0; i < MACHINES.length; i++) {
-                Fixtures.setBlock(c, X - 32 + (i % 5) * 16, G, Z - 8 + (i / 5) * 16, "hbm:" + MACHINES[i] + "[facing=north]");
+                Fixtures.setBlock(c, X - 32 + (i % 5) * 16, G, Z - 8 + (i / 5) * 16, "geontm:" + MACHINES[i] + "[facing=north]");
             }
             c.teleport(X + 0.5, G + 22, Z - 36.5);
             c.lookAt(X + 0.5, G, Z + 4.5);

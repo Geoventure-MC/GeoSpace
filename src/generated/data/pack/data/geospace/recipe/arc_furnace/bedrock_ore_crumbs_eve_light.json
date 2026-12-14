@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_crumbs_eve_light"
+  },
+  "molten_outputs": [
+    {
+      "material": "sodium",
+      "amount": 144
+    }
+  ],
+  "order": 377
+}

@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_nosolvent_tekto_light"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_titanium",
+      "count": 18
+    },
+    "geospace:bedrock_ore_crumbs_tekto_light"
+  ],
+  "order": 909
+}

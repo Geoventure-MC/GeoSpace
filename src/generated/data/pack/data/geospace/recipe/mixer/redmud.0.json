@@ -1,0 +1,24 @@
+{
+  "type": "geontm:mixer",
+  "name": "mixer.redmud.0",
+  "input_items": [
+    {
+      "ingredient": "geospace:duna_sands",
+      "count": 4
+    }
+  ],
+  "input_fluids": [
+    {
+      "type": "geospace:hcl",
+      "amount": 1400
+    }
+  ],
+  "output_fluids": [
+    {
+      "type": "geontm:redmud",
+      "amount": 50
+    }
+  ],
+  "duration": 100,
+  "order": 40
+}

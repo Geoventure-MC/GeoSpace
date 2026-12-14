@@ -1,0 +1,13 @@
+{
+  "type": "geontm:arc_furnace",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_washed_minmus_heavy"
+  },
+  "molten_outputs": [
+    {
+      "material": "gold",
+      "amount": 216
+    }
+  ],
+  "order": 176
+}

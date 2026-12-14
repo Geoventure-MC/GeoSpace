@@ -1,7 +1,7 @@
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -28,16 +28,16 @@ public class Gh157CropTextures implements Scenario {
         c.cmd("time set 6000");
         String[] crops = {"strawberry", "mint", "coffee", "tea", "paraffin"};
         for (int i = 0; i < crops.length; i++) {
-            String soil = crops[i].equals("paraffin") ? "ntmspace:rubber_farmland" : "minecraft:farmland";
+            String soil = crops[i].equals("paraffin") ? "geospace:rubber_farmland" : "minecraft:farmland";
             Fixtures.setBlock(c, -5 + i * 2, Y, 2, soil);
-            Fixtures.setBlock(c, -5 + i * 2, G, 2, "ntmspace:crop_" + crops[i] + "[age=7]");
+            Fixtures.setBlock(c, -5 + i * 2, G, 2, "geospace:crop_" + crops[i] + "[age=7]");
             Fixtures.setBlock(c, -5 + i * 2, Y, 3, soil);
-            Fixtures.setBlock(c, -5 + i * 2, G, 3, "ntmspace:crop_" + crops[i] + "[age=0]");
+            Fixtures.setBlock(c, -5 + i * 2, G, 3, "geospace:crop_" + crops[i] + "[age=0]");
         }
         Fixtures.setBlock(c, 5, Y, 2, "minecraft:grass_block");
         Fixtures.setBlock(c, 5, Y, 3, "minecraft:grass_block");
-        Fixtures.setBlock(c, 5, G, 2, "ntmspace:plant_flower_strawberry");
-        Fixtures.setBlock(c, 5, G, 3, "ntmspace:plant_flower_mint");
+        Fixtures.setBlock(c, 5, G, 2, "geospace:plant_flower_strawberry");
+        Fixtures.setBlock(c, 5, G, 3, "geospace:plant_flower_mint");
         c.waitTicks(10);
 
         c.teleport(0.5, G + 1, -3.5);
@@ -54,8 +54,8 @@ public class Gh157CropTextures implements Scenario {
         BufferedImage mint = ImageIO.read(c.screenshot("03-mint-close").toFile());
 
         c.cmd("clear");
-        c.cmd("item replace entity @s hotbar.0 with ntmspace:entity_depthsquid_spawn_egg");
-        c.cmd("item replace entity @s hotbar.1 with ntmspace:bedrock_ore_base_dres_heavy");
+        c.cmd("item replace entity @s hotbar.0 with geospace:entity_depthsquid_spawn_egg");
+        c.cmd("item replace entity @s hotbar.1 with geospace:bedrock_ore_base_dres_heavy");
         c.hotbar(3);
         c.lookAt(-2.5, G + 3, 6.0);
         c.waitTicks(10);

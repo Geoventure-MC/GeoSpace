@@ -1,0 +1,37 @@
+{
+  "type": "geontm:silex",
+  "input": {
+    "rbmk_pellet": "geospace:rbmk_pellet_lecm",
+    "stage": 7
+  },
+  "fluid_produced": 600,
+  "fluid_consumed": 100,
+  "laser_strength": "xray",
+  "outputs": [
+    {
+      "data": "geospace:nugget_cm_fuel",
+      "weight": 60
+    },
+    {
+      "data": "geontm:nugget_pu_mix",
+      "weight": 30
+    },
+    {
+      "data": "geospace:nugget_cm247",
+      "weight": 1
+    },
+    {
+      "data": "geontm:powder_xe135_tiny",
+      "weight": 3
+    },
+    {
+      "data": "geospace:nuclear_waste_short_tiny_curium244",
+      "weight": 4
+    },
+    {
+      "data": "geospace:nuclear_waste_short_tiny_curium245",
+      "weight": 4
+    }
+  ],
+  "order": 171
+}

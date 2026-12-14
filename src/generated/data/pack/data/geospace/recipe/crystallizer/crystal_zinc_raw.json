@@ -1,0 +1,17 @@
+{
+  "type": "geontm:crystallizer",
+  "input": {
+    "ingredient": "#c:raw_materials/zinc"
+  },
+  "acid": {
+    "type": "geontm:nitric_acid",
+    "amount": 333
+  },
+  "output": {
+    "item": "geospace:crystal_zinc",
+    "chance": 0.667
+  },
+  "duration": 400,
+  "productivity": 0.05,
+  "order": 20
+}

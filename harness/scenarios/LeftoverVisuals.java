@@ -1,24 +1,24 @@
 import com.google.gson.JsonObject;
-import dev.golem.harness.api.Client;
-import dev.golem.harness.api.Expect;
-import dev.golem.harness.api.Fixtures;
-import dev.golem.harness.api.Scenario;
+import fr.geoventure.harness.api.Client;
+import fr.geoventure.harness.api.Expect;
+import fr.geoventure.harness.api.Fixtures;
+import fr.geoventure.harness.api.Scenario;
 
 /**
  * The M3 leftovers that are seen, on a real client, on a stone platform at y 100 (no gravity or orbit needed):
  * <ul>
- *   <li>the orrery ({@code ntmspace:orrery}, hbm-space {@code RenderOrrery}): the star cube over the block and the
+ *   <li>the orrery ({@code geospace:orrery}, hbm-space {@code RenderOrrery}): the star cube over the block and the
  *       planets with their coloured orbit loops, up to ~49 blocks out (00-orrery-near from beside it, 01-orrery-above
  *       from 40 blocks up looking down);</li>
  *   <li>the vocaloid plushies, placed by hand from the item (Teto, Miku, Neru) and a fourth made FAT TETO with butter
  *       (02-plushies; the block-entity NBT says {@code "FATO"});</li>
  *   <li>the wild strawberries and wild mint on grass, the chain-link fence gate (one closed, one opened by hand) between
- *       HBM's chain-link fences (which join it), the oil barrel (HBM's barrel drum in {@code barrel_oily}) and the algae
+ *       GEONTM's chain-link fences (which join it), the oil barrel (GEONTM's barrel drum in {@code barrel_oily}) and the algae
  *       film's OBJ (03-flowers-gate-barrel-film);</li>
  *   <li>the plushie, orrery, algae film and barrel items in the hotbar (04-items).</li>
  * </ul>
  * Positive signals: the blocks are there, the opened gate reports {@code open=true}, the plushie's saved type is
- * {@code FATO}, and no exception names ntmspace, golem or {@code hbm:custom_item} in the log.
+ * {@code FATO}, and no exception names ntmspace, golem or {@code geontm:custom_item} in the log.
  */
 public final class LeftoverVisuals implements Scenario {
 
@@ -53,8 +53,8 @@ public final class LeftoverVisuals implements Scenario {
         Fixtures.platform(c, x, Y, z, 16);
 
         // ---------------------------------------------------------------- the orrery
-        Fixtures.setBlock(c, x, L, z, "ntmspace:orrery");
-        Expect.block(c, x, L, z, "ntmspace:orrery");
+        Fixtures.setBlock(c, x, L, z, "geospace:orrery");
+        Expect.block(c, x, L, z, "geospace:orrery");
         c.teleport(x + 6.5, L + 1, z + 6.5);
         c.lookAt(x + 0.5, L + 0.5, z + 0.5);
         c.waitTicks(20);
@@ -65,14 +65,14 @@ public final class LeftoverVisuals implements Scenario {
         c.screenshot("01-orrery-above");
 
         // ---------------------------------------------------------------- plushies, placed by hand
-        String[] plushies = {"ntmspace:plushie_teto", "ntmspace:plushie_miku", "ntmspace:plushie_neru", "ntmspace:plushie_teto"};
+        String[] plushies = {"geospace:plushie_teto", "geospace:plushie_miku", "geospace:plushie_neru", "geospace:plushie_teto"};
         int px = x + 6, pz = z - 6;
         for (int i = 0; i < plushies.length; i++) {
             Fixtures.placeOnTop(c, plushies[i], px + 2 * i, Y, pz);
-            Expect.block(c, px + 2 * i, L, pz, "ntmspace:plushie");
+            Expect.block(c, px + 2 * i, L, pz, "geospace:plushie");
         }
         // the fourth Teto eats butter: FAT TETO
-        Fixtures.giveOnly(c, "ntmspace:butter", 1);
+        Fixtures.giveOnly(c, "geospace:butter", 1);
         c.teleport(px + 6.5, L + 1, pz + 2.5);
         c.waitTicks(4);
         // with the butter in hand (Fixtures.interact would switch to the empty slot 9)
@@ -94,17 +94,17 @@ public final class LeftoverVisuals implements Scenario {
         for (int dx = 0; dx < 3; dx++) {
             Fixtures.setBlock(c, fx + dx, Y, fz, "minecraft:grass_block");
         }
-        Fixtures.setBlock(c, fx, L, fz, "ntmspace:plant_flower_strawberry");
-        Fixtures.setBlock(c, fx + 2, L, fz, "ntmspace:plant_flower_mint");
-        Expect.block(c, fx, L, fz, "ntmspace:plant_flower_strawberry");
-        Expect.block(c, fx + 2, L, fz, "ntmspace:plant_flower_mint");
+        Fixtures.setBlock(c, fx, L, fz, "geospace:plant_flower_strawberry");
+        Fixtures.setBlock(c, fx + 2, L, fz, "geospace:plant_flower_mint");
+        Expect.block(c, fx, L, fz, "geospace:plant_flower_strawberry");
+        Expect.block(c, fx + 2, L, fz, "geospace:plant_flower_mint");
 
         // a fence line along x with two gates (facing south: the panel runs along x)
         int gz = z + 9;
-        Fixtures.setBlock(c, fx - 1, L, gz, "hbm:fence_metal");
+        Fixtures.setBlock(c, fx - 1, L, gz, "geontm:fence_metal");
         // placed by hand from the north, looking south (placeOnTop would place from the east, facing west)
         for (int dx = 0; dx < 2; dx++) {
-            Fixtures.giveOnly(c, "ntmspace:fence_gate", 1);
+            Fixtures.giveOnly(c, "geospace:fence_gate", 1);
             c.teleport(fx + dx + 0.5, L, gz - 2.5);
             c.waitTicks(2);
             c.lookAt(fx + dx + 0.5, Y + 0.98, gz + 0.5);
@@ -112,8 +112,8 @@ public final class LeftoverVisuals implements Scenario {
             c.use(2);
             c.waitTicks(3);
         }
-        Fixtures.setBlock(c, fx + 2, L, gz, "hbm:fence_metal");
-        Expect.block(c, fx, L, gz, "ntmspace:fence_gate");
+        Fixtures.setBlock(c, fx + 2, L, gz, "geontm:fence_metal");
+        Expect.block(c, fx, L, gz, "geospace:fence_gate");
         Expect.that(state(c, fx + 1, L, gz).contains("facing=south"), "the gates face south: " + state(c, fx + 1, L, gz));
         // opened empty-handed from the north (from the east the fence post at fx + 2 is in the way)
         c.teleport(fx + 1.5, L, gz - 2.5);
@@ -126,10 +126,10 @@ public final class LeftoverVisuals implements Scenario {
         String gate = state(c, fx + 1, L, gz);
         Expect.that(gate.contains("open=true"), "the second gate opened by hand: " + gate);
 
-        Fixtures.setBlock(c, fx + 4, L, fz, "ntmspace:oil_barrel");
-        Fixtures.placeOnTop(c, "ntmspace:algae_film", fx + 6, Y, fz);
-        Expect.block(c, fx + 4, L, fz, "ntmspace:oil_barrel");
-        Expect.block(c, fx + 6, L, fz, "ntmspace:algae_film");
+        Fixtures.setBlock(c, fx + 4, L, fz, "geospace:oil_barrel");
+        Fixtures.placeOnTop(c, "geospace:algae_film", fx + 6, Y, fz);
+        Expect.block(c, fx + 4, L, fz, "geospace:oil_barrel");
+        Expect.block(c, fx + 6, L, fz, "geospace:algae_film");
 
         c.teleport(fx + 2.5, L + 2, fz - 4.5);
         c.lookAt(fx + 2.5, L + 0.5, fz + 1.5);
@@ -138,13 +138,13 @@ public final class LeftoverVisuals implements Scenario {
 
         // ---------------------------------------------------------------- items
         c.cmd("clear");
-        c.cmd("give @s ntmspace:plushie_teto");
-        c.cmd("give @s ntmspace:plushie_fato");
-        c.cmd("give @s ntmspace:orrery");
-        c.cmd("give @s ntmspace:algae_film");
-        c.cmd("give @s ntmspace:oil_barrel");
-        c.cmd("give @s ntmspace:fence_gate");
-        c.cmd("give @s ntmspace:plant_flower_strawberry");
+        c.cmd("give @s geospace:plushie_teto");
+        c.cmd("give @s geospace:plushie_fato");
+        c.cmd("give @s geospace:orrery");
+        c.cmd("give @s geospace:algae_film");
+        c.cmd("give @s geospace:oil_barrel");
+        c.cmd("give @s geospace:fence_gate");
+        c.cmd("give @s geospace:plant_flower_strawberry");
         c.waitTicks(10);
         c.screenshot("04-items");
 

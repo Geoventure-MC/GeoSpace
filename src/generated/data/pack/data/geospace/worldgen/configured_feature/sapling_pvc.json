@@ -1,0 +1,17 @@
+{
+  "type": "geospace:ttree",
+  "config": {
+    "offset": 2,
+    "smallest": 5,
+    "tallest": 7,
+    "xz": 4,
+    "y": 3,
+    "vines": false,
+    "log": {
+      "Name": "geospace:pvc_log"
+    },
+    "leaves": {
+      "Name": "geospace:rubber_leaves"
+    }
+  }
+}

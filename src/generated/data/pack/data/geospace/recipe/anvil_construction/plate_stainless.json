@@ -1,0 +1,15 @@
+{
+  "type": "geontm:anvil_construction",
+  "inputs": [
+    {
+      "ingredient": "#c:ingots/stainless"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "geospace:plate_stainless"
+    }
+  ],
+  "tier": 3,
+  "order": 7
+}

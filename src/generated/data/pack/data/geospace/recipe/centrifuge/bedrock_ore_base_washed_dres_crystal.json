@@ -1,0 +1,12 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_base_washed_dres_crystal"
+  },
+  "outputs": [
+    "geospace:bedrock_ore_primary_dres_crystal",
+    "geospace:bedrock_ore_primary_dres_crystal",
+    "minecraft:gravel"
+  ],
+  "order": 647
+}

@@ -1,0 +1,30 @@
+{
+  "type": "geontm:assembly_machine",
+  "name": "ass.mp_fuselage_10_15_kerosene",
+  "input_items": [
+    {
+      "ingredient": "geontm:seg_10"
+    },
+    {
+      "ingredient": "geontm:seg_15"
+    },
+    {
+      "ingredient": "geontm:steel_scaffold",
+      "count": 9
+    },
+    {
+      "ingredient": "#c:plates/titanium",
+      "count": 36
+    },
+    {
+      "ingredient": "#c:plates/steel",
+      "count": 9
+    }
+  ],
+  "output_items": [
+    "geontm:mp_fuselage_10_15_kerosene"
+  ],
+  "duration": 400,
+  "power": 100,
+  "order": 90936
+}

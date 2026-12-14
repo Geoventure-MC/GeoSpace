@@ -1,0 +1,10 @@
+{
+  "type": "geontm:magic",
+  "ingredients": [
+    "geospace:ingot_gwenium",
+    "geontm:ingot_dineutronium",
+    "geontm:ingot_dineutronium"
+  ],
+  "result": "geospace:bobblehead_gwen",
+  "order": 7
+}

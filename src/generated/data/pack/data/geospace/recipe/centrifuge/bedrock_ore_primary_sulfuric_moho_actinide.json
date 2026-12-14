@@ -1,0 +1,17 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_primary_sulfuric_moho_actinide"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_primary_nosulfuric_moho_actinide",
+      "count": 2
+    },
+    {
+      "id": "geospace:bedrock_ore_sulfuric_byproduct_moho_actinide",
+      "count": 2
+    }
+  ],
+  "order": 528
+}

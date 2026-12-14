@@ -1,0 +1,324 @@
+{
+  "values": {
+    "geospace:ore_oil": {
+      "property": "body",
+      "values": {
+        "kerbin": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty"
+        },
+        "mun": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "minmus": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "duna": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty",
+          "yield": 0.4,
+          "secondary_yield": 1.0,
+          "drain": 2.0
+        },
+        "moho": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty"
+        },
+        "dres": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty"
+        },
+        "eve": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty",
+          "secondary_yield": 0.2
+        },
+        "ike": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "laythe": {
+          "primary": "geontm:oil_ds",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_oil_empty"
+        },
+        "tekto": {
+          "primary": "geospace:tcrude",
+          "secondary": "geospace:hgas",
+          "empty": "geospace:ore_oil_empty"
+        }
+      }
+    },
+    "geospace:ore_gas": {
+      "property": "body",
+      "values": {
+        "kerbin": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty"
+        },
+        "mun": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "minmus": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "duna": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty",
+          "yield": 0.4,
+          "secondary_yield": 1.0,
+          "drain": 2.0
+        },
+        "moho": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty"
+        },
+        "dres": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty"
+        },
+        "eve": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty",
+          "secondary_yield": 0.2
+        },
+        "ike": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "laythe": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty"
+        },
+        "tekto": {
+          "primary": "geontm:gas",
+          "secondary": "geontm:petroleum",
+          "empty": "geospace:ore_gas_empty"
+        }
+      }
+    },
+    "geospace:ore_brine": {
+      "property": "body",
+      "values": {
+        "kerbin": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty"
+        },
+        "mun": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty",
+          "yield": 0.6
+        },
+        "minmus": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty",
+          "yield": 0.6
+        },
+        "duna": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty",
+          "yield": 0.4,
+          "drain": 2.0
+        },
+        "moho": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty"
+        },
+        "dres": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty"
+        },
+        "eve": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty"
+        },
+        "ike": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty",
+          "yield": 0.6
+        },
+        "laythe": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty"
+        },
+        "tekto": {
+          "primary": "geospace:brine",
+          "empty": "geospace:ore_brine_empty"
+        }
+      }
+    },
+    "geospace:ore_tekto": {
+      "property": "body",
+      "values": {
+        "kerbin": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty"
+        },
+        "mun": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "minmus": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "duna": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty",
+          "yield": 0.4,
+          "secondary_yield": 1.0,
+          "drain": 2.0
+        },
+        "moho": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty"
+        },
+        "dres": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty"
+        },
+        "eve": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty",
+          "secondary_yield": 0.2
+        },
+        "ike": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty",
+          "yield": 0.6,
+          "secondary_yield": 1.0
+        },
+        "laythe": {
+          "primary": "geontm:oil_ds",
+          "secondary": "geontm:gas",
+          "empty": "geospace:ore_tekto_empty"
+        },
+        "tekto": {
+          "primary": "geospace:tcrude",
+          "secondary": "geospace:hgas",
+          "empty": "geospace:ore_tekto_empty"
+        }
+      }
+    },
+    "geospace:ore_bedrock_oil": {
+      "property": "body",
+      "values": {
+        "kerbin": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "mun": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "minmus": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "duna": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "moho": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "dres": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "eve": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "ike": {
+          "primary": "geontm:oil",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "laythe": {
+          "primary": "geontm:oil_ds",
+          "secondary": "geontm:gas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        },
+        "tekto": {
+          "primary": "geospace:tcrude",
+          "secondary": "geospace:hgas",
+          "yield": 0.2,
+          "secondary_yield": 0.1,
+          "fracking_only": true
+        }
+      }
+    }
+  }
+}

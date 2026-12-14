@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:andesite",
+    "minecraft:deepslate",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "minecraft:stone",
+    "minecraft:tuff",
+    "geospace:duna_rock",
+    "geospace:ike_stone",
+    "geospace:minmus_smooth",
+    "geospace:moho_stone"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "structures": [
+    {
+      "structure": "geospace:meteor_dungeon_moho",
+      "weight": 1
+    },
+    {
+      "structure": "geospace:moho_base",
+      "weight": 4
+    }
+  ],
+  "placement": {
+    "type": "geontm:config_spread",
+    "salt": 996583976,
+    "key": "ntm"
+  }
+}

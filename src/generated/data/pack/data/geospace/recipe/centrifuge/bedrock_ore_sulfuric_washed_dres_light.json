@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_sulfuric_washed_dres_light"
+  },
+  "outputs": [
+    {
+      "id": "geontm:bedrock_ore_fragment_ilmenite",
+      "count": 9
+    },
+    "geospace:bedrock_ore_crumbs_dres_light"
+  ],
+  "order": 582
+}

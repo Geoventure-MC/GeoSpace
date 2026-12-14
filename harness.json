@@ -1,7 +1,7 @@
 {
-  "name": "ntmspace",
+  "name": "geospace",
   "mod": ".",
-  "golemCore": "../Golem-Core",
+  "golemCore": "../_wt-geocore-amont108",
   "scenarios": "harness/scenarios",
   "fixtures": "harness/fixtures",
   "out": "harness/out",

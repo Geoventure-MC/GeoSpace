@@ -1,0 +1,5 @@
+{
+  "type": "geontm:shredder",
+  "input": "geospace:bobblehead_juice",
+  "output": "geontm:scrap_plastic_board_blank"
+}

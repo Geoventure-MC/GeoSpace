@@ -1,0 +1,8 @@
+{
+  "type": "geontm:pyrolysis",
+  "output_item": "geontm:solid_fuel",
+  "duration": 60,
+  "solid_fuel": "geospace:polythylene",
+  "solid_fuel_energy": 1440000,
+  "order": 25
+}

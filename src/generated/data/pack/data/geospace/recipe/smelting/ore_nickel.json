@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2.5,
+  "ingredient": "#geospace:ores/ore_nickel",
+  "result": {
+    "id": "geospace:chunk_ore_pentlandite"
+  }
+}

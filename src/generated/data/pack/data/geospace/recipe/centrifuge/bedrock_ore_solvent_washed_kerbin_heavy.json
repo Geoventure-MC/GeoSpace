@@ -1,0 +1,14 @@
+{
+  "type": "geontm:centrifuge",
+  "input": {
+    "ingredient": "geospace:bedrock_ore_solvent_washed_kerbin_heavy"
+  },
+  "outputs": [
+    {
+      "id": "geospace:bedrock_ore_fragment_zinc",
+      "count": 6
+    },
+    "geospace:bedrock_ore_crumbs_kerbin_heavy"
+  ],
+  "order": 208
+}

@@ -1,0 +1,12 @@
+{
+  "type": "geontm:cracking",
+  "input": "geospace:chloroethane",
+  "left": {
+    "type": "geospace:polythylene",
+    "amount": 50
+  },
+  "right": {
+    "type": "geontm:chlorine",
+    "amount": 30
+  }
+}
