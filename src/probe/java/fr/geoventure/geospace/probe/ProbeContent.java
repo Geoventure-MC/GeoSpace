@@ -13,18 +13,18 @@ import net.minecraft.world.level.Level;
 /**
  * What the probe adds, each through the same extension points a real addon uses:
  * <ul>
- *   <li>a plain vanilla fluid, {@code ntmprobe:probe_gas}, registered with GeoCore only: GEONTM never hears of it, so
+ *   <li>a plain vanilla fluid, {@code geoprobe:probe_gas}, registered with GeoCore only: GEONTM never hears of it, so
  *       it is a foreign fluid that GEONTM's open fluid model must still carry;</li>
  *   <li>a "sealed room" answer to GEONTM's environment hooks, in its own phase ordered before NTM: Space's: a sealed
  *       position breathes at 1 atm even on the Mun, where NTM: Space says there is no air
- *       ({@code /ntmprobe seal <x y z>});</li>
+ *       ({@code /geoprobe seal <x y z>});</li>
  *   <li>a datapack (src/probe/resources) adding a chemical plant recipe that makes the foreign fluid and switching off
  *       GEONTM's {@code chem.cobble}.</li>
  * </ul>
  */
 public final class ProbeContent {
 
-    public static final String SEALED_PHASE = "ntmprobe:sealed";
+    public static final String SEALED_PHASE = "geoprobe:sealed";
 
     /** Sealed positions, by dimension id and packed position. */
     private static final Set<String> SEALED = ConcurrentHashMap.newKeySet();
@@ -32,7 +32,7 @@ public final class ProbeContent {
     private ProbeContent() {}
 
     public static void init() {
-        TokenFluids.register(ProbeEntry.MOD_ID, List.of(new TokenFluids.Spec("probe_gas", "fluid.ntmprobe.probe_gas",
+        TokenFluids.register(ProbeEntry.MOD_ID, List.of(new TokenFluids.Spec("probe_gas", "fluid.geoprobe.probe_gas",
                 "Probe Gas", "minecraft:block/water_still", 0xFFC0FFC0, 300, -1000, 1000, true)));
 
         fr.geoventure.geocore.command.CompatCommands.server(ProbeContent::register);

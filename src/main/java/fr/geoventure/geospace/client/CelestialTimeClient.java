@@ -4,13 +4,13 @@ package fr.geoventure.geospace.client;
 /*import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 *///?}
 //? if forge {
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+/*import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.common.MinecraftForge;
-//?}
-//? if neoforge {
-/*import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.common.NeoForge;
 *///?}
+//? if neoforge {
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.common.NeoForge;
+//?}
 import fr.geoventure.geospace.trait.CelestialTimeSync;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.world.Skies;
@@ -34,11 +34,11 @@ public final class CelestialTimeClient {
         /*ClientPlayConnectionEvents.DISCONNECT.register(
                 (connection, client) -> CelestialTimeSync.applyClient(1));
         *///?} elif neoforge {
-        /*NeoForge.EVENT_BUS.addListener(
+        NeoForge.EVENT_BUS.addListener(
                 (ClientPlayerNetworkEvent.LoggingOut event) -> CelestialTimeSync.applyClient(1));
-        *///?} elif forge {
-        MinecraftForge.EVENT_BUS.addListener(
+        //?} elif forge {
+        /*MinecraftForge.EVENT_BUS.addListener(
                 (ClientPlayerNetworkEvent.LoggingOut event) -> CelestialTimeSync.applyClient(1));
-        //?}
+        *///?}
     }
 }

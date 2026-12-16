@@ -23,6 +23,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
@@ -155,7 +156,7 @@ public class TileEntityXenonThruster extends TileEntityMachineBase implements Pr
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeBoolean(isOn);
         buf.writeLong(power);
@@ -164,7 +165,7 @@ public class TileEntityXenonThruster extends TileEntityMachineBase implements Pr
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         isOn = buf.readBoolean();
         power = buf.readLong();

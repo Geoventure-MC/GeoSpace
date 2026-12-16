@@ -18,6 +18,7 @@ import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
@@ -291,7 +292,7 @@ public class TileEntityDysonLauncher extends TileEntityMachineBase implements IE
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeInt(swarmId);
         buf.writeLong(power);
@@ -303,7 +304,7 @@ public class TileEntityDysonLauncher extends TileEntityMachineBase implements IE
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         swarmId = buf.readInt();
         power = buf.readLong();

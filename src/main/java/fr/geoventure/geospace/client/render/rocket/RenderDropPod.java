@@ -46,7 +46,7 @@ final class RenderDropPod implements RocketPronter.PartRenderer {
             }
 
             pose.translate(0.69291F, 2.8333F, 0);
-            pose.mulPose(Axis.ZP.rotationDegrees(doorRotation));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(doorRotation));
             pose.translate(-0.69291F, -2.8333F, 0);
             pronter.drawPart(pod.mesh(), "Door", pod.skin(), pose, sink, light);
         }
@@ -76,11 +76,11 @@ final class RenderDropPod implements RocketPronter.PartRenderer {
 
             for (int i = 0; i < 4; i++) {
                 pose.pushPose();
-                pose.mulPose(Axis.YP.rotationDegrees(i * 90 - 45));
+                fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(i * 90 - 45));
                 pose.translate(0.46194, 3.5, 0);
-                pose.mulPose(Axis.ZP.rotationDegrees(brakeRotation));
+                fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(brakeRotation));
                 pose.translate(-0.46194, -3.5, 0);
-                pose.mulPose(Axis.YP.rotationDegrees(45));
+                fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(45));
                 pronter.drawPart(pod.mesh(), "Airbrake0", pod.skin(), pose, sink, light);
                 pose.popPose();
             }

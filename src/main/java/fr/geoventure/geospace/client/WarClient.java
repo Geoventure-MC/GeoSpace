@@ -105,7 +105,7 @@ public final class WarClient {
             railguns.add(o);
         }
         json.add("railguns", railguns);
-        if (mc.screen instanceof GUIWarController screen) {
+        if (mc.gui.screen() instanceof GUIWarController screen) {
             com.google.gson.JsonArray history = new com.google.gson.JsonArray();
             for (String line : screen.history()) history.add(line);
             json.add("terminal", history);

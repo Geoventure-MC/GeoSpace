@@ -30,6 +30,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.LivingEntity;
@@ -324,7 +325,7 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
     // ---------------------------------------------------------------------------------------- sync and save
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         rocket.writeToByteBuffer(buf);
 
@@ -338,7 +339,7 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         rocket = RocketStruct.readFromByteBuffer(buf);
 

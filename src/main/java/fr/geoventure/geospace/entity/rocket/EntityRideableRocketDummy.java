@@ -72,7 +72,7 @@ public class EntityRideableRocketDummy extends CompatEntity implements fr.geoven
 
     @Override
     protected InteractionResult onInteract(Player player, InteractionHand hand) {
-        if (parent == null) return InteractionResult.PASS;
+        if (parent == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
         return parent.onInteractDummy(player, hand);
     }
 

@@ -51,9 +51,9 @@ public class RenderRocketCustom extends CompatEntityRenderer<EntityRideableRocke
     public void submit(RocketRenderState state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         if (state.rocket == null) return;
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw - 90.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(state.pitch));
-        pose.mulPose(Axis.YN.rotationDegrees(state.yaw - 90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(state.yaw - 90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(state.pitch));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YN.rotationDegrees(state.yaw - 90.0F));
 
         if (state.preview) {
             // 1.7 prontRocket(rocket, tex) in the screens: deployed, no stage animation, no part renderer

@@ -1,14 +1,14 @@
 package fr.geoventure.geospace.gametest;
 
 //? if neoforge {
-/*import fr.geoventure.geospace.NtmSpace;
+import fr.geoventure.geospace.NtmSpace;
 import fr.geoventure.geocore.gametest.GameTests;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
-/^* Declares the GameTest suite while mods construct and hands it to NeoForge. Found by annotation, so release jars hold no call to it. ^/
+/** Declares the GameTest suite while mods construct and hands it to NeoForge. Found by annotation, so release jars hold no call to it. */
 @EventBusSubscriber(modid = NtmSpace.MOD_ID)
 public final class GameTestSetup {
 
@@ -24,15 +24,15 @@ public final class GameTestSetup {
         GameTests.register(event, SpaceGameTests.TESTS);
     }
 }
-*///?} elif forge {
-import fr.geoventure.geospace.NtmSpace;
+//?} elif forge {
+/*import fr.geoventure.geospace.NtmSpace;
 import fr.geoventure.geocore.gametest.GameTests;
 import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
 
-/** Declares the GameTest suite while mods construct and hands it to Forge. Found by annotation, so release jars hold no call to it. */
+/^* Declares the GameTest suite while mods construct and hands it to Forge. Found by annotation, so release jars hold no call to it. ^/
 @Mod.EventBusSubscriber(modid = NtmSpace.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class GameTestSetup {
 
@@ -48,4 +48,4 @@ public final class GameTestSetup {
         GameTests.register(event, SpaceGameTests.TESTS);
     }
 }
-//?}
+*///?}

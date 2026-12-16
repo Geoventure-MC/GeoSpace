@@ -1,5 +1,7 @@
 package fr.geoventure.geospace.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geospace.block.flora.BlockRubberFarmland;
 import fr.geoventure.geospace.block.flora.BlockSpaceCrop;
 import fr.geoventure.geospace.block.flora.BlockSpaceLeaves;
@@ -409,8 +411,8 @@ public final class FloraGameTests {
                 for (int dy = 3; dy <= 5; dy++) level.setBlock(geyser.above(dy).relative(side), Blocks.GLASS.defaultBlockState(), 2);
             }
         }
-        net.minecraft.world.entity.Mob acidVictim = helper.spawn(EntityType.PIG, GameTests.relativePos(helper, chloric.above(3)));
-        net.minecraft.world.entity.Mob sparkVictim = helper.spawn(EntityType.PIG, GameTests.relativePos(helper, electric.above(3)));
+        net.minecraft.world.entity.Mob acidVictim = helper.spawn(EntityTypes.PIG, GameTests.relativePos(helper, chloric.above(3)));
+        net.minecraft.world.entity.Mob sparkVictim = helper.spawn(EntityTypes.PIG, GameTests.relativePos(helper, electric.above(3)));
         // put each pig in its well (the helper's spawn position is not the well's on every node), and keep it there
         for (net.minecraft.world.entity.Mob pig : java.util.List.of(acidVictim, sparkVictim)) pig.setNoAi(true);
         acidVictim.teleportTo(chloric.getX() + 0.5, chloric.getY() + 3, chloric.getZ() + 0.5);

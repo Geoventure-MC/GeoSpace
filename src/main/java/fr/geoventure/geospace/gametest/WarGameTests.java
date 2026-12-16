@@ -553,7 +553,7 @@ public final class WarGameTests {
         float full = spawned.getHealth();
         Compat.hurt(spawned, level, level.damageSources().generic(), 15F);
         if (spawned.getHealth() != full) errors.add("15 damage passed DNT's threshold of 20");
-        spawned.invulnerableTime = 0;
+        fr.geoventure.geocore.world.Compat.setHurtCooldown(spawned, 0);
         Compat.hurt(spawned, level, level.damageSources().generic(), 120F);
         float expected = full - (120F - 20F) * (1F - 0.9F);
         if (Math.abs(spawned.getHealth() - expected) > 0.01F) {

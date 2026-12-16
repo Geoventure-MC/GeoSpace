@@ -51,7 +51,7 @@ public final class DropPodContent {
 
     public static final RegistryObject<CombatDropPod> COMBAT_DROP = REG.<CombatDropPod>block("combat_drop", CombatDropPod::new,
                     p -> p.strength(5.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()
-                            .isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos) -> false))
+                            .isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos, viewBox) -> false))
             .transform(Presets.rendered(Variants.simple())).loot(Loot.stacks("geontm:ingot_steel", 16)).tag(BlockTag.PICKAXE);
     public static final RegistryObject<BlockItem> COMBAT_DROP_ITEM = REG.blockItem(COMBAT_DROP)
             .transform(Presets.sprite("geontm:blocks/block_steel")).tab(GeoNtmTab.MISSILES);

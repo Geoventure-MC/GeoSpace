@@ -18,6 +18,7 @@ import java.util.Random;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -180,7 +181,7 @@ public class TileEntityAirPump extends TileEntityLoadedBase implements IFluidSta
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeInt(onTicks);
         buf.writeInt(airFill);
@@ -196,7 +197,7 @@ public class TileEntityAirPump extends TileEntityLoadedBase implements IFluidSta
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         onTicks = buf.readInt();
         airFill = buf.readInt();

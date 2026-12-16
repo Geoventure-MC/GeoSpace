@@ -1,9 +1,9 @@
 """Writes the GEONTM value-map entries of NTM: Space's special items (registry/SpaceSpecialItems) from hbm-space's values.
 
-  data/geospace/value_maps/patches/hbm/item/watz_pellet.json  the nine Watz pellets hbm-space added to EnumWatzType, and
+  data/geospace/value_maps/patches/geontm/item/watz_pellet.json  the nine Watz pellets hbm-space added to EnumWatzType, and
                                                               GEONTM's twelve at hbm-space's doubled yield
-  data/geospace/value_maps/patches/hbm/item/rtg_pellet.json   pellet_rtg_berkelium / cf251 / cf252
-  data/geospace/value_maps/patches/hbm/item/hazards.json      HazardRegistry rows of these items
+  data/geospace/value_maps/patches/geontm/item/rtg_pellet.json   pellet_rtg_berkelium / cf251 / cf252
+  data/geospace/value_maps/patches/geontm/item/hazards.json      HazardRegistry rows of these items
 
 Each file is merged: entries this script owns are replaced, any other entry (written by another family) is kept, and
 "replace": false is set so GEONTM's own entries stay. Float arithmetic follows 1.7's Java float math (numpy float32). Run

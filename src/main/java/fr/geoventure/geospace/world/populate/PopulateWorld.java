@@ -105,7 +105,7 @@ public abstract class PopulateWorld {
 
     /** {@code getMaterial().isSolid()}: anything that is neither air nor a liquid nor a plant-like non-blocking block. */
     public static boolean solid(BlockState state) {
-        return !state.isAir() && !liquid(state) && state.blocksMotion();
+        return !state.isAir() && !liquid(state) && state.isSolid();
     }
 
     /** {@code Block.isNormalCube()}: an opaque full cube. */
@@ -120,15 +120,22 @@ public abstract class PopulateWorld {
     public int heightValue(int x, int z) {
         for (int y = 255; y >= 0; y--) {
             BlockState state = get(x, y, z);
-            if (!state.isAir() && (state.blocksMotion() || liquid(state))) return y + 1;
+            if (!state.isAir() && (state.isSolid() || liquid(state))) return y + 1;
         }
         return 0;
     }
 
     /** A registered block by id, or null (a block another workstream has not registered yet). */
     public static Block block(String id) {
-        return BuiltInRegistries.BLOCK.getOptional(fr.geoventure.geocore.Ids.parse(id)).orElse(null);
+        Block block = BuiltInRegistries.BLOCK.getOptional(fr.geoventure.geocore.Ids.parse(id)).orElse(null);
+        if (block == null && MISSING.add(id)) {
+            fr.geoventure.geospace.NtmSpace.LOG.warn("world generation asks for unregistered block {}", id);
+        }
+        return block;
     }
+
+    /** Ids already reported as unregistered, so each one is logged once. */
+    private static final java.util.Set<String> MISSING = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** A registered block's default state by id, or null. */
     public static BlockState state(String id) {

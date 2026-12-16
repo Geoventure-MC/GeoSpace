@@ -16,7 +16,7 @@ import fr.geoventure.geocore.render.CompatBER;
 import fr.geoventure.geocore.render.CompatRenderState;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -141,7 +141,7 @@ public final class RocketMachineRenderers {
         public void submit(RocketState state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
             pose.pushPose();
             pose.translate(0.5D, 0, 0.5D);
-            pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(state.yaw));
 
             drawPart(sink, pose, model, "Base", skin, state.lightCoords);
 

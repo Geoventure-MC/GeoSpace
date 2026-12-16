@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 
 /**
  * The probe's world-level extension points, the ones NTM: Space declares too: a mod dimension
- * ({@code Dimensions.dimension}, {@code data/ntmprobe/dimension/probe.json}) with its own time of day, a world type
+ * ({@code Dimensions.dimension}, {@code data/geoprobe/dimension/probe.json}) with its own time of day, a world type
  * ({@code WorldTypes.declare} + its world preset and parameter list), a furnace fuel ({@code Fuels.register} and the
  * NeoForge {@code furnace_fuels} data map), GeoCore's biome feature installer called a second time, and GEONTM's switches
  * (the vein miner's stone predicate widened again, NTM: Space's other switches left as NTM: Space set them).

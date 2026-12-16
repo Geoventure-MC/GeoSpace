@@ -40,7 +40,7 @@ public class SpaceOilDetector extends ItemOilDetector {
         }
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BLEEP.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         return InteractionResult.SUCCESS;
     }
 
@@ -69,7 +69,7 @@ public class SpaceOilDetector extends ItemOilDetector {
     /** hbm-space {@code searchDirect}: from {@code y + 15} down to 5 above the floor, the first deposit block. */
     public static DepositDataMaps.@Nullable Deposit searchDirect(Level level, int x, int y, int z) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        int floor = level.getMinBuildHeight() + 5;
+        int floor = level.getMinY() + 5;
         for (int i = y + 15; i > floor; i--) {
             DepositDataMaps.Deposit deposit = DepositDataMaps.deposit(level.getBlockState(pos.set(x, i, z)));
             if (deposit != null) return deposit;

@@ -1,5 +1,5 @@
 if (providers.gradleProperty("gemrender.run").orNull != "false") {
-    apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/gemrender-local.gradle.kts"))
+    apply(from = rootProject.file("../GeoCore/gradle/mod/gemrender-local.gradle.kts"))
     repositories {
         exclusiveContent {
             forRepository { maven("https://cursemaven.com") { name = "CurseMaven" } }

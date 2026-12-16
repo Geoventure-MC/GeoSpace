@@ -1,7 +1,7 @@
 package fr.geoventure.geospace.probe.platform.forge;
 
 //? if forge {
-import fr.geoventure.geospace.probe.ProbeEntry;
+/*import fr.geoventure.geospace.probe.ProbeEntry;
 import fr.geoventure.geospace.probe.ProbeGameTests;
 import fr.geoventure.geocore.gametest.GameTests;
 import fr.geoventure.geocore.platform.ModEntries;
@@ -19,4 +19,4 @@ public final class ProbeForge {
                 GameTests.register(event, ProbeGameTests.TESTS));
     }
 }
-//?}
+*///?}

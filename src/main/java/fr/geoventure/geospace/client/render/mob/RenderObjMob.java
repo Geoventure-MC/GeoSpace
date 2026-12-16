@@ -14,7 +14,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 
@@ -39,7 +39,7 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
     }
 
     /** The skin of this frame (1.7 {@code getEntityTexture}). */
-    protected abstract ResourceLocation skin(T entity);
+    protected abstract Identifier skin(T entity);
 
     /** Anything else the model reads, beyond what the living state carries. */
     protected void extractMore(T entity, State state, float partialTicks) {}
@@ -54,7 +54,7 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
     }
 
     @Override
-    protected ResourceLocation texture(State state) {
+    protected Identifier texture(State state) {
         return state.skin;
     }
 
@@ -79,11 +79,11 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
     /** {@link #livingFrame} with the renderer's own scale ({@code preRenderCallback}, vanilla's {@code scale}) applied after the flip. */
     public static void livingFrame(CompatLivingRenderState state, PoseStack poseStack, float flipDegrees, float modelScale) {
         poseStack.scale(state.scale, state.scale, state.scale);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F - state.bodyRot));
+        fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(180F - state.bodyRot));
         if (state.deathTime > 0F) {
             float f = Mth.sqrt((state.deathTime - 1F) / 20F * 1.6F);
             if (f > 1F) f = 1F;
-            poseStack.mulPose(Axis.ZP.rotationDegrees(f * flipDegrees));
+            fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.ZP.rotationDegrees(f * flipDegrees));
         }
         poseStack.scale(-1F, -1F, 1F);
         poseStack.scale(modelScale, modelScale, modelScale);
@@ -92,26 +92,26 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
 
     /** 1.7 {@code GL11.glRotated(angle, x, y, z)} about a principal axis, in degrees. */
     protected static void rotX(PoseStack poseStack, double degrees) {
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) degrees));
+        fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.XP.rotationDegrees((float) degrees));
     }
 
     protected static void rotY(PoseStack poseStack, double degrees) {
-        poseStack.mulPose(Axis.YP.rotationDegrees((float) degrees));
+        fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees((float) degrees));
     }
 
     protected static void rotZ(PoseStack poseStack, double degrees) {
-        poseStack.mulPose(Axis.ZP.rotationDegrees((float) degrees));
+        fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.ZP.rotationDegrees((float) degrees));
     }
 
     /** Draws named OBJ parts at the pose stack's current pose. */
     public static final class Parts {
         private final SubmitSink sink;
         private final PoseStack poseStack;
-        private final ResourceLocation texture;
+        private final Identifier texture;
         private final int light;
         private final int overlay;
 
-        Parts(SubmitSink sink, PoseStack poseStack, ResourceLocation texture, int light, int overlay) {
+        Parts(SubmitSink sink, PoseStack poseStack, Identifier texture, int light, int overlay) {
             this.sink = sink;
             this.poseStack = poseStack;
             this.texture = texture;
@@ -125,7 +125,7 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
         }
 
         /** One part with another sheet (1.7 rebound the texture between parts). */
-        public void part(WavefrontObj model, String name, ResourceLocation texture) {
+        public void part(WavefrontObj model, String name, Identifier texture) {
             int light = this.light;
             int overlay = this.overlay;
             this.sink.submitCustomGeometry(this.poseStack, CompatRenderTypes.entityCutoutNoCull(texture),
@@ -134,7 +134,7 @@ public abstract class RenderObjMob<T extends Mob> extends CompatMobRenderer<T, R
     }
 
     public static final class State extends CompatLivingRenderState {
-        public ResourceLocation skin;
+        public Identifier skin;
         /** The squid's interpolated tentacle angle (radians) and body pitch (degrees). */
         public float tentacleAngle;
         public float squidPitch;

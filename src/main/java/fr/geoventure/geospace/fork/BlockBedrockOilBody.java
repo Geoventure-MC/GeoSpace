@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
  * oil bubble Tekto's {@code MapGenBedrockOil} places with Tekto's metadata, whose fracking deposit is Tekto crude and
  * hydrogen-rich gas ({@code getPrimaryFluid}/{@code getSecondaryFluid}). Kerbin's form stays GEONTM's
  * {@code geontm:ore_bedrock_oil}; this block carries the other bodies in a {@code body} state (as the per-body ores do) and
- * looks like GEONTM's. Unbreakable, drops nothing; its deposit is {@code data/geospace/value_maps/patches/hbm/block/fluid_deposit_states.json}.
+ * looks like GEONTM's. Unbreakable, drops nothing; its deposit is {@code data/geospace/value_maps/patches/geontm/block/fluid_deposit_states.json}.
  */
 public class BlockBedrockOilBody extends CompatBlock {
 

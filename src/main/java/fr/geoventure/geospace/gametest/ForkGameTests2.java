@@ -1,5 +1,7 @@
 package fr.geoventure.geospace.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.entity.effect.EntityNukeTorex;
 import fr.geoventure.geontm.entity.logic.EntityBalefire;
 import fr.geoventure.geontm.explosion.ExplosionBalefire;
@@ -152,7 +154,7 @@ public final class ForkGameTests2 {
     }
 
     private static LivingEntity spawnPig(GameTestHelper helper, BlockPos rel) {
-        var pig = helper.spawn(EntityType.PIG, rel);
+        var pig = helper.spawn(EntityTypes.PIG, rel);
         pig.setNoAi(true);
         return pig;
     }
@@ -454,7 +456,7 @@ public final class ForkGameTests2 {
      */
     private static void slippery(GameTestHelper helper) {
         List<String> errors = new ArrayList<>();
-        var pig = helper.spawn(net.minecraft.world.entity.EntityType.PIG, new BlockPos(2, 2, 2));
+        var pig = helper.spawn(net.minecraft.world.entity.EntityTypes.PIG, new BlockPos(2, 2, 2));
         pig.setNoAi(true);
         pig.zza = 0F;
         pig.xxa = 0F;

@@ -1,5 +1,7 @@
 package fr.geoventure.geospace.fork;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.entity.mob.EntityQuackos;
 import fr.geoventure.geontm.entity.projectile.EntityChemical;
 import fr.geoventure.geontm.items.armor.ArmorDNT;
@@ -136,7 +138,7 @@ public final class ForkBaseChanges {
                 || new net.minecraft.world.item.ItemStack(state.getBlock()).is(stones)
                 || new net.minecraft.world.item.ItemStack(state.getBlock()).is(cobblestones)));
         // hbm-space ContaminationUtil.isRadImmune: the class list is gone; of its entries only the ocelot lost immunity
-        ContaminationUtil.RAD_IMMUNE.register(entity -> entity.getType() == EntityType.OCELOT || entity.getType() == EntityType.CAT
+        ContaminationUtil.RAD_IMMUNE.register(entity -> entity.getType() == EntityTypes.OCELOT || entity.getType() == EntityTypes.CAT
                 ? Verdict.DENY : Verdict.PASS);
         bobbleCredits();
     }

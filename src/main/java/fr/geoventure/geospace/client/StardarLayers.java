@@ -57,7 +57,7 @@ public final class StardarLayers {
     public static void init() {
         HarnessQueryRegistry.register("geospace_stardar", (mc, params) -> {
             var json = draws();
-            json.addProperty("heightmap", mc.screen instanceof GUIMachineStardar gui && gui.hasHeightmap());
+            json.addProperty("heightmap", mc.gui.screen() instanceof GUIMachineStardar gui && gui.hasHeightmap());
             return json;
         });
     }
@@ -149,7 +149,7 @@ public final class StardarLayers {
                 if (rotateBody) {
                     canvas.pose().pushPose();
                     canvas.pose().translate(x, y, 0F);
-                    canvas.pose().mulPose(Axis.ZP.rotationDegrees(rotationAngle));
+                    fr.geoventure.geocore.render.Poses.rotate(canvas.pose(), Axis.ZP.rotationDegrees(rotationAngle));
                     canvas.texturedQuads(IMPACT, Sky.Blend.ADDITIVE, 1F, 1F, 1F, lavaAlpha, StardarMath.texturedQuad(0F, 0F, size, 0F));
                     canvas.pose().popPose();
                 } else {
@@ -169,7 +169,7 @@ public final class StardarLayers {
         if (rotateBody) {
             canvas.pose().pushPose();
             canvas.pose().translate(x, y, 0F);
-            canvas.pose().mulPose(Axis.ZP.rotationDegrees(rotationAngle));
+            fr.geoventure.geocore.render.Poses.rotate(canvas.pose(), Axis.ZP.rotationDegrees(rotationAngle));
             canvas.shaderQuads(shader, blend, params, textures, StardarMath.texturedQuad(0F, 0F, size, 0F));
             canvas.pose().popPose();
         } else {

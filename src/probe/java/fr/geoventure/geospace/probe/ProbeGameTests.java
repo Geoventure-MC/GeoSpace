@@ -4,7 +4,7 @@ import fr.geoventure.geocore.gametest.GameTests;
 import java.util.ServiceLoader;
 import net.minecraft.gametest.framework.GameTestHelper;
 
-/** The probe's GameTests (the ntmprobe:* namespace). */
+/** The probe's GameTests (the geoprobe:* namespace). */
 public final class ProbeGameTests {
 
     public static final GameTests.Suite TESTS = GameTests.suite(ProbeEntry.MOD_ID);
@@ -38,8 +38,8 @@ public final class ProbeGameTests {
 
     private static void foreignFluid(GameTestHelper helper) {
         fr.geoventure.geontm.inventory.fluid.FluidType gas = probeGas();
-        if (gas == fr.geoventure.geontm.inventory.fluid.Fluids.NONE || !gas.isForeign() || !gas.getRegistryName().equals("ntmprobe:probe_gas")
-                || fr.geoventure.geontm.inventory.fluid.Fluids.byRegistryName("ntmprobe:probe_gas") != gas
+        if (gas == fr.geoventure.geontm.inventory.fluid.Fluids.NONE || !gas.isForeign() || !gas.getRegistryName().equals("geoprobe:probe_gas")
+                || fr.geoventure.geontm.inventory.fluid.Fluids.byRegistryName("geoprobe:probe_gas") != gas
                 || fr.geoventure.geontm.inventory.fluid.Fluids.byNetworkId(fr.geoventure.geontm.inventory.fluid.Fluids.networkId(gas)) != gas) {
             fail(helper, "the probe's fluid is not an GEONTM fluid by its vanilla id: " + gas);
             return;

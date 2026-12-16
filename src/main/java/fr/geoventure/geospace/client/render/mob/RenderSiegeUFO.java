@@ -10,7 +10,7 @@ import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Quaternionf;
 
@@ -36,8 +36,8 @@ public class RenderSiegeUFO extends CompatEntityRenderer<EntitySiegeUFO, RenderS
         state.spin = (entity.tickCount + partialTicks) * 5 % 360D;
         state.alive = entity.isAlive();
         state.tilt = entity.deathTime + partialTicks;
-        state.hurt = entity.invulnerableTime - partialTicks;
-        state.hurtActive = entity.invulnerableTime > 0;
+        state.hurt = fr.geoventure.geocore.world.Compat.hurtCooldown(entity) - partialTicks;
+        state.hurtActive = fr.geoventure.geocore.world.Compat.hurtCooldown(entity) > 0;
         state.skin = SpaceMobModels.texture("ufo_siege_" + entity.getTier().name);
     }
 
@@ -46,13 +46,13 @@ public class RenderSiegeUFO extends CompatEntityRenderer<EntitySiegeUFO, RenderS
         int light = state.lightCoords;
         ps.pushPose();
         ps.translate(0D, 0.25D, 0D);
-        ps.mulPose(Axis.YP.rotationDegrees((float) state.spin));
+        fr.geoventure.geocore.render.Poses.rotate(ps, Axis.YP.rotationDegrees((float) state.spin));
 
         if (!state.alive) {
             // 1.7 glRotatef(tilt * 5, 1, 0, 1): GL normalises the axis
-            ps.mulPose(new Quaternionf().rotateAxis(state.tilt * 5 * Mth.DEG_TO_RAD, 0.70710677F, 0F, 0.70710677F));
+            fr.geoventure.geocore.render.Poses.rotate(ps, new Quaternionf().rotateAxis(state.tilt * 5 * Mth.DEG_TO_RAD, 0.70710677F, 0F, 0.70710677F));
         } else if (state.hurtActive) {
-            ps.mulPose(Axis.XP.rotationDegrees((float) (Math.sin(System.currentTimeMillis() * 0.01D) * state.hurt)));
+            fr.geoventure.geocore.render.Poses.rotate(ps, Axis.XP.rotationDegrees((float) (Math.sin(System.currentTimeMillis() * 0.01D) * state.hurt)));
         }
 
         sink.submitCustomGeometry(ps, CompatRenderTypes.entityCutoutNoCull(state.skin),
@@ -66,6 +66,6 @@ public class RenderSiegeUFO extends CompatEntityRenderer<EntitySiegeUFO, RenderS
         float tilt;
         float hurt;
         boolean hurtActive;
-        ResourceLocation skin;
+        Identifier skin;
     }
 }

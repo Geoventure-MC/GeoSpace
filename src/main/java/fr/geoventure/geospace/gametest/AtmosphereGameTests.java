@@ -1,5 +1,7 @@
 package fr.geoventure.geospace.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geospace.tileentity.atmosphere.TileEntityAirScrubber;
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -278,7 +280,7 @@ public final class AtmosphereGameTests {
     }
 
     private static Item item(String id) {
-        return BuiltInRegistries.ITEM.get(Ids.parse(id));
+        return BuiltInRegistries.ITEM.getValue(Ids.parse(id));
     }
 
     /** A hollow 5 x 5 x 5 stone box around {@code centre}: 27 air blocks inside. */
@@ -408,7 +410,7 @@ public final class AtmosphereGameTests {
     }
 
     private static void suffocation(GameTestHelper helper) {
-        LivingEntity pig = helper.spawn(EntityType.PIG, new BlockPos(1, 2, 1));
+        LivingEntity pig = helper.spawn(EntityTypes.PIG, new BlockPos(1, 2, 1));
         float health = pig.getHealth();
         Breathing.setOxy(pig, 100);
         for (int i = 0; i < 50; i++) Breathing.handleOxy(pig, null);

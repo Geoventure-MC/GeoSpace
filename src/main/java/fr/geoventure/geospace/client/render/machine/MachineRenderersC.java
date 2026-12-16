@@ -26,7 +26,7 @@ import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
 import java.util.Set;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -112,7 +112,7 @@ public final class MachineRenderersC {
             if (state.lava > 0.01F) {
                 poseStack.pushPose();
                 poseStack.translate(0.5F, 0F, 0.5F);
-                poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+                fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(state.yaw));
                 poseStack.translate(0F, -3F, 0F);
                 float height = state.lava;
                 int light = state.lightCoords;

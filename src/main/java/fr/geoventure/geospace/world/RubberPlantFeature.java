@@ -9,12 +9,12 @@ import fr.geoventure.geospace.registry.LaytheTektoBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 /** Tekto's explicit rubber decoration, including the forest's extra bush and cactus rolls. */
-public final class RubberPlantFeature extends Feature<RubberPlantFeature.Config> {
+public final class RubberPlantFeature extends LegacyFeature<RubberPlantFeature.Config> {
     public record Config(boolean forest) implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.BOOL.fieldOf("forest").forGetter(Config::forest)).apply(i, Config::new));

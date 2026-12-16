@@ -12,8 +12,8 @@ import fr.geoventure.geocore.viewer.Drawable;
 import fr.geoventure.geocore.viewer.Role;
 import fr.geoventure.geocore.viewer.SlotLayout;
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 
@@ -28,7 +28,7 @@ public final class DairyCategory extends GeoNtmRecipeCategory<DairyCategory.Reci
                 new ItemStack(SpaceMachines.MACHINE_MILK_REFORMER.get()), "gui_nei.png");
     }
 
-    public ResourceLocation id() {
+    public Identifier id() {
         return Ids.parse(type().id());
     }
 
@@ -53,11 +53,11 @@ public final class DairyCategory extends GeoNtmRecipeCategory<DairyCategory.Reci
     }
 
     @Override
-    public void draw(Recipe recipe, GuiGraphics graphics, double mouseX, double mouseY) {
+    public void draw(Recipe recipe, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
         super.draw(recipe, graphics, mouseX, mouseY);
         machinePill.draw(graphics, 74, 14);
     }
 
-    public record Recipe(ResourceLocation id, Fluid input, int inputAmount, List<Fluid> outputs, int[] outputAmounts) {}
+    public record Recipe(Identifier id, Fluid input, int inputAmount, List<Fluid> outputs, int[] outputAmounts) {}
 }
 //?}

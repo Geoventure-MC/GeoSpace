@@ -4,12 +4,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import fr.geoventure.geontm.world.feature.compat.FeaturePlaceContext;
+import fr.geoventure.geontm.world.feature.compat.LegacyFeature;
+import fr.geoventure.geontm.world.feature.compat.FeatureConfiguration;
 
 /** The authored Tekto ellipsoid tree, configured as data and shared with the unchanged legacy decorator. */
-public final class TektoTreeFeature extends Feature<TektoTreeFeature.Shape> {
+public final class TektoTreeFeature extends LegacyFeature<TektoTreeFeature.Shape> {
     public record Shape(int offset, int smallest, int tallest, int xz, int y, boolean vines, BlockState log,
                         BlockState leaves) implements FeatureConfiguration {
         public static final Codec<Shape> CODEC = RecordCodecBuilder.create(i -> i.group(

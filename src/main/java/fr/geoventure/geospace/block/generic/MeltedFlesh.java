@@ -45,7 +45,7 @@ public final class MeltedFlesh extends CompatBlock {
         var below = level.getBlockState(floor);
         if (below.is(Blocks.ICE) || below.is(Blocks.PACKED_ICE)) return false;
         if (below.is(BlockTags.LEAVES)) return true;
-        return Compat.isSolidRender(below, level, floor) && below.blocksMotion();
+        return Compat.isSolidRender(below, level, floor) && below.isSolid();
     }
 
     @Override

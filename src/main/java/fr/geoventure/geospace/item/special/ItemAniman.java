@@ -37,7 +37,7 @@ public class ItemAniman extends CompatItem {
     @Override
     protected InteractionResult compatUse(Level level, Player player, InteractionHand hand) {
         if (fr.geoventure.geontm.config.VersatileConfig.hasPotionSickness(player)) {
-            return InteractionResult.PASS;
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         return compatVanillaUse(level, player, hand);
     }

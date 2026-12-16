@@ -4,7 +4,7 @@ import fr.geoventure.geontm.client.model.WavefrontObj;
 import com.mojang.blaze3d.vertex.PoseStack;
 import fr.geoventure.geospace.entity.mob.EntityWarBehemoth;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * hbm-space {@code RenderBehemoth} + {@code ModelBehemoth}: the war machine at 1.2x, its hull pitched by the entity's
@@ -22,7 +22,7 @@ public class RenderBehemoth extends RenderObjMob<EntityWarBehemoth> {
     }
 
     @Override
-    protected ResourceLocation skin(EntityWarBehemoth entity) {
+    protected Identifier skin(EntityWarBehemoth entity) {
         return SpaceMobModels.BEHEMOTH_BODY;
     }
 

@@ -98,7 +98,7 @@ public final class Decompressions {
             vec = vec.normalize();
             double speed = succ ? 0.1D : -0.1D;
             entity.setDeltaMovement(entity.getDeltaMovement().add(vec.x * speed, vec.y * speed, vec.z * speed));
-            if (entity instanceof LivingEntity) entity.hurtMarked = true;
+            if (entity instanceof LivingEntity) entity.syncVelocity = true;
         }
     }
 }

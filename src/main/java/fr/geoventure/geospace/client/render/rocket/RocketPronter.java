@@ -14,9 +14,9 @@ import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.Vertexes;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -32,10 +32,10 @@ import org.jspecify.annotations.Nullable;
 public final class RocketPronter {
 
     /** 1.7 {@code ResourceManager.universal}: the shroud's texture. */
-    private static final ResourceLocation UNIVERSAL = Ids.of("geontm", "textures/models/thegadget3_.png");
+    private static final Identifier UNIVERSAL = Ids.of("geontm", "textures/models/thegadget3_.png");
 
-    private final Map<ResourceLocation, WavefrontObj> meshes = new HashMap<>();
-    private final Map<ResourceLocation, RenderType> skins = new HashMap<>();
+    private final Map<Identifier, WavefrontObj> meshes = new HashMap<>();
+    private final Map<Identifier, RenderType> skins = new HashMap<>();
 
     /** A capsule with its own renderer (1.7 {@code RenderRocketPart}). */
     public interface PartRenderer {
@@ -48,12 +48,12 @@ public final class RocketPronter {
         RENDERERS.put("RenderDropPod", new RenderDropPod());
     }
 
-    public WavefrontObj mesh(ResourceLocation id) {
+    public WavefrontObj mesh(Identifier id) {
         return meshes.computeIfAbsent(id,
                 mesh -> WavefrontObj.load(mesh, ItemCustomMissilePart.useVertexNormals(mesh)));
     }
 
-    private RenderType skin(ResourceLocation id) {
+    private RenderType skin(Identifier id) {
         return skins.computeIfAbsent(id, CompatRenderTypes::entityCutoutCull);
     }
 
@@ -83,12 +83,12 @@ public final class RocketPronter {
                 if (decoupleTimer > 0) {
                     float decoupleLerp = decoupleTimer + interp;
                     pose.translate(0, -decoupleLerp, 0);
-                    pose.mulPose(Axis.XP.rotationDegrees(decoupleLerp));
+                    fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(decoupleLerp));
                 }
 
                 if (c > 0) {
                     float spin = (float) c / (float) (cluster - 1);
-                    pose.mulPose(Axis.YP.rotationDegrees(360.0F * spin));
+                    fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(360.0F * spin));
 
                     if (stage.fuselage != null) {
                         pose.translate(stage.fuselage.bottomRadius(), 0, 0);
@@ -103,7 +103,7 @@ public final class RocketPronter {
                             float shroudLerp = shroudTimer + interp;
                             pose.pushPose();
                             pose.translate(0, -shroudLerp, 0);
-                            pose.mulPose(Axis.XP.rotationDegrees(shroudLerp * 0.5F));
+                            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(shroudLerp * 0.5F));
                         }
 
                         drawClipped(stage.fuselage.getShroud(), UNIVERSAL, (float) stage.thruster.height(), pose, sink, light);
@@ -157,18 +157,18 @@ public final class RocketPronter {
         pose.popPose();
     }
 
-    public void draw(ResourceLocation meshId, ResourceLocation skinId, PoseStack pose, SubmitSink sink, int light) {
+    public void draw(Identifier meshId, Identifier skinId, PoseStack pose, SubmitSink sink, int light) {
         WavefrontObj mesh = mesh(meshId);
         sink.submitCustomGeometry(pose, skin(skinId), (p, buffer) -> mesh.renderAll(p, buffer, light, OverlayTexture.NO_OVERLAY));
     }
 
-    public void drawPart(ResourceLocation meshId, String part, ResourceLocation skinId, PoseStack pose, SubmitSink sink, int light) {
+    public void drawPart(Identifier meshId, String part, Identifier skinId, PoseStack pose, SubmitSink sink, int light) {
         WavefrontObj mesh = mesh(meshId);
         sink.submitCustomGeometry(pose, skin(skinId), (p, buffer) -> mesh.renderPart(part, p, buffer, light, OverlayTexture.NO_OVERLAY));
     }
 
     /** The whole mesh, cut to {@code y <= maxY} (1.7's clip plane {@code (0, -1, 0, maxY)}). */
-    private void drawClipped(ResourceLocation meshId, ResourceLocation skinId, float maxY, PoseStack pose, SubmitSink sink, int light) {
+    private void drawClipped(Identifier meshId, Identifier skinId, float maxY, PoseStack pose, SubmitSink sink, int light) {
         float[] vertices = mesh(meshId).all().vertices();
         sink.submitCustomGeometry(pose, skin(skinId), (p, buffer) -> clip(vertices, maxY, p, buffer, light));
     }

@@ -14,6 +14,7 @@ import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -102,14 +103,14 @@ public class TileEntityAlgaeFilm extends TileEntityMachineBase implements IFluid
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeBoolean(canOperate);
         for (FluidTankNTM tank : tanks) tank.serialize(buf);
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         canOperate = buf.readBoolean();
         for (FluidTankNTM tank : tanks) tank.deserialize(buf);

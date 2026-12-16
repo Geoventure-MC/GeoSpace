@@ -36,7 +36,7 @@ legacyForge {
     version = prop("deps.forge")
     runs {
         configureEach {
-            systemProperty("forge.enabledGameTestNamespaces", if (importedTests == null) "$modId,ntmprobe" else modId)
+            systemProperty("forge.enabledGameTestNamespaces", if (importedTests == null) "$modId,geoprobe" else modId)
             ideName = "NTM: Space Forge ${name.replaceFirstChar { it.uppercase() }} ($mcVersion)"
             sourceSet = devRunSource
         }
@@ -53,8 +53,8 @@ legacyForge {
             type = "gameTestServer"
             jvmArgument("-Dgeocore.gametest.datapackDimensions=true")
             gameDirectory = file("runs/gametest")
-            jvmArgument("-Dntmprobe.doubleSubstitution=${providers.gradleProperty("probe.doubleSubstitution").orElse("false").get()}")
-            jvmArgument("-Dgeocore.gametest.filter=${providers.gradleProperty("gametest.filter").orElse("(ntmspace|ntmprobe):.*").get()}")
+            jvmArgument("-Dgeoprobe.doubleSubstitution=${providers.gradleProperty("probe.doubleSubstitution").orElse("false").get()}")
+            jvmArgument("-Dgeocore.gametest.filter=${providers.gradleProperty("gametest.filter").orElse("(geospace|geoprobe):.*").get()}")
         }
     }
     mods {
@@ -62,7 +62,7 @@ legacyForge {
             sourceSet(sourceSets["main"])
             if (importedTests != null) sourceSet(importedTests)
         }
-        if (importedTests == null) register("ntmprobe") { sourceSet(probe) }
+        if (importedTests == null) register("geoprobe") { sourceSet(probe) }
     }
 }
 
@@ -150,28 +150,28 @@ extra["mc_version"] = mcVersion
 extra["java_version"] = javaVersion.toString()
 // Forge 1.20.1's convention tag namespace is `forge:`; see GeoNTM's Forge buildscript.
 extra["convention_namespace"] = "forge"
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/run-toolchain.gradle.kts"))
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/harness-spec.gradle.kts"))
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/legacy-recipes.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/run-toolchain.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/harness-spec.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/legacy-recipes.gradle.kts"))
 extra["loader"] = "forge"
 // Orders the mod before KubeJS (optional dependency) so its script groups and bindings reach the startup scripts.
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/kubejs-order.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/kubejs-order.gradle.kts"))
 // Neutral "geocore:conditions" in data JSON, rewritten to this loader's spelling; see the script.
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/recipe-conditions.gradle.kts"))
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/legacy-biomes.gradle.kts"))
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/legacy-dimensions.gradle.kts"))
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/legacy-assets.gradle.kts"))
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/dejson.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/recipe-conditions.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/legacy-biomes.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/legacy-dimensions.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/legacy-assets.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/dejson.gradle.kts"))
 // NTM: Space's machine recipe rows, generated from src/recipes on 26.1 NeoForge; see the script.
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/generated-data.gradle.kts"))
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/mixin-validation.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/generated-data.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/mixin-validation.gradle.kts"))
 
 // Credits and links in the loader metadata, from the mod.* properties.
 // The uploaded jar: no GameTests (see the script).
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/release-jar.gradle.kts"))
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/mod-metadata.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/release-jar.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/mod-metadata.gradle.kts"))
 // Modrinth + CurseForge upload of this node's jar; run every node with the root `publishAllMods`.
-apply(from = rootProject.file("../_wt-geocore-amont108/gradle/mod/publish.gradle.kts"))
+apply(from = rootProject.file("../GeoCore/gradle/mod/publish.gradle.kts"))
 
 // KubeJS (the optional `kubejs` peer, see deps.kubejs): served entirely by GeoCore's fr.geoventure.geocore.kubejs adapter,
 // so this addon has no KubeJS code and inherits GEONTM's and its own recipe tables, bindings and events. Never compiled

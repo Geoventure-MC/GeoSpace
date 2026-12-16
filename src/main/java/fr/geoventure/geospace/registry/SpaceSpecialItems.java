@@ -69,7 +69,7 @@ import net.minecraft.world.item.Rarity;
  *       {@code CF_SLOPE} depletion functions; and the nine Watz pellets hbm-space added to {@code EnumWatzType}.</li>
  * </ul>
  *
- * Reactor and hazard values are GEONTM value-map entries ({@code data/geospace/value_maps/patches/hbm/item/{rtg_pellet,watz_pellet,hazards}.json},
+ * Reactor and hazard values are GEONTM value-map entries ({@code data/geospace/value_maps/patches/geontm/item/{rtg_pellet,watz_pellet,hazards}.json},
  * written by {@code tools/gen_special_item_data.py}); the RBMK rods also carry them in code like GEONTM's own.
  *
  * <p>Not registered: {@code rbmk_pellet_lecf/mecf/hecf}. hbm-space constructs them but never calls

@@ -1,5 +1,7 @@
 package fr.geoventure.geospace.gametest;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.ModNuclearMiscBlocks;
 import fr.geoventure.geontm.blocks.machine.DemonLamp;
 import fr.geoventure.geontm.capability.GeoNtmLivingProps;
@@ -118,13 +120,13 @@ public final class NeutronGameTests {
             if (GeoNtmLivingProps.getData(player).getNeutrons() != 0D) {
                 errors.add("living activation stored while off");
             }
-            if (mentions(tooltip(source, player), "trait.ntmspace.neutron")) errors.add("neutron tooltip shown while off");
+            if (mentions(tooltip(source, player), "trait.geospace.neutron")) errors.add("neutron tooltip shown while off");
             if (mentions(tooltip(stone, player), "trait.radioactive")) errors.add("plain stone shows radiation");
 
             // hbm-space printed "Player radioactivity: 0.0 RAD/s" with the system off too
             List<Component> geiger = new ArrayList<>();
             for (var listener : ContaminationUtil.GEIGER_LINES) listener.lines(player, geiger::add);
-            if (!mentions(geiger, "geiger.ntmspace.playerAct") || !mentions(geiger, "0.0 RAD/s")) {
+            if (!mentions(geiger, "geiger.geospace.playerAct") || !mentions(geiger, "0.0 RAD/s")) {
                 errors.add("geiger line " + geiger);
             }
         } finally {
@@ -175,7 +177,7 @@ public final class NeutronGameTests {
 
             // tooltip: [Neutron Radiation] / 11.25RAD/s^2
             List<Component> lines = tooltip(new ItemStack(item("geontm:billet_po210be")), player);
-            if (!mentions(lines, "trait.ntmspace.neutron") || !mentions(lines, "11.25RAD/s^2")) errors.add("neutron tooltip " + lines);
+            if (!mentions(lines, "trait.geospace.neutron") || !mentions(lines, "11.25RAD/s^2")) errors.add("neutron tooltip " + lines);
 
             // Activation uses one ordinary per-item gamma entry, including the stack count.
             float a = NeutronActivation.stackActivation(stone);
@@ -216,7 +218,7 @@ public final class NeutronGameTests {
             SpaceConfig.disableNeutron = false;
             helper.setBlock(rel, ModNuclearMiscBlocks.REACTOR_RESEARCH.get().defaultBlockState());
             TileEntityReactorResearch reactor = (TileEntityReactorResearch) level.getBlockEntity(abs);
-            var pig = helper.spawn(EntityType.PIG, new BlockPos(6, 1, 2));
+            var pig = helper.spawn(EntityTypes.PIG, new BlockPos(6, 1, 2));
             pig.setNoAi(true);
             reactor.rodLevel = 1.0;
             reactor.targetLevel = 1.0;

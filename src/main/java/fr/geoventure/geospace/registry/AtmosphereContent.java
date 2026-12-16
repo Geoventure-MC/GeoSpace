@@ -75,7 +75,7 @@ public final class AtmosphereContent {
             BlockBehaviour.Properties properties) {
         return properties.mapColor(MapColor.SNOW).strength(0.1F, 0.3F)
                 .sound(SoundType.GRAVEL).noOcclusion().replaceable().randomTicks()
-                .pushReaction(PushReaction.DESTROY);
+                .pushReaction(PushReaction.POPPED);
     }
 
     private static Preset fleshModel(String texture) {

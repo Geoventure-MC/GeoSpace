@@ -45,7 +45,7 @@ public final class TransporterBlocks {
     public static final RegistryObject<BlockTransporterRocket> TRANSPORTER_ROCKET = REG.<BlockTransporterRocket>block("transporter_rocket",
                     BlockTransporterRocket::new,
                     p -> p.strength(1.0F).sound(SoundType.METAL).noOcclusion()
-                            .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false))
+                            .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false))
             .transform(FOLDED).loot(Loot.self()).tag(BlockTag.PICKAXE);
     public static final RegistryObject<BlockItem> TRANSPORTER_ROCKET_ITEM = REG.blockItem(TRANSPORTER_ROCKET).tab(GeoNtmTab.MACHINES);
 

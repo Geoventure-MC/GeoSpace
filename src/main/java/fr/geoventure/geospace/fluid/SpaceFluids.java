@@ -17,12 +17,12 @@ import java.util.List;
  * the table) and 1.7's NFPA diamond ({@code p, f, r, EnumSymbol}: the {@code hazard} field) are the authored files
  * {@code data/geospace/fluid_property/<key>.json}, extracted mechanically from hbm-space's {@code Fluids.java} and checked
  * by the GameTests {@code geospace:space_fluid_properties} and {@code geospace:space_fluid_hazards}.
- * Containers (canister, gas tank colours) are the stacked data map {@code data/geospace/value_maps/patches/hbm/fluid/fluid_containers.json}.
+ * Containers (canister, gas tank colours) are the stacked data map {@code data/geospace/value_maps/patches/geontm/fluid/fluid_containers.json}.
  *
  * <p>hbm-space's changes to GEONTM's own fluids (rocket traits on kerosene, hydrogen, xenon, waste gas, the plasmas and
  * reformed kerosene; PWR heating steps for hydrogen, Watz mud and liquid waste; a boiler efficiency for coolant;
  * nitric acid without its pollution) are GEONTM {@code fluid_property_patch} files,
- * {@code data/geospace/fluid_property_patch/hbm/<fluid>.json}: they apply only while this mod is installed, on top of
+ * {@code data/geospace/fluid_property_patch/geontm/<fluid>.json}: they apply only while this mod is installed, on top of
  * GEONTM's own files (GameTest {@code geospace:space_fluid_patches}).
  */
 public final class SpaceFluids {
@@ -175,7 +175,7 @@ public final class SpaceFluids {
         // .addTraits(new FT_Combustible(HIGH, 600_000), LIQUID); registerCalculatedFuel then gives 375,000 TU and
         // 937,000 HE): a property file's "type" may list several phases.
         FluidProperties.applyBundled(SpaceFluids.class, all);
-        // hbm-space's changes to GEONTM's own fluids, data/geospace/fluid_property_patch/hbm/*.json (see the class comment)
+        // hbm-space's changes to GEONTM's own fluids, data/geospace/fluid_property_patch/geontm/*.json (see the class comment)
         FluidProperties.applyBundledPatches(SpaceFluids.class, NtmSpace.MOD_ID);
         Fluids.declareVanilla(NtmSpace.MOD_ID, all);
         // Space 1.7: one 16,000 mB N-MASS tank; crossing consumes 100 mB before the attempted send.

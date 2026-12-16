@@ -6,9 +6,9 @@ import fr.geoventure.geospace.inventory.machine.ContainerMachineCryoDistill;
 import fr.geoventure.geospace.tileentity.machine.TileEntityMachineCryoDistill;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
@@ -18,7 +18,7 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUIMachineCryoDistill extends CompatContainerScreen<ContainerMachineCryoDistill> {
 
-    private static final ResourceLocation TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_cryodistill.png");
+    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_cryodistill.png");
     private static final int[] TANK_X = {44, 80, 98, 116, 134};
 
     public GUIMachineCryoDistill(ContainerMachineCryoDistill menu, Inventory inventory, Component title) {
@@ -26,13 +26,13 @@ public class GUIMachineCryoDistill extends CompatContainerScreen<ContainerMachin
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         GuiDraw.text(graphics, font, title, imageWidth / 2 - font.width(title) / 2, 5, 0xffffff, false);
         GuiDraw.text(graphics, font, playerInventoryTitle, 8, imageHeight - 96 + 2, 4210752, false);
     }
 
     @Override
-    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         GuiDraw.blit(graphics, TEXTURE, leftPos, topPos, 0F, 0F, imageWidth, imageHeight, 256, 256);
         TileEntityMachineCryoDistill te = menu.getTile();
         if (te == null) return;
@@ -44,7 +44,7 @@ public class GUIMachineCryoDistill extends CompatContainerScreen<ContainerMachin
     }
 
     @Override
-    protected void extractOwnTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+    protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         TileEntityMachineCryoDistill te = menu.getTile();
         if (te == null) return;
         for (int i = 0; i < 5; i++) {

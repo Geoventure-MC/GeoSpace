@@ -6,8 +6,8 @@ import fr.geoventure.geospace.item.special.ItemModHeavyBoots;
 import fr.geoventure.geospace.orbit.Orbit;
 import fr.geoventure.geospace.orbit.OrbitEnvironment;
 import fr.geoventure.geocore.Ids;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.level.LightLayer;
 import fr.geoventure.geontm.api.environment.Environment;
 import fr.geoventure.geospace.atmosphere.AtmosphereHandler;
@@ -21,7 +21,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.item.Items;
 
 /**
@@ -46,7 +46,7 @@ import net.minecraft.world.item.Items;
  */
 public final class SpaceEnvironment {
 
-    public static final ResourceLocation BODY = Ids.of("geospace", "body_gravity");
+    public static final Identifier BODY = Ids.of("geospace", "body_gravity");
     private static final String GRAVITY = BODY.toString();
     private static final String SAFE_FALL = BODY.toString();
     private static final String FALL_DAMAGE = BODY.toString();

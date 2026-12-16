@@ -1,5 +1,5 @@
 """Writes the GEONTM hazard value-map rows of hbm-space's non-space fork content (the "isotope chain" and the other
-HazardRegistry / OreDictManager additions) into data/geospace/value_maps/patches/hbm/item/hazards.json.
+HazardRegistry / OreDictManager additions) into data/geospace/value_maps/patches/geontm/item/hazards.json.
 
 hbm-space gives its new actinides their hazards through 1.7 DictFrames (OreDictManager: CM242.rad(cm242)...), so every
 item carrying the ore-dictionary name gets level * shape multiplier (nugget 0.1, billet 0.5, ingot 1, dust 3, plate 1).

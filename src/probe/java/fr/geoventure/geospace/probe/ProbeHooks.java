@@ -25,7 +25,7 @@ import net.minecraft.world.level.Level;
 public final class ProbeHooks {
 
     /** The probe's phase that runs before the default phase. */
-    public static final String FIRST = "ntmprobe:first";
+    public static final String FIRST = "geoprobe:first";
 
     /** Ids {@code ModCustomMissileItems.PART_PROPERTIES} asked the probe about (after NTM: Space). */
     public static final Set<String> MISSILE_PARTS_SEEN = ConcurrentHashMap.newKeySet();
@@ -127,7 +127,7 @@ public final class ProbeHooks {
         });
         // every listener prints, in order
         fr.geoventure.geontm.util.ContaminationUtil.GEIGER_LINES.register((player, out) -> {
-            if (ProbeMarks.flag("geiger") != null) out.accept(net.minecraft.network.chat.Component.literal("ntmprobe geiger line"));
+            if (ProbeMarks.flag("geiger") != null) out.accept(net.minecraft.network.chat.Component.literal("geoprobe geiger line"));
         });
         // every listener appends, in order: one feather at the end of the special catalogue
         fr.geoventure.geontm.handler.BobmazonOfferFactory.OFFERS.register((standard, special) -> special.add(new fr.geoventure.geontm.handler.BobmazonOfferFactory.Offer(

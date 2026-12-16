@@ -305,7 +305,8 @@ public final class SpaceMobGameTests {
                 new Entry("geospace:entity_depthsquid", 1, 1, 4));
 
         Biome mun = Biomes.holder(helper.getLevel().registryAccess(), Biomes.key(NtmSpace.MOD_ID, "mun")).value();
-        float chance = mun.getMobSettings().getCreatureProbability();
+        float chance = mun.getAttributes().applyModifier(net.minecraft.world.attribute.EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY,
+                net.minecraft.world.level.biome.MobSpawnSettings.DEFAULT_CREATURE_WORLD_GEN_SPAWN_PROBABILITY);
         if (Math.abs(chance - 0.008F) > 1.0E-6F) errors.add("mun creature spawning chance " + chance + ", 1.7 0.008");
 
         finish(helper, errors);

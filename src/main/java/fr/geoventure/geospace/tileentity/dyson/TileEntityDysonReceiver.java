@@ -28,6 +28,7 @@ import fr.geoventure.geocore.world.LightLevels;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -259,7 +260,7 @@ public class TileEntityDysonReceiver extends TileEntityMachineBase {
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeBoolean(isReceiving);
         buf.writeInt(swarmId);
@@ -269,7 +270,7 @@ public class TileEntityDysonReceiver extends TileEntityMachineBase {
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         isReceiving = buf.readBoolean();
         swarmId = buf.readInt();

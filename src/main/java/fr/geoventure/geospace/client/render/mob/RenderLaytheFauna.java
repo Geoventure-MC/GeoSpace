@@ -10,7 +10,7 @@ import fr.geoventure.geospace.entity.mob.EntitySifterEel;
 import fr.geoventure.geospace.entity.mob.IEntityEnumMulti;
 import java.util.Locale;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
@@ -23,7 +23,7 @@ public final class RenderLaytheFauna {
     private RenderLaytheFauna() {}
 
     /** 1.7 {@code RenderEntityMulti}: {@code textures/entity/<enum>_<constant>.png}, lower case. */
-    static ResourceLocation multiSkin(IEntityEnumMulti entity) {
+    static Identifier multiSkin(IEntityEnumMulti entity) {
         Enum<?> value = entity.getEnum();
         return SpaceMobModels.texture(value.getDeclaringClass().getSimpleName().toLowerCase(Locale.US) + "_"
                 + value.name().toLowerCase(Locale.US));
@@ -41,7 +41,7 @@ public final class RenderLaytheFauna {
         }
 
         @Override
-        protected ResourceLocation skin(EntityScutterfish entity) {
+        protected Identifier skin(EntityScutterfish entity) {
             return SpaceMobModels.SCUTTERFISH;
         }
 
@@ -97,7 +97,7 @@ public final class RenderLaytheFauna {
         }
 
         @Override
-        protected ResourceLocation skin(EntityScuttlecrab entity) {
+        protected Identifier skin(EntityScuttlecrab entity) {
             return multiSkin(entity);
         }
 
@@ -162,7 +162,7 @@ public final class RenderLaytheFauna {
         }
 
         @Override
-        protected ResourceLocation skin(EntityDepthSquid entity) {
+        protected Identifier skin(EntityDepthSquid entity) {
             return multiSkin(entity);
         }
 
@@ -215,7 +215,7 @@ public final class RenderLaytheFauna {
         }
 
         @Override
-        protected ResourceLocation skin(EntityScrapFish entity) {
+        protected Identifier skin(EntityScrapFish entity) {
             return multiSkin(entity);
         }
 
@@ -269,7 +269,7 @@ public final class RenderLaytheFauna {
         }
 
         @Override
-        protected ResourceLocation skin(EntitySifterEel entity) {
+        protected Identifier skin(EntitySifterEel entity) {
             return multiSkin(entity);
         }
 

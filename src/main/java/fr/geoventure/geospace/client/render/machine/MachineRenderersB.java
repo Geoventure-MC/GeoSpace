@@ -128,10 +128,10 @@ public final class MachineRenderersB {
             if (!state.showItem) return;
             poseStack.pushPose();
             poseStack.translate(0.5F, 0F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(state.yaw));
             poseStack.translate(0.625D, 1.25D, 0.5D);
-            poseStack.mulPose(Axis.YP.rotationDegrees(90F));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-90F));
+            fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(90F));
+            fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.XP.rotationDegrees(-90F));
             poseStack.scale(1.5F, 1.5F, 1.5F);
             // RenderDecoItem.shouldBob() is false: undo the bob FramedItem's chains start with
             poseStack.translate(0.0, -0.1, 0.0);

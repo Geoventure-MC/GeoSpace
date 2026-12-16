@@ -54,7 +54,7 @@ public final class SpaceChemicalPlant implements Scenario {
         Expect.that(!ids.contains("geontm:chemical_plant/biogas") && ids.contains("geospace:chemical_plant/biogas")
                 && !ids.contains("geontm:chemical_plant/rubber") && ids.contains("geospace:chemical_plant/rubber"),
                 "NTM: Space's biogas and rubber rows replace GEONTM's");
-        Expect.that(ids.contains("ntmprobe:chemical_plant/probe_gas") && !ids.contains("geontm:chemical_plant/cobble"),
+        Expect.that(ids.contains("geoprobe:chemical_plant/probe_gas") && !ids.contains("geontm:chemical_plant/cobble"),
                 "the probe addon's row is on the client and the row it removes is not");
         Expect.that(ids.contains("geospace:chemical_plant/hcl"), "the client has NTM: Space's chem.hcl row");
         Expect.that(!ids.contains("geontm:chemical_plant/oxygen") && !ids.contains("geontm:chemical_plant/birkeland"),

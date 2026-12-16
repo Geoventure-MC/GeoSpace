@@ -66,7 +66,7 @@ public class RenderAntimatter extends GemBER<TileEntityAntimatter, RenderAntimat
         if (!state.core) return;
         pose.pushPose();
         pose.translate(0.5D, 0D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(state.yaw));
         pose.translate(0D, 1D, 0D);
         Vec3 up = new Vec3(0, 2.5, 0);
         // prontBeam(skeleton, wave, beam, outer, inner, start, segments, size, layers, thickness, alpha 0.5)

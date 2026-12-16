@@ -44,3 +44,6 @@ Thumbs.db
 harness/out/
 .harness/
 logs/
+
+# Journal local du portage 26.3
+build-port.log

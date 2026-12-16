@@ -98,7 +98,7 @@ public final class SpaceFluidGameTests {
 
     /**
      * hbm-space's changes to GEONTM's own fluids ({@code Fluids.java} lines 347-436 and 843-863), applied by the patches in
-     * {@code data/geospace/fluid_property_patch/hbm/}: each GEONTM fluid must carry these trait tokens (and not the ones
+     * {@code data/geospace/fluid_property_patch/geontm/}: each GEONTM fluid must carry these trait tokens (and not the ones
      * after {@code !}), next to the traits of its own GEONTM file.
      */
     static final Map<String, List<String>> PATCHED = new java.util.LinkedHashMap<>();
@@ -138,8 +138,8 @@ public final class SpaceFluidGameTests {
         long rockets = Arrays.stream(Fluids.getAll()).filter(f -> f.getNamespace().equals("geontm") && f.hasTrait(FT_Rocket.class)).count();
         if (rockets != 11) wrong.add(rockets + " GEONTM rocket fluids, expected 11");
         long patchFiles = fr.geoventure.geontm.inventory.fluid.FluidProperties.patchFiles().keySet().stream()
-                .filter(k -> k.startsWith("geospace:hbm/")).count();
-        if (patchFiles != PATCHED.size()) wrong.add(patchFiles + " ntmspace patch files loaded, expected " + PATCHED.size());
+                .filter(k -> k.startsWith("geospace:geontm/")).count();
+        if (patchFiles != PATCHED.size()) wrong.add(patchFiles + " geospace patch files loaded, expected " + PATCHED.size());
         if (!wrong.isEmpty()) {
             helper.fail(wrong.size() + " wrong: " + wrong);
             return;

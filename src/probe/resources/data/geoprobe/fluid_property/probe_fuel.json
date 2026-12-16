@@ -2,8 +2,8 @@
   "type": "liquid",
   "color": "#40FF40",
   "temperature": 77,
-  "flags": ["ntmprobe:inert"],
+  "flags": ["geoprobe:inert"],
   "traits": {
-    "ntmprobe:marker": {"level": 3}
+    "geoprobe:marker": {"level": 3}
   }
 }

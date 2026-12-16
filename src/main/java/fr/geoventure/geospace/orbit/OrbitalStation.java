@@ -15,6 +15,7 @@ import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -463,7 +464,7 @@ public final class OrbitalStation {
      * 1.7 {@code serialize}: the station state the core sends to the client. Bodies go by name and the state by its
      * name (1.7 wrote the dimension id and the ordinal; runtime packets may carry numbers, saves never do).
      */
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         buf.writeUtf(orbiting.name);
         buf.writeUtf(target.name);
         buf.writeUtf(state.name());

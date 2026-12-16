@@ -62,7 +62,7 @@ public final class RocketClient {
         if (pitch == 0.0F) return;
         net.minecraft.world.phys.Vec3 d = fr.geoventure.geocore.client.PlayerRenderHooks.renderOffset(player, partialTick);
         pose.translate(-d.x, -d.y, -d.z);
-        pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-pitch));
+        fr.geoventure.geocore.render.Poses.rotate(pose, com.mojang.math.Axis.ZP.rotationDegrees(-pitch));
         pose.translate(d.x, d.y, d.z);
     }
 

@@ -3,7 +3,7 @@ import com.google.gson.JsonObject;
 
 /**
  * Two addons on every client extension point NTM: Space uses (scratchpad m2/probe-hook-families.md), on a real client,
- * through the dev probe addon's query {@code ntmprobe_coexist}:
+ * through the dev probe addon's query {@code geoprobe_coexist}:
  *
  * <ul>
  *   <li>listener order: the probe's client listeners (sky modifiers, skyboxes, light map, fog, camera distance, player
@@ -15,8 +15,8 @@ import com.google.gson.JsonObject;
  *       local player gets the probe's;</li>
  *   <li>second claims refused: the probe's weather and clouds for the Mun and its item renderer under NTM: Space's name
  *       are start-up errors (GeoCore {@code Precipitation} / {@code Clouds}, GEONTM {@code CustomItemRenderers}), and NTM:
- *       Space's Mun weather and clouds stay; the probe's own dimension {@code ntmprobe:probe} has the probe's;</li>
- *   <li>the probe's payload beside NTM: Space's ({@code /ntmprobe ping}), the probe's entity with NTM: Space's renderer,
+ *       Space's Mun weather and clouds stay; the probe's own dimension {@code geoprobe:probe} has the probe's;</li>
+ *   <li>the probe's payload beside NTM: Space's ({@code /geoprobe ping}), the probe's entity with NTM: Space's renderer,
  *       a placed and broken block reaching the probe's GeoCore {@code BlockPlaces} / {@code BlockBreaks} listeners;</li>
  *   <li>screenshots: 01-probe-cow, 02-mun-sky, 03-probe-dimension.</li>
  * </ul>
@@ -67,7 +67,7 @@ public final class ProbeCoexistence implements Scenario {
         }
 
         // ---- the probe's payload
-        c.cmd("ntmprobe ping 42");
+        c.cmd("geoprobe ping 42");
         c.waitTicks(10);
         Expect.equal(42, query(c, new JsonObject()).get("ping").getAsInt(), "the probe's payload reached the client");
 
@@ -88,18 +88,18 @@ public final class ProbeCoexistence implements Scenario {
         Expect.that(!c.logSinceMark("probe_break").isEmpty(), "BlockBreaks reached the probe");
 
         // ---- the probe's entity, drawn by NTM: Space's renderer class (a type without a renderer kills the render thread)
-        c.cmd("kill @e[type=ntmprobe:probe_cow]");
-        c.cmd("summon ntmprobe:probe_cow 3.5 " + (Y + 1) + " 3.5 {NoAI:1b}");
+        c.cmd("kill @e[type=geoprobe:probe_cow]");
+        c.cmd("summon geoprobe:probe_cow 3.5 " + (Y + 1) + " 3.5 {NoAI:1b}");
         c.teleport(0.5, Y + 1, -2.5);
         c.lookAt(3.5, Y + 1.5, 3.5);
         c.waitTicks(20);
         JsonObject params = new JsonObject();
         params.addProperty("radius", 30);
-        params.addProperty("type", "ntmprobe:probe_cow");
+        params.addProperty("type", "geoprobe:probe_cow");
         Expect.that(c.query("entities", params).getAsJsonArray("entities").size() > 0, "the probe cow exists on the client");
         c.screenshot("01-probe-cow");
         Expect.that(c.inWorld(), "the client survived drawing the probe cow");
-        c.cmd("kill @e[type=ntmprobe:probe_cow]");
+        c.cmd("kill @e[type=geoprobe:probe_cow]");
 
         // ---- player pose in third person, light map modifier frames, the skybox's after-sky layer
         JsonObject third = new JsonObject();
@@ -136,12 +136,12 @@ public final class ProbeCoexistence implements Scenario {
         c.setOption("hide_gui", "false");
 
         // ---- the probe's own dimension: its clouds and weather renderer, its light map formula
-        c.cmd("execute in ntmprobe:probe run forceload add 0 0");
-        c.cmd("execute in ntmprobe:probe run setblock 0 139 0 minecraft:glass");
-        c.cmd("execute in ntmprobe:probe run tp @s 0.5 140 0.5");
+        c.cmd("execute in geoprobe:probe run forceload add 0 0");
+        c.cmd("execute in geoprobe:probe run setblock 0 139 0 minecraft:glass");
+        c.cmd("execute in geoprobe:probe run tp @s 0.5 140 0.5");
         // the first trip into a fresh dimension can outlast a fixed wait (1.21.1 Fabric generates its spawn chunks first)
-        JsonObject own = waitForDimension(c, "ntmprobe:probe");
-        Expect.equal("ntmprobe:probe", own.get("dimension").getAsString(), "dimension after tp to ntmprobe:probe");
+        JsonObject own = waitForDimension(c, "geoprobe:probe");
+        Expect.equal("geoprobe:probe", own.get("dimension").getAsString(), "dimension after tp to geoprobe:probe");
         Expect.that(own.get("clouds_custom").getAsBoolean() && own.getAsJsonArray("cloud_layers").toString().contains("160.0/1.0"),
                 "the probe's clouds in its own dimension: " + own.get("cloud_layers"));
         Expect.that(own.get("precipitation_custom").getAsBoolean(), "the probe's weather renderer in its own dimension");
@@ -159,7 +159,7 @@ public final class ProbeCoexistence implements Scenario {
         c.cmd("execute in minecraft:overworld run tp @s 0.5 " + (Y + 1) + " 0.5");
         c.waitTicks(20);
         System.out.println("[probe] " + c.node() + " kerbin=" + q + " mun=" + mun + " own=" + own);
-        Expect.logCleanSinceMark(c, "(?i)(exception|error).*(ntmspace|ntmprobe|golem)");
+        Expect.logCleanSinceMark(c, "(?i)(exception|error).*(ntmspace|geoprobe|golem)");
     }
 
     /** Polls until the client is in {@code dimension} with no screen open (at most 30 s), then lets the sky settle. */
@@ -173,6 +173,6 @@ public final class ProbeCoexistence implements Scenario {
     }
 
     private static JsonObject query(Client c, JsonObject params) {
-        return c.query("ntmprobe_coexist", params);
+        return c.query("geoprobe_coexist", params);
     }
 }

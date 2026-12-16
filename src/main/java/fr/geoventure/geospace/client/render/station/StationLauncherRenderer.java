@@ -68,7 +68,7 @@ public final class StationLauncherRenderer extends GemBER<TileEntityOrbitalStati
         if (rocket == null || rocket.extraIssues.size() != 0) return;
         poseStack.pushPose();
         poseStack.translate(0.5D, 1.0D, 0.5D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(state.yaw));
         poseStack.translate(0, -rocket.getHeight() - 0.5, 0);
         pronter.pront(rocket, null, poseStack, sink, state.lightCoords, false, 0, 0, 0F);
         poseStack.popPose();

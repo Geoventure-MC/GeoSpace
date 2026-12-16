@@ -48,7 +48,7 @@ public final class StationLauncherBlocks {
     public static final RegistryObject<BlockOrbitalStationLauncher> ORBITAL_STATION_LAUNCHER = REG.<BlockOrbitalStationLauncher>block(
                     "orbital_station_launcher", BlockOrbitalStationLauncher::new,
                     p -> p.strength(1.0F).sound(SoundType.METAL)
-                            .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false).noOcclusion())
+                            .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false).noOcclusion())
             .transform(FOLDED).loot(Loot.self()).tag(BlockTag.PICKAXE);
 
     /** 1.7 {@code ITooltipProvider.addStandardInfo}: the {@code .desc} line. */

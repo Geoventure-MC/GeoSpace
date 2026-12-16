@@ -206,7 +206,7 @@ public final class ForkContent {
         fr.geoventure.geontm.blocks.machine.MachineExplosionDamage.alwaysShowRepair = true;
         // hbm-space's fracking tower takes each deposit's own amounts (BlockOreFluid), i.e. the derrick's: 500 oil,
         // 100..500 gas, drain 0.05 (1.7: 1000, 100..500, 0.02); bedrock oil keeps 100 + 10..50 through its
-        // fluid_deposit yields 0.2 / 0.1 (data/geospace/value_maps/patches/hbm/block/fluid_deposit.json of this mod)
+        // fluid_deposit yields 0.2 / 0.1 (data/geospace/value_maps/patches/geontm/block/fluid_deposit.json of this mod)
         fr.geoventure.geontm.tileentity.machine.oil.TileEntityMachineFrackingTower.oilPerDeposit = 500;
         fr.geoventure.geontm.tileentity.machine.oil.TileEntityMachineFrackingTower.drainChance = 0.05D;
         // hbm-space TileEntityDeuteriumExtractor: power use maxPower / 100, and only above 200 HE (1.7: / 20)

@@ -22,7 +22,7 @@ import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import fr.geoventure.geocore.render.gem.Surface;
 import java.util.Set;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -277,7 +277,7 @@ public final class StationRenderers {
             if (state.trailStretch <= 0) return;
             poseStack.pushPose();
             poseStack.translate(0.5F, -2.0F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(state.yaw));
             poseStack.translate(0F, 0F, 12F);
             poseStack.scale(1F, 1F, state.trailStretch);
             poseStack.translate(0F, 0F, -12F);
@@ -335,8 +335,8 @@ public final class StationRenderers {
             if (state.trailStretch <= 0) return;
             poseStack.pushPose();
             poseStack.translate(0.5F, -1.0F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-90F));
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(-90F));
+            fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(state.yaw));
             poseStack.translate(0F, 0F, -0.5F);
             poseStack.translate(0F, 0F, -1F);
             poseStack.scale(1F, 1F, state.trailStretch);

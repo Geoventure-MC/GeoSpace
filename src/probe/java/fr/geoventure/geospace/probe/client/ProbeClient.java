@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The probe on every client extension point NTM: Space uses (scratchpad m2/probe-hook-families.md). Each listener is
- * inert until the harness query {@code ntmprobe_coexist} switches it on, and runs in the probe's phase
+ * inert until the harness query {@code geoprobe_coexist} switches it on, and runs in the probe's phase
  * {@link #AFTER}, ordered after the default phase NTM: Space registers in: Fabric runs the two mods' {@code client}
  * entrypoints in no defined order, so only a phase orders two mods' client listeners.
  *
@@ -31,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
 public final class ProbeClient {
 
     /** The probe's client phase, after the default phase. */
-    public static final String AFTER = "ntmprobe:after";
+    public static final String AFTER = "geoprobe:after";
 
     private static final ResourceKey<Level> LEVEL = fr.geoventure.geocore.world.Dimensions.level(ProbeEntry.MOD_ID, ProbeWorld.DIMENSION);
 
@@ -107,7 +107,7 @@ public final class ProbeClient {
                 r.entity(ProbeRecords.PROBE_COW.get(), fr.geoventure.geospace.client.render.mob.RenderMoonCow::new));
         ServiceLoader.load(ProbeExtension.class, ProbeExtension.class.getClassLoader())
                 .forEach(ProbeExtension::client);
-        fr.geoventure.geocore.harness.HarnessQueryRegistry.register("ntmprobe_coexist", ProbeClient::query);
+        fr.geoventure.geocore.harness.HarnessQueryRegistry.register("geoprobe_coexist", ProbeClient::query);
     }
 
     /**
@@ -139,7 +139,7 @@ public final class ProbeClient {
     // ---------------------------------------------------------------------------------------------- the query
 
     /**
-     * Harness query {@code ntmprobe_coexist}. Params (all optional): {@code third_person} (switches the camera),
+     * Harness query {@code geoprobe_coexist}. Params (all optional): {@code third_person} (switches the camera),
      * {@code lightmap} (switches the probe's light-map modifier on or off). Answers each family's listener order
      * ({@code order.<hook>}: probe after NTM: Space) and its combined value with the probe off and on.
      */

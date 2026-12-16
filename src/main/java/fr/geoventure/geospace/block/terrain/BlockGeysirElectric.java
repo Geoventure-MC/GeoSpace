@@ -14,6 +14,7 @@ import fr.geoventure.geocore.world.Sounds;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -123,12 +124,12 @@ public class BlockGeysirElectric extends CompatBlock implements TickingBlock {
         }
 
         @Override
-        public void serialize(FriendlyByteBuf buf) {
+        public void serialize(RegistryFriendlyByteBuf buf) {
             buf.writeInt(charge);
         }
 
         @Override
-        public void deserialize(FriendlyByteBuf buf) {
+        public void deserialize(RegistryFriendlyByteBuf buf) {
             charge = buf.readInt();
         }
     }

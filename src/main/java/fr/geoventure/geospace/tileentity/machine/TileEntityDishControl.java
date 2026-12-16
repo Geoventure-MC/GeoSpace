@@ -9,6 +9,7 @@ import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -87,7 +88,7 @@ public class TileEntityDishControl extends TileEntityMachineBase {
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeBoolean(isLinked);
         buf.writeInt(linkPosition.getX());
@@ -96,7 +97,7 @@ public class TileEntityDishControl extends TileEntityMachineBase {
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         isLinked = buf.readBoolean();
         linkPosition = new BlockPos(buf.readInt(), buf.readInt(), buf.readInt());

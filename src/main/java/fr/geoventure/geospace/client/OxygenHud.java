@@ -7,7 +7,7 @@ import fr.geoventure.geocore.client.Hud;
 import fr.geoventure.geocore.client.VanillaHud;
 import fr.geoventure.geocore.gui.GuiDraw;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -44,10 +44,10 @@ public final class OxygenHud {
         return Breathing.getOxy(player) < Breathing.FULL_BREATH || !Breathing.getOxygenTank(player).isEmpty();
     }
 
-    private static void render(GuiGraphics graphics) {
+    private static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
-        if (player == null || mc.options.hideGui || player.isCreative() || player.isSpectator()) return;
+        if (player == null || mc.gui.hud.isHidden() || player.isCreative() || player.isSpectator()) return;
 
         int width = mc.getWindow().getGuiScaledWidth();
         int height = mc.getWindow().getGuiScaledHeight();

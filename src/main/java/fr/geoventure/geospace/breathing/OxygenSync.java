@@ -5,7 +5,7 @@ import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.net.GeoCoreCodec;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.net.GeoCorePayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -18,7 +18,7 @@ public final class OxygenSync {
 
     public record Payload(int oxygen, boolean gravity, boolean tankInUse) implements GeoCorePayload {
         @Override
-        public ResourceLocation id() {
+        public Identifier id() {
             return CODEC.id();
         }
     }

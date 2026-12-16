@@ -150,7 +150,7 @@ public final class DysonRenderers {
             int length = state.length;
             poseStack.pushPose();
             poseStack.translate(0.5F, 0F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+            fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(state.yaw));
             poseStack.translate(0F, 1.5F, 0F);
             BeamPronter.prontBeam(poseStack, sink, new Vec3(0, 0, length), BeamPronter.EnumWaveType.SPIRAL,
                     BeamPronter.EnumBeamType.SOLID, 0, 1, 0F, BEAM_COLOR, BEAM_COLOR, 2, 0.4F);

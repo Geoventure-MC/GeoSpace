@@ -1,7 +1,7 @@
 package fr.geoventure.geospace.probe.platform.neoforge;
 
 //? if neoforge {
-/*import fr.geoventure.geospace.probe.ProbeEntry;
+import fr.geoventure.geospace.probe.ProbeEntry;
 import fr.geoventure.geospace.probe.ProbeGameTests;
 import fr.geoventure.geocore.gametest.GameTests;
 import fr.geoventure.geocore.platform.ModEntries;
@@ -18,4 +18,4 @@ public final class ProbeNeoForge {
         bus.addListener((RegisterGameTestsEvent event) -> GameTests.register(event, ProbeGameTests.TESTS));
     }
 }
-*///?}
+//?}

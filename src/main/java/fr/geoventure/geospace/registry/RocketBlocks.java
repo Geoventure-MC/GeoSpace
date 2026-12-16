@@ -43,7 +43,7 @@ public final class RocketBlocks {
             Variants.uniform("cell", "false", "true")));
 
     private static BlockBehaviour.Properties dummyable(BlockBehaviour.Properties p) {
-        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false).noOcclusion();
+        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false).noOcclusion();
     }
 
     public static final RegistryObject<MachineRocketAssembly> MACHINE_ROCKET_ASSEMBLY = REG.<MachineRocketAssembly>block(

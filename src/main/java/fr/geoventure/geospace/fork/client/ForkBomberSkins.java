@@ -9,9 +9,9 @@ import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
 import java.util.Random;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * hbm-space {@code RenderBomber}'s two new airframes, as GEONTM bomber skins (ADDON-API-INVENTORY C-25), after GEONTM's
@@ -29,9 +29,9 @@ public final class ForkBomberSkins {
 
     private ForkBomberSkins() {}
 
-    private static final ResourceLocation AIRLINER_TEX = Ids.of("geospace", "textures/models/airlinerplaceholder.png");
-    private static final ResourceLocation B2X_TEX = Ids.of("geospace", "textures/entity/b_2.png");
-    private static final ResourceLocation TRAIL_TEX = Ids.of("geospace", "textures/models/xenon_trail.png");
+    private static final Identifier AIRLINER_TEX = Ids.of("geospace", "textures/models/airlinerplaceholder.png");
+    private static final Identifier B2X_TEX = Ids.of("geospace", "textures/entity/b_2.png");
+    private static final Identifier TRAIL_TEX = Ids.of("geospace", "textures/models/xenon_trail.png");
     private static final int TRAIL_COLOR = 0xFF000000 | (int) (0.25 * 255) << 16 | (int) (0.88 * 255) << 8 | (int) (0.82 * 255);
 
     private static WavefrontObj airliner;
@@ -49,7 +49,7 @@ public final class ForkBomberSkins {
         WavefrontObj model = airliner;
         float s = 30F / 3.1F;
         pose.scale(s, s, s);
-        pose.mulPose(Axis.YP.rotationDegrees(180F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(180F));
         sink.submitCustomGeometry(pose, CompatRenderTypes.entityCutoutNoCull(AIRLINER_TEX),
                 (p, b) -> model.renderAll(p, b, light, OverlayTexture.NO_OVERLAY));
     }
@@ -61,7 +61,7 @@ public final class ForkBomberSkins {
         WavefrontObj exhaust = thruster;
         pose.scale(3F, 3F, 3F);
         pose.translate(2F, 0F, 0F);
-        pose.mulPose(Axis.YP.rotationDegrees(-90F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(-90F));
         sink.submitCustomGeometry(pose, CompatRenderTypes.entityCutoutNoCull(B2X_TEX),
                 (p, b) -> model.renderAll(p, b, light, OverlayTexture.NO_OVERLAY));
 
@@ -71,7 +71,7 @@ public final class ForkBomberSkins {
         for (float side : new float[] {-0.56F, 0.56F}) {
             pose.pushPose();
             pose.translate(side, -0.56F, 1F);
-            pose.mulPose(Axis.YP.rotationDegrees(180F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(180F));
             pose.scale(0.5F, 0.5F, stretch);
             pose.translate(0F, 0F, 1F);
             sink.submitCustomGeometry(pose, trail,

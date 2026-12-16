@@ -6,7 +6,7 @@ import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.net.GeoCoreCodec;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.net.GeoCorePayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -21,7 +21,7 @@ public final class RocketStationSync {
     /** The station, written by {@link OrbitalStation#serialize}; decoded into a fresh station on the client. */
     public record Payload(OrbitalStation station) implements GeoCorePayload {
         @Override
-        public ResourceLocation id() {
+        public Identifier id() {
             return CODEC.id();
         }
     }

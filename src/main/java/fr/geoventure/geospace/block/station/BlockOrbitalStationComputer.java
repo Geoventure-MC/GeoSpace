@@ -45,29 +45,29 @@ public class BlockOrbitalStationComputer extends BlockMultiblockMachine implemen
 
     @Override
     protected InteractionResult useAtCore(BlockState state, Level level, BlockPos core, Player player, BlockHitResult hit) {
-        if (!Orbit.inOrbit(level)) return InteractionResult.PASS;
+        if (!Orbit.inOrbit(level)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (!(level.getBlockEntity(core) instanceof TileEntityOrbitalStationComputer computer)) return InteractionResult.PASS;
-        if (computer.isTravelling()) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(core) instanceof TileEntityOrbitalStationComputer computer)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (computer.isTravelling()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
         ItemStack heldStack = player.getMainHandItem();
         NavDrives.Destination destination = NavDrives.destination(heldStack);
 
         if (destination != null) {
-            if (!computer.getItem(0).isEmpty()) return InteractionResult.PASS;
-            if (destination.isOrbit()) return InteractionResult.PASS;
+            if (!computer.getItem(0).isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+            if (destination.isOrbit()) return InteractionResult.TRY_WITH_EMPTY_HAND;
             SolarSystem.Body body = SolarSystem.body(destination.body());
-            if (body == null) return InteractionResult.PASS;
+            if (body == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
             if (computer.travelTo(body, heldStack.copy())) {
                 heldStack.setCount(0);
                 level.playSound(null, hit.getBlockPos(), fr.geoventure.geontm.sound.ModSounds.UPGRADE_PLUG.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
             } else {
-                return InteractionResult.PASS;
+                return InteractionResult.TRY_WITH_EMPTY_HAND;
             }
         } else if (heldStack.isEmpty() && !computer.getItem(0).isEmpty()) {
             ItemStack drive = computer.getItem(0).copy();
-            if (!player.getInventory().add(drive)) player.drop(drive, false);
+            if (!player.getInventory().add(drive)) player.drop(drive, false, net.minecraft.util.Prediction.SERVER_ONLY);
             computer.setItem(0, ItemStack.EMPTY);
             computer.markChanged();
         } else if (player instanceof ServerPlayer serverPlayer) {

@@ -58,7 +58,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
@@ -456,7 +456,7 @@ public final class DeSpaceImportGameTests {
             helper.assertTrue(player.getList("active_effects", Tag.TAG_COMPOUND).getCompound(0).getString("id").equals("geospace:nitan"),
                     "Ambrosia stays on: " + player.get("active_effects"));
             helper.assertTrue("geospace:run".equals(String.valueOf(BuiltInRegistries.MOB_EFFECT.getKey(
-                    BuiltInRegistries.MOB_EFFECT.get(ResourceLocation.parse("hbmspace:run"))))), "effect aliases");
+                    BuiltInRegistries.MOB_EFFECT.get(Identifier.parse("hbmspace:run"))))), "effect aliases");
             helper.assertTrue(!out.contains("hbmspace:has_warped") && ctx.parking.counts().getOrDefault("attachment", 0) == 1,
                     "the warp flag is parked: " + ctx.parking.counts());
             helper.succeed();
@@ -484,10 +484,10 @@ public final class DeSpaceImportGameTests {
             Map<String, String> want = new HashMap<>(Map.of("hbmspace:moon_rock", "geospace:moon_rock",
                     "hbmspace:clump_nitric", "geospace:mineral_fragment_nitric"));
             want.forEach((from, to) -> helper.assertTrue(
-                    BuiltInRegistries.ITEM.getKey(BuiltInRegistries.ITEM.get(ResourceLocation.parse(from))).toString().equals(to),
+                    BuiltInRegistries.ITEM.getKey(BuiltInRegistries.ITEM.get(Identifier.parse(from))).toString().equals(to),
                     from + " is an alias of " + to));
             helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.getKey(BuiltInRegistries.ENTITY_TYPE.get(
-                    ResourceLocation.parse("hbmspace:entity_moon_cow"))).toString().equals("geospace:entity_moon_cow"), "entity alias");
+                    Identifier.parse("hbmspace:entity_moon_cow"))).toString().equals("geospace:entity_moon_cow"), "entity alias");
             helper.succeed();
         } catch (IOException e) {
             throw new IllegalStateException(e);
@@ -504,7 +504,7 @@ public final class DeSpaceImportGameTests {
             for (String line; (line = in.readLine()) != null; ) {
                 if (line.startsWith("#")) continue;
                 String[] cols = line.split("\t");
-                ResourceLocation to = ResourceLocation.parse(cols[2]);
+                Identifier to = Identifier.parse(cols[2]);
                 boolean known = switch (cols[0]) {
                     case "item" -> BuiltInRegistries.ITEM.containsKey(to);
                     case "block" -> BuiltInRegistries.BLOCK.containsKey(to);
@@ -592,7 +592,7 @@ public final class DeSpaceImportGameTests {
                     DeSpaceImportGameTests.class.getResourceAsStream("/geospace_deimport/loot_tables.tsv"), StandardCharsets.UTF_8))) {
                 for (String line; (line = in.readLine()) != null; ) {
                     if (line.startsWith("#")) continue;
-                    ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse(line.split("\t")[1]));
+                    ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(line.split("\t")[1]));
                     helper.assertTrue(helper.getLevel().getServer().reloadableRegistries().getLootTable(key) != LootTable.EMPTY, "served table " + key);
                 }
             }
@@ -933,7 +933,7 @@ public final class DeSpaceImportGameTests {
             helper.assertTrue(DeLegacy.isRaw("hbmspace:drive") && DeLegacy.isRaw("hbmspace:transporter_links"),
                     "DE: Space's components load raw until their stack converts");
             helper.assertTrue("geospace:kmno4".equals(String.valueOf(BuiltInRegistries.FLUID.getKey(
-                    BuiltInRegistries.FLUID.get(ResourceLocation.parse("hbmspace:kmno4"))))), "Eve's acid has a fluid alias");
+                    BuiltInRegistries.FLUID.get(Identifier.parse("hbmspace:kmno4"))))), "Eve's acid has a fluid alias");
 
             // a PLSS in a helmet's modules, in storage the importer never reached: it converts on touch, the helmet stays
             CompoundTag held = DeFixtures.stack("geospace:oxy_plss", 1);

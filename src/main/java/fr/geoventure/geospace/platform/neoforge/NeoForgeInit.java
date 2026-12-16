@@ -1,7 +1,7 @@
 package fr.geoventure.geospace.platform.neoforge;
 
 //? if neoforge {
-/*import fr.geoventure.geospace.NtmSpace;
+import fr.geoventure.geospace.NtmSpace;
 import fr.geoventure.geospace.SpaceEntry;
 import fr.geoventure.geocore.platform.ModEntries;
 import net.neoforged.bus.api.IEventBus;
@@ -15,4 +15,4 @@ public final class NeoForgeInit {
         if (fr.geoventure.geocore.platform.Platform.isClient()) fr.geoventure.geospace.client.SpaceClient.init();
     }
 }
-*///?}
+//?}

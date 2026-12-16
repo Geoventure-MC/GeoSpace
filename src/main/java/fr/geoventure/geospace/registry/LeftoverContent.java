@@ -86,7 +86,7 @@ public final class LeftoverContent {
     // ---------------------------------------------------------------- blocks
 
     private static UnaryOperator<BlockBehaviour.Properties> rendered(UnaryOperator<BlockBehaviour.Properties> base) {
-        return p -> base.apply(p).noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos) -> false);
+        return p -> base.apply(p).noOcclusion().isSuffocating((s, w, pos) -> false).isViewBlocking((s, w, pos, viewBox) -> false);
     }
 
     /** 1.7: {@code BlockOrrery(Material.iron)}, hardness 10, resistance 12 (1.7's 20 in 26.x units, x3/5),
@@ -104,7 +104,7 @@ public final class LeftoverContent {
     public static final RegistryObject<BlockFenceGate> FENCE_GATE = REG.<BlockFenceGate>block("fence_gate",
                     p -> new BlockFenceGate(Sets.FENCE_GATE, p),
                     p -> p.strength(5.0F, 0.6F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
-                            .pushReaction(PushReaction.DESTROY))
+                            .pushReaction(PushReaction.POPPED))
             .loot(Loot.selfWhen("half", "lower")).tag(BlockTag.PICKAXE)
             // hbm-space BlockMetalFence.canConnectFenceTo: GEONTM's chain-link fence joins this gate
             .tag(BlockTag.of("geontm:metal_fence_connects"));
@@ -149,7 +149,7 @@ public final class LeftoverContent {
     public static final RegistryObject<LadderBlock> LADDER_ALUMINIUM =
             REG.block("ladder_aluminium", LadderBlock::new,
                             p -> p.strength(0.25F, 1.2F).sound(SoundType.STONE).noOcclusion()
-                                    .pushReaction(PushReaction.DESTROY))
+                                    .pushReaction(PushReaction.POPPED))
                     .model(d -> d.models(Models.renderType(CUTOUT, ladder("geospace:blocks/ladder_aluminium")))
                             .states(Variants.facing())
                             .item(Models.blockItem("geospace:block/ladder_aluminium")))
@@ -221,7 +221,7 @@ public final class LeftoverContent {
     private static RegistryObject<BlockWildFlower> flower(String id, String drop) {
         String texture = NS + ":blocks/plant_flower." + id.substring("plant_flower_".length());
         return REG.block(id, BlockWildFlower::new,
-                        p -> p.strength(0.0F).sound(SoundType.GRASS).noOcclusion().noCollission())
+                        p -> p.strength(0.0F).sound(SoundType.GRASS).noOcclusion().noCollision())
                 .model(d -> d.models(Models.renderType(CUTOUT, Models.cross(texture))).states(Variants.simple())
                         .item(Models.generated(texture)))
                 .loot(Loot.only(drop));

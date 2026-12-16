@@ -10,10 +10,10 @@ import fr.geoventure.geocore.gui.GuiDraw;
 import fr.geoventure.geocore.gui.MouseInput;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
@@ -24,7 +24,7 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUIMachineDriveProcessor extends CompatContainerScreen<ContainerDriveProcessor> {
 
-    private static final ResourceLocation TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_drive_processor.png");
+    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_drive_processor.png");
 
     public GUIMachineDriveProcessor(ContainerDriveProcessor menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 207);
@@ -36,7 +36,7 @@ public class GUIMachineDriveProcessor extends CompatContainerScreen<ContainerDri
     }
 
     @Override
-    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         GuiDraw.blit(graphics, TEXTURE, leftPos, topPos, 0F, 0F, imageWidth, imageHeight, 256, 256);
         TileEntityMachineDriveProcessor machine = menu.getTile();
         if (machine == null) return;
@@ -57,10 +57,10 @@ public class GUIMachineDriveProcessor extends CompatContainerScreen<ContainerDri
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {}
+    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
 
     @Override
-    protected void extractOwnTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+    protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         TileEntityMachineDriveProcessor machine = menu.getTile();
         if (machine == null) return;
         if (inArea(mouseX, mouseY, 134, 18, 16, 52)) {

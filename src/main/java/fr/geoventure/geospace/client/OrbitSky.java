@@ -178,9 +178,9 @@ public final class OrbitSky implements Skyboxes.Skybox {
 
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(ORBITAL_TILT));
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(solarAngle * 360.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(ORBITAL_TILT));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(-90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(solarAngle * 360.0F));
 
         double sunSize = SolarSystem.calculateSunSize(station.orbiting) * SolarSystem.SUN_RENDER_SCALE;
         if (station.state != OrbitalStation.StationState.ORBIT) {

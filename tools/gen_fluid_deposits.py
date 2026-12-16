@@ -1,4 +1,4 @@
-"""Writes data/geospace/value_maps/patches/hbm/block/fluid_deposit_states.json: hbm-space's per-body fluid ores (BlockOreFluid) as
+"""Writes data/geospace/value_maps/patches/geontm/block/fluid_deposit_states.json: hbm-space's per-body fluid ores (BlockOreFluid) as
 GEONTM drill deposits, one entry per ore block keyed by its `body` state.
 
 hbm-space's derrick takes the per-deposit amounts straight from the ore (BlockOreFluid.getPrimaryFluidAmount /

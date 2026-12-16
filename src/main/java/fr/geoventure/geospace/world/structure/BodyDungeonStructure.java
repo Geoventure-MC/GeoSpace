@@ -284,14 +284,14 @@ public class BodyDungeonStructure extends Structure {
 
             @Override
             public LegacyBlock block(int x, int y, int z) {
-                if (y < height.getMinBuildHeight() || y >= height.getMaxBuildHeight()) return Blocks.air;
+                if (y < height.getMinY() || y >= height.getMaxY() + 1) return Blocks.air;
                 NoiseColumn column = columns.computeIfAbsent(key(x, z), k -> generator.getBaseColumn(x, z, height, random));
                 BlockState state = column.getBlock(y);
                 if (state.isAir()) return Blocks.air;
                 if (state.getFluidState().is(Fluids.WATER) || state.getFluidState().is(Fluids.FLOWING_WATER)) return Blocks.water;
                 if (!state.getFluidState().isEmpty()) return Blocks.lava;
                 if (!ground) return Blocks.stone;
-                if (!state.blocksMotion()) return Blocks.snow_layer;
+                if (!state.isSolid()) return Blocks.snow_layer;
                 String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
                 return SPACESHIP_GROUND.contains(id) ? Blocks.stone : Blocks.gravel;
             }
@@ -309,7 +309,7 @@ public class BodyDungeonStructure extends Structure {
 
             @Override
             public int minY() {
-                return height.getMinBuildHeight();
+                return height.getMinY();
             }
 
             private static long key(int x, int z) {

@@ -4,7 +4,7 @@ import fr.geoventure.geocore.data.CompatSquid;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import fr.geoventure.geocore.data.DataIn;
 import fr.geoventure.geocore.data.DataOut;
 import fr.geoventure.geocore.data.SynchedData;
@@ -79,7 +79,7 @@ public class EntityDepthSquid extends CompatSquid implements IEntityEnumMulti {
     /** 1.7's squid had no age; hand 26.1's squid a group that never makes a baby (as GEONTM's plastic bag does). */
     @Override
     public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-                                                  MobSpawnType reason, @Nullable SpawnGroupData data) {
+                                                  EntitySpawnReason reason, @Nullable SpawnGroupData data) {
         return super.finalizeSpawn(level, difficulty, reason, data != null ? data : new AgeableMob.AgeableMobGroupData(false));
     }
 
@@ -92,7 +92,7 @@ public class EntityDepthSquid extends CompatSquid implements IEntityEnumMulti {
 
     /** 1.7 {@code EntitySquid.getCanSpawnHere}: between y 45 and 63, exclusive. */
     @Override
-    public boolean checkSpawnRules(LevelAccessor level, MobSpawnType reason) {
+    public boolean checkSpawnRules(LevelAccessor level, EntitySpawnReason reason) {
         return getY() > 45.0D && getY() < 63.0D;
     }
 

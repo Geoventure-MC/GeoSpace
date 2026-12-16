@@ -50,7 +50,7 @@ public final class BedrockOreCommands {
             line.append(' ').append(type.name()).append('=').append(ItemBedrockOreBase.getOreAmount(stack, type));
         }
         NtmSpace.LOG.info(line.toString());
-        if (!player.getInventory().add(stack)) player.drop(stack, false);
+        if (!player.getInventory().add(stack)) player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
         source.sendSuccess(() -> Component.literal(line.toString()), false);
         return 1;
     }

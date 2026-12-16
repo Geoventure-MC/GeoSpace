@@ -111,9 +111,9 @@ public final class MunSky implements Skyboxes.Skybox {
 
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(body.axialTilt));
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(solarAngle * 360.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(body.axialTilt));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(-90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(solarAngle * 360.0F));
 
         // texture is 4 times larger than the sun itself, for the glow
         double sunSize = SolarSystem.calculateSunSize(body) * SolarSystem.SUN_RENDER_SCALE;
@@ -160,7 +160,7 @@ public final class MunSky implements Skyboxes.Skybox {
         float s = (float) (115 * sc);
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(180.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(180.0F));
         sky.texturedQuads(Sky.Texture.of(NtmSpace.MOD_ID, body.texture()), Sky.Blend.ALPHA, sunBrightness, sunBrightness, sunBrightness,
                 Math.min(alpha, 1.0F),
                 -s, 100, -s, uvOffset, 0,
@@ -203,9 +203,9 @@ public final class MunSky implements Skyboxes.Skybox {
         PoseStack pose = sky.pose();
         if (!laythe) {
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-            pose.mulPose(Axis.ZP.rotationDegrees(direction));
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(direction));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(90.0F));
             fan(sky, Sky.Blend.ALPHA, c, 100.0F, c[0], c[1], c[2], 120.0F, 40.0F * c[3]);
             // charged dust over an airless horizon (1.7: below 0.05 atm, in the same frame)
             String air = SpaceSkies.airBody(level);
@@ -215,20 +215,20 @@ public final class MunSky implements Skyboxes.Skybox {
             return;
         }
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(direction));
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(direction));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(90.0F));
         fan(sky, Sky.Blend.ADDITIVE, c, 150.0F, c[0], c[1], c[2], 160.0F, 90.0F * c[3]);
         pose.popPose();
 
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(135.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(135.0F));
         pose.translate(0, -60, 0);
         fan(sky, Sky.Blend.ADDITIVE, c, 100.0F, c[0], c[1], c[2], 100.0F, 90.0F);
         pose.popPose();
 
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(135.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(135.0F));
         pose.translate(0, -30, 0);
         fan(sky, Sky.Blend.ADDITIVE, c, 80.0F, c[0], c[1] * 0.2F, c[2], 100.0F, 90.0F);
         pose.popPose();
@@ -268,33 +268,33 @@ public final class MunSky implements Skyboxes.Skybox {
     static void renderStars(Sky sky, float starBrightness, float siderealAngle, float axialTilt) {
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(axialTilt));
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(siderealAngle * 360.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(axialTilt));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(-90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(siderealAngle * 360.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(-90.0F));
 
         if (starBrightness > 0.0F) {
             float alpha = starBrightness * 0.6F;
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-            pose.mulPose(Axis.ZP.rotationDegrees(-90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(-90.0F));
             skyboxSide(sky, 4, alpha);
 
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(90.0F));
             skyboxSide(sky, 1, alpha);
             pose.popPose();
 
             pose.pushPose();
-            pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(-90.0F));
             skyboxSide(sky, 0, alpha);
             pose.popPose();
 
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(90.0F));
             skyboxSide(sky, 5, alpha);
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(90.0F));
             skyboxSide(sky, 2, alpha);
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(90.0F));
             skyboxSide(sky, 3, alpha);
             pose.popPose();
         }
@@ -306,8 +306,8 @@ public final class MunSky implements Skyboxes.Skybox {
                 : (float) fr.geoventure.geontm.capability.GeoNtmLivingProps.getDigamma(Minecraft.getInstance().player);
         float size = 1 + digamma * 0.25F;
         float dist = 100F - digamma * 2.5F;
-        pose.mulPose(Axis.XP.rotationDegrees(140.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(-40.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(140.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(-40.0F));
         sky.texturedQuads(DIGAMMA, Sky.Blend.ADDITIVE, brightness, brightness, brightness, brightness,
                 -size, dist, -size, 0, 0,
                 size, dist, -size, 0, 1,
@@ -384,9 +384,9 @@ public final class MunSky implements Skyboxes.Skybox {
             float patternOffset = orbitingThis ? (float) -(worldTime / 1024.0D) : 0.0F;
             float axialTilt = orbitingThis ? 0 : metric.body.axialTilt;
 
-            pose.mulPose(Axis.XP.rotationDegrees((float) metric.angle));
-            pose.mulPose(Axis.ZP.rotationDegrees((float) metric.inclination));
-            pose.mulPose(Axis.YP.rotationDegrees(axialTilt + 90.0F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees((float) metric.angle));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees((float) metric.inclination));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(axialTilt + 90.0F));
 
             float s = (float) size;
             if (renderBody) {

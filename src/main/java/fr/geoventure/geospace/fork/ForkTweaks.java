@@ -1,5 +1,7 @@
 package fr.geoventure.geospace.fork;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.blocks.machine.BlockRefueler;
 import fr.geoventure.geontm.blocks.generic.BlockWandLoot;
 import fr.geoventure.geontm.entity.mob.EntityMaskMan;
@@ -37,8 +39,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.monster.cubemob.Slime;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
@@ -118,7 +120,7 @@ public final class ForkTweaks {
     /** hbm-space {@code TileEntityMachineTeleporter.teleport}: a sent bread item leaves a slime at the exit. */
     static void bread(Entity sent, ServerLevel destination, Vec3 exit) {
         if (!(sent instanceof ItemEntity item) || !item.getItem().is(Items.BREAD)) return;
-        Slime slime = Entities.createTriggered(EntityType.SLIME, destination);
+        Slime slime = Entities.createTriggered(EntityTypes.SLIME, destination);
         slime.setPos(exit.x, exit.y, exit.z);
         slime.setYRot(sent.getYRot());
         slime.setXRot(sent.getXRot());

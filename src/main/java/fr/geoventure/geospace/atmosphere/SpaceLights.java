@@ -51,7 +51,7 @@ public final class SpaceLights {
      */
     static int horizon(ServerLevel level) {
         return level.getChunkSource().getGenerator() instanceof FlatLevelSource
-                ? level.getMinBuildHeight()
+                ? level.getMinY()
                 : AtmosphereHandler.HORIZON;
     }
 }

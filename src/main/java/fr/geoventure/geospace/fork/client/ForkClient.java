@@ -50,7 +50,7 @@ public final class ForkClient {
         // hbm-space's airliner and B2X bombers
         ForkBomberSkins.init();
         // hbm-space's bobbleheads: GEONTM's commemorative panel, GEONTM's figure
-        fr.geoventure.geospace.fork.bobble.BlockSpaceBobble.OPEN_SCREEN = type -> net.minecraft.client.Minecraft.getInstance()
+        fr.geoventure.geospace.fork.bobble.BlockSpaceBobble.OPEN_SCREEN = type -> net.minecraft.client.Minecraft.getInstance().gui
                 .setScreen(new fr.geoventure.geontm.inventory.gui.GUIScreenBobble(type.name, type.contribution, type.inscription));
         fr.geoventure.geontm.client.render.item.CustomItemRenderers.register("geospace:bobblehead", RenderSpaceBobble.Item::new);
         fr.geoventure.geocore.client.ClientRegistrations.renderers(renderers -> fr.geoventure.geontm.client.render.GeoNtmBlockEntityRenderers.regGem(

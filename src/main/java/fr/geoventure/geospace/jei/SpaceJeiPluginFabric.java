@@ -7,16 +7,16 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /^* NTM: Space's JEI plugin on Fabric (the {@code jei_mod_plugin} entrypoint); the body is {@link SpaceJeiCommon}. ^/
 @JeiPlugin
 public class SpaceJeiPluginFabric implements IModPlugin {
 
-    private static final ResourceLocation UID = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "jei_plugin");
+    private static final Identifier UID = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "jei_plugin");
 
     @Override
-    public ResourceLocation getPluginUid() {
+    public Identifier getPluginUid() {
         return UID;
     }
 

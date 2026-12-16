@@ -2,7 +2,7 @@ plugins {
     id("dev.kikugie.stonecutter")
 }
 
-stonecutter active "1.20.1-forge" /* [SC] DO NOT EDIT */
+stonecutter active "26.3-neoforge" /* [SC] DO NOT EDIT */
 
 // Biome templates are authoring inputs; Dejson writes the final biome resources for every node.
 allprojects {

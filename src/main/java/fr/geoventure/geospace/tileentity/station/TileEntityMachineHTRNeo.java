@@ -24,6 +24,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -275,7 +276,7 @@ public class TileEntityMachineHTRNeo extends TileEntityCooledBase implements Pro
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeLong(plasmaEnergySync);
         buf.writeBoolean(isOn);
@@ -287,7 +288,7 @@ public class TileEntityMachineHTRNeo extends TileEntityCooledBase implements Pro
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         // port: 1.7 read this into plasmaEnergy only, so the station computer always reported low plasma
         plasmaEnergy = plasmaEnergySync = buf.readLong();

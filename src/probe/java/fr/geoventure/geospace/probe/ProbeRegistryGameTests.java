@@ -73,7 +73,7 @@ public final class ProbeRegistryGameTests {
         named(errors, "bomblet kind", fr.geoventure.geontm.entity.projectile.EntityBombletZeta.KINDS, "geospace:jet", ProbeRecords.NAME);
         named(errors, "warhead type", fr.geoventure.geontm.items.weapon.ItemCustomMissilePart.WarheadType.REGISTRY, "geospace:apollo", ProbeRecords.NAME);
         named(errors, "missile fuel", fr.geoventure.geontm.items.weapon.ItemCustomMissilePart.FuelType.REGISTRY, "geospace:hydrazine", ProbeRecords.NAME);
-        named(errors, "FEL wavelength", ItemFELCrystal.EnumWavelengths.REGISTRY, "XRAY", "ntmprobe:far_uv");
+        named(errors, "FEL wavelength", ItemFELCrystal.EnumWavelengths.REGISTRY, "XRAY", "geoprobe:far_uv");
 
         // the two spectra interleave by strength (NTM: Space moved GAMMA and DRX up for its X-ray; the probe's sits below)
         var w = fr.geoventure.geontm.items.machine.ItemFELCrystal.EnumWavelengths.class;
@@ -86,7 +86,7 @@ public final class ProbeRegistryGameTests {
 
         // name-keyed tables of their own kind
         expect(errors, fr.geoventure.geontm.items.machine.ItemCassette.TrackType.byName("geospace:DISEMBODIED") != null
-                && fr.geoventure.geontm.items.machine.ItemCassette.TrackType.byName("ntmprobe:PROBE") == ProbeRecords.TRACK, "siren tracks");
+                && fr.geoventure.geontm.items.machine.ItemCassette.TrackType.byName("geoprobe:PROBE") == ProbeRecords.TRACK, "siren tracks");
         refused(errors, "siren track geospace:DISEMBODIED", () -> fr.geoventure.geontm.items.machine.ItemCassette.TrackType.register(
                 "geospace:DISEMBODIED", "x", null, fr.geoventure.geontm.items.machine.ItemCassette.SoundType.LOOP, 0, 1));
         expect(errors, fr.geoventure.geontm.items.machine.ItemRBMKRod.EnumBurnFunc.values().stream().anyMatch(f -> f.name().equals("SLOW_LINEAR"))
@@ -96,14 +96,14 @@ public final class ProbeRegistryGameTests {
         expect(errors, fr.geoventure.geontm.items.machine.ItemRBMKRod.EnumDepleteFunc.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE,
                 new com.google.gson.JsonPrimitive("CF_SLOPE")).result().isPresent()
                 && fr.geoventure.geontm.items.machine.ItemRBMKRod.EnumDepleteFunc.CODEC.parse(com.mojang.serialization.JsonOps.INSTANCE,
-                new com.google.gson.JsonPrimitive("ntmprobe:FLAT")).result().orElse(null) == ProbeRecords.DEPLETE, "RBMK depletion functions");
+                new com.google.gson.JsonPrimitive("geoprobe:FLAT")).result().orElse(null) == ProbeRecords.DEPLETE, "RBMK depletion functions");
         refused(errors, "RBMK depletion function CF_SLOPE", () -> fr.geoventure.geontm.items.machine.ItemRBMKRod.EnumDepleteFunc.register("CF_SLOPE", e -> e));
         expect(errors, fr.geoventure.geontm.inventory.material.Mats.matByName.containsKey("rich_magma")
                 && fr.geoventure.geontm.inventory.material.Mats.matByName.get("probium") == ProbeRecords.MATERIAL, "materials");
         refused(errors, "material rich_magma", () -> fr.geoventure.geontm.inventory.material.Mats.register(ProbeRecords.MATERIAL_ID + 1, "rich_magma"));
         refused(errors, "material id " + ProbeRecords.MATERIAL_ID, () -> fr.geoventure.geontm.inventory.material.Mats.register(ProbeRecords.MATERIAL_ID, "probium2"));
         expect(errors, fr.geoventure.geontm.hazard.HazardRegistry.getType(fr.geoventure.geocore.Ids.of("geospace", "neutron")) != null
-                && fr.geoventure.geontm.hazard.HazardRegistry.getType(fr.geoventure.geocore.Ids.of("ntmprobe", "probe")) == ProbeRecords.HAZARD, "hazard types");
+                && fr.geoventure.geontm.hazard.HazardRegistry.getType(fr.geoventure.geocore.Ids.of("geoprobe", "probe")) == ProbeRecords.HAZARD, "hazard types");
         refused(errors, "hazard type geospace:neutron", () -> fr.geoventure.geontm.hazard.HazardRegistry.registerType(
                 fr.geoventure.geocore.Ids.of("geospace", "neutron"), new ProbeRecords.ProbeHazard()));
         expect(errors, fr.geoventure.geospace.tileentity.dyson.TileEntityDysonLauncher.SPINLAUNCH == fr.geoventure.geontm.particle.helper.GeoNtmEffectNT.byName("geospace:spinlaunch")
@@ -119,9 +119,9 @@ public final class ProbeRegistryGameTests {
 
         // vanilla registries through GeoCore: both mods' entity types and mob effects
         expect(errors, BuiltInRegistries.MOB_EFFECT.getOptional(fr.geoventure.geocore.Ids.of("geospace", "nitan")).isPresent()
-                && BuiltInRegistries.MOB_EFFECT.getOptional(fr.geoventure.geocore.Ids.of("ntmprobe", "probe")).isPresent(), "mob effects");
+                && BuiltInRegistries.MOB_EFFECT.getOptional(fr.geoventure.geocore.Ids.of("geoprobe", "probe")).isPresent(), "mob effects");
         expect(errors, BuiltInRegistries.ENTITY_TYPE.getOptional(fr.geoventure.geocore.Ids.of("geospace", "entity_moon_cow")).isPresent()
-                && BuiltInRegistries.ENTITY_TYPE.getOptional(fr.geoventure.geocore.Ids.of("ntmprobe", "probe_cow")).isPresent(), "entity types");
+                && BuiltInRegistries.ENTITY_TYPE.getOptional(fr.geoventure.geocore.Ids.of("geoprobe", "probe_cow")).isPresent(), "entity types");
         finish(helper, errors, "registries");
     }
 
@@ -131,7 +131,7 @@ public final class ProbeRegistryGameTests {
         List<String> errors = new ArrayList<>();
         FluidType space = fr.geoventure.geospace.fluid.SpaceFluids.EARTHAIR;
         FluidType probe = ProbeRecords.PROBE_FUEL;
-        expect(errors, Fluids.byRegistryName(space.getRegistryName()) == space && Fluids.byRegistryName("ntmprobe:probe_fuel") == probe
+        expect(errors, Fluids.byRegistryName(space.getRegistryName()) == space && Fluids.byRegistryName("geoprobe:probe_fuel") == probe
                 && Fluids.networkId(space) != Fluids.networkId(probe) && !probe.isForeign(), "Fluids.register: both addons' fluids");
         // the probe's property file names a trait and a flag the probe registered
         ProbeRecords.ProbeTrait marker = probe.getTrait(ProbeRecords.ProbeTrait.class);
@@ -141,7 +141,7 @@ public final class ProbeRegistryGameTests {
                 Object.class, json -> new Object(), trait -> new com.google.gson.JsonObject()));
         refused(errors, "fluid flag geospace:uk", () -> fr.geoventure.geontm.inventory.fluid.FluidProperties.registerFlag("geospace:uk", new Object()));
 
-        // both patches of GEONTM's kerosene, in patch-namespace order: ntmprobe's, then ntmspace's (whose rocket trait wins)
+        // both patches of GEONTM's kerosene, in patch-namespace order: geoprobe's, then ntmspace's (whose rocket trait wins)
         checkKerosene(errors, "after the datapack load");
         // the same state from the jars' bundled patches before any world, whichever addon declared first
         var loaded = fr.geoventure.geontm.inventory.fluid.FluidProperties.patchFiles();
@@ -169,7 +169,7 @@ public final class ProbeRegistryGameTests {
     private static void data(GameTestHelper helper) {
         List<String> errors = new ArrayList<>();
         var level = helper.getLevel();
-        // value map patches: applied after GEONTM's file, by patch namespace (ntmprobe, then ntmspace)
+        // value map patches: applied after GEONTM's file, by patch namespace (geoprobe, then ntmspace)
         var fuel = fr.geoventure.geontm.api.data.DiFurnaceDataMaps.DIFURNACE_FUEL;
         Integer coke = fuel.get(item("geospace", "powder_coke_coal"));
         Integer feather = fuel.get(Items.FEATHER);
@@ -192,7 +192,7 @@ public final class ProbeRegistryGameTests {
         expect(errors, plant.getRecipe("chem.ammonia") != null && plant.getRecipe("chem.probe_gas") != null, "chemical plant rows of both addons");
         // NTM: Space's own table with the probe's row
         var alkylation = fr.geoventure.geospace.recipe.AlkylationRecipes.INSTANCE;
-        FluidType gas = Fluids.fromVanilla(BuiltInRegistries.FLUID.getOptional(fr.geoventure.geocore.Ids.of("ntmprobe", "probe_gas")).orElseThrow());
+        FluidType gas = Fluids.fromVanilla(BuiltInRegistries.FLUID.getOptional(fr.geoventure.geocore.Ids.of("geoprobe", "probe_gas")).orElseThrow());
         var probeRow = alkylation.getOutput(gas);
         expect(errors, alkylation.getOutput(Fluids.AROMATICS) != null && probeRow != null && probeRow.out2().type == ProbeRecords.PROBE_FUEL,
                 "geospace:alkylation: NTM: Space's aromatics row and the probe's row " + probeRow);
@@ -227,8 +227,8 @@ public final class ProbeRegistryGameTests {
         expect(errors, fr.geoventure.geocore.world.TimeOfDay.hasOwnClock(mun) && fr.geoventure.geocore.world.TimeOfDay.hasOwnClock(probe)
                 && !fr.geoventure.geocore.world.TimeOfDay.hasOwnClock(net.minecraft.world.level.Level.OVERWORLD), "TimeOfDay.ownClock");
         // world types: an overworld built from either addon's parameter list is stable, vanilla's preset is not a world type
-        expect(errors, stable(server, "geospace:martian") && stable(server, "ntmprobe:probe") && !stable(server, "minecraft:overworld"),
-                "WorldTypes: martian " + stable(server, "geospace:martian") + ", probe " + stable(server, "ntmprobe:probe"));
+        expect(errors, stable(server, "geospace:martian") && stable(server, "geoprobe:probe") && !stable(server, "minecraft:overworld"),
+                "WorldTypes: martian " + stable(server, "geospace:martian") + ", probe " + stable(server, "geoprobe:probe"));
         finish(helper, errors, "world");
     }
 

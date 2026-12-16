@@ -48,7 +48,7 @@ public final class SpaceDrinkItem extends CompatItem {
 
     @Override
     protected InteractionResult compatUse(Level level, Player player, InteractionHand hand) {
-        if (fr.geoventure.geontm.config.VersatileConfig.hasPotionSickness(player)) return InteractionResult.PASS;
+        if (fr.geoventure.geontm.config.VersatileConfig.hasPotionSickness(player)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
     }
@@ -72,7 +72,7 @@ public final class SpaceDrinkItem extends CompatItem {
         stack.shrink(1);
         ItemStack empty = container.get().getDefaultInstance();
         if (stack.isEmpty()) return empty;
-        if (!player.getInventory().add(empty)) player.drop(empty, false);
+        if (!player.getInventory().add(empty)) player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
         return stack;
     }
 

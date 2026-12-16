@@ -24,6 +24,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -173,14 +174,14 @@ public class TileEntityMachineLPW2Space extends TileEntityMachineLPW2 implements
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         writeSyncUnit(ENGINE_UNIT, buf);
         writeSyncUnit(PROPELLANT_UNIT, buf);
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         readSyncUnit(ENGINE_UNIT, buf);
         readSyncUnit(PROPELLANT_UNIT, buf);

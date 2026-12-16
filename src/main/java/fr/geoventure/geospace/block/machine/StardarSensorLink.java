@@ -46,11 +46,11 @@ public final class StardarSensorLink {
         }
 
         if (block instanceof MachineDishControl) {
-            if (ItemReactorSensor.getTarget(stack) == null) return InteractionResult.PASS;
+            if (ItemReactorSensor.getTarget(stack) == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
             // Get Core
             BlockPos core = MultiblockSurface.coreOfAny(level, pos);
-            if (core == null || !(level.getBlockEntity(core) instanceof TileEntityDishControl control)) return InteractionResult.PASS;
+            if (core == null || !(level.getBlockEntity(core) instanceof TileEntityDishControl control)) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
             // 1.7 reports success whether or not the link took
             if (!level.isClientSide()) {
@@ -68,7 +68,7 @@ public final class StardarSensorLink {
     private static void boop(Level level, @Nullable Player player, UseOnContext context) {
         if (player == null) return;
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.TECH_BOOP.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
-        player.swing(context.getHand());
+        player.swing(context.getHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
     }
 
     /** 1.7 {@code SendMessage}: {@code [<sensor name>] text}, the brackets and name dark aqua, the text green. */

@@ -25,6 +25,7 @@ import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -237,7 +238,7 @@ public class TileEntityOrbitalStation extends TileEntityMachineBase implements I
         for (int i = 0; i < getContainerSize(); i++) {
             ItemStack stack = getItem(i);
             if (!stack.isEmpty()) {
-                if (!player.getInventory().add(stack.copy())) player.drop(stack.copy(), false);
+                if (!player.getInventory().add(stack.copy())) player.drop(stack.copy(), false, net.minecraft.util.Prediction.SERVER_ONLY);
                 setItem(i, ItemStack.EMPTY);
             }
         }
@@ -284,7 +285,7 @@ public class TileEntityOrbitalStation extends TileEntityMachineBase implements I
     // ---------------------------------------------------------------------------------------- sync and save
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
 
         buf.writeBoolean(isCore() && station != null);
@@ -307,7 +308,7 @@ public class TileEntityOrbitalStation extends TileEntityMachineBase implements I
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
 
         if (buf.readBoolean()) OrbitalStation.clientStation = station = OrbitalStation.deserialize(buf);
@@ -321,7 +322,7 @@ public class TileEntityOrbitalStation extends TileEntityMachineBase implements I
         int count = buf.readVarInt();
         for (int i = 0; i < count; i++) {
             String id = buf.readUtf();
-            names.add(new ItemStack(BuiltInRegistries.ITEM.get(fr.geoventure.geocore.Ids.parse(id))).getHoverName().getString());
+            names.add(new ItemStack(BuiltInRegistries.ITEM.getValue(fr.geoventure.geocore.Ids.parse(id))).getHoverName().getString());
         }
         storedNames = names;
 

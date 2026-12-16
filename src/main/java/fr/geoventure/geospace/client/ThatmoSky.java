@@ -125,8 +125,8 @@ public final class ThatmoSky {
         pose.pushPose();
         pose.translate(-35, 4.5, 100);
         pose.scale(10, 10, 10);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F)); // glRotated(180, 0, 5, 0)
-        pose.mulPose(new org.joml.Quaternionf().rotateAxis(90F * Mth.DEG_TO_RAD, axis(-12, 5, 0)));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(180.0F)); // glRotated(180, 0, 5, 0)
+        fr.geoventure.geocore.render.Poses.rotate(pose, new org.joml.Quaternionf().rotateAxis(90F * Mth.DEG_TO_RAD, axis(-12, 5, 0)));
         // glColor4f(0, 0, 0, 1), blending off: black whatever the texture says
         sky.quads(Sky.Blend.ALPHA, 0F, 0F, 0F, 1F, quads);
         pose.popPose();

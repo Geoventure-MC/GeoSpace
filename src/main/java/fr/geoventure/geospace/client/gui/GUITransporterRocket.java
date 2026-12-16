@@ -9,11 +9,11 @@ import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import fr.geoventure.geocore.gui.MouseInput;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -30,7 +30,7 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public final class GUITransporterRocket extends CompatContainerScreen<ContainerTransporterRocket> {
 
-    private static final ResourceLocation TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_transporter.png");
+    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_transporter.png");
 
     private EditBox transporterName;
     private boolean dragging;
@@ -55,7 +55,7 @@ public final class GUITransporterRocket extends CompatContainerScreen<ContainerT
     }
 
     @Override
-    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         TileEntityTransporterRocket transporter = menu.transporter();
         if (dragging && (mouseX != lastMouseX || mouseY != lastMouseY)) mouseClickMove(mouseX, mouseY);
         lastMouseX = mouseX;
@@ -82,10 +82,10 @@ public final class GUITransporterRocket extends CompatContainerScreen<ContainerT
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {}
+    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
 
     @Override
-    protected void extractOwnTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+    protected void extractOwnTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         TileEntityTransporterRocket transporter = menu.transporter();
         if (transporter == null) return;
         for (int i = 0; i < 4; i++) {

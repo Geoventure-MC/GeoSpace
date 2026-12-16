@@ -50,7 +50,7 @@ public final class SpaceMachines {
     /** The properties every folded machine shares (cells must not suffocate or block the view). */
     public static BlockBehaviour.Properties machine(BlockBehaviour.Properties p, float hardness, float resistance) {
         return p.strength(hardness, resistance).sound(SoundType.METAL).requiresCorrectToolForDrops()
-                .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false).noOcclusion();
+                .isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false).noOcclusion();
     }
 
     public static final RegistryObject<MachineCryoDistill> MACHINE_CRYO_DISTILL = REG.<MachineCryoDistill>block(

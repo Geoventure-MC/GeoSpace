@@ -21,22 +21,29 @@ stonecutter {
 
         
         match("1.20.1", "forge")
+        match("26.3", "neoforge")
 
-        vcsVersion = "1.20.1-forge"
+        vcsVersion = "26.3-neoforge"
     }
 }
 
 rootProject.name = "GeoSpace"
 
-includeBuild(providers.gradleProperty("geocore.dir").orElse("../_wt-geocore-amont108").get()) {
+// Branche port-26.3 : GeoCore et GeoNTM des worktrees de portage voisins (D:\dev\port263).
+includeBuild(providers.gradleProperty("geocore.dir").orElse("../GeoCore").get()) {
     dependencySubstitution {
-        substitute(module("fr.geoventure:geocore-forge-1.20.1")).using(project(":1.20.1-forge"))
+        listOf("1.20.1-forge", "26.3-neoforge").forEach { node ->
+            val (mc, loader) = node.split('-', limit = 2)
+            substitute(module("fr.geoventure:geocore-$loader-$mc")).using(project(":$node"))
+        }
     }
 }
 
-includeBuild(providers.gradleProperty("geontm.dir").orElse("../_wt-geontm-amont108").get()) {
+includeBuild(providers.gradleProperty("geontm.dir").orElse("../GeoNTM").get()) {
     dependencySubstitution {
-        substitute(module("fr.geoventure.geontm:geontm-forge-1.20.1")).using(project(":1.20.1-forge"))
+        listOf("1.20.1-forge", "26.3-neoforge").forEach { node ->
+            val (mc, loader) = node.split('-', limit = 2)
+            substitute(module("fr.geoventure.geontm:geontm-$loader-$mc")).using(project(":$node"))
+        }
     }
 }
-

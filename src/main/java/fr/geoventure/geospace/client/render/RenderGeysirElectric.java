@@ -53,10 +53,10 @@ public final class RenderGeysirElectric extends GemBER<BlockGeysirElectric.Disch
 
         pose.pushPose();
         pose.translate(0.5D, 0D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(90F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(90F));
         // metadata 0
         pose.translate(0D, 0.5D, -0.5D);
-        pose.mulPose(Axis.XP.rotationDegrees(90F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(90F));
         pose.translate(0D, 0.5D, 0.5D);
 
         Vec3 beam = new Vec3(0, 0, -100 - scale);

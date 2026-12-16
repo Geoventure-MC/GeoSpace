@@ -16,7 +16,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.cow.Cow;
 
 /**
  * The probe's entries in every registry of records NTM: Space adds to (GEONTM's {@code NamedRegistry}s and the other
@@ -66,7 +66,7 @@ public final class ProbeRecords {
     public static fr.geoventure.geontm.hazard.type.IHazardType HAZARD;
     public static fr.geoventure.geontm.particle.helper.GeoNtmEffectNT PARTICLE;
     public static fr.geoventure.geontm.api.computer.ComputerComponents.Component<fr.geoventure.geontm.tileentity.machine.TileEntityMachineFluidTank> COMPONENT;
-    /** An GEONTM fluid of the probe's ({@code Fluids.register}), its properties in {@code data/ntmprobe/fluid_property}. */
+    /** An GEONTM fluid of the probe's ({@code Fluids.register}), its properties in {@code data/geoprobe/fluid_property}. */
     public static FluidType PROBE_FUEL;
 
     /** Material ids are runtime numbers (never saved); NTM: Space uses 24,000 and up. */
@@ -99,7 +99,7 @@ public final class ProbeRecords {
                 new LinkedHashMap<>();
         methods.put("getFill", (tank, args) -> new Object[] {tank.tank.getFill()});
         COMPONENT = fr.geoventure.geontm.api.computer.ComputerComponents.register(fr.geoventure.geontm.tileentity.machine.TileEntityMachineFluidTank.class,
-                "ntmprobe_tank", methods, () -> fr.geoventure.geontm.blocks.machine.ModMachineBlocks.machine_fluidtank.get());
+                "geoprobe_tank", methods, () -> fr.geoventure.geontm.blocks.machine.ModMachineBlocks.machine_fluidtank.get());
 
         // fluid traits: a parameterised trait and a flag, both usable in any fluid_property file and patch
         fr.geoventure.geontm.inventory.fluid.FluidProperties.registerTrait(ProbeTrait.NAME, ProbeTrait.class,
@@ -120,7 +120,7 @@ public final class ProbeRecords {
                 fr.geoventure.geocore.world.Spawns.Rule.MOB);
     }
 
-    /** The probe's fluid trait ({@code "traits": {"ntmprobe:marker": {"level": n}}}). */
+    /** The probe's fluid trait ({@code "traits": {"geoprobe:marker": {"level": n}}}). */
     public static final class ProbeTrait {
         public static final String NAME = ProbeEntry.MOD_ID + ":marker";
         public final int level;
@@ -130,7 +130,7 @@ public final class ProbeRecords {
         }
     }
 
-    /** The probe's fluid flag ({@code "flags": ["ntmprobe:inert"]}). */
+    /** The probe's fluid flag ({@code "flags": ["geoprobe:inert"]}). */
     public static final class ProbeFlag {
         public static final ProbeFlag INSTANCE = new ProbeFlag();
 

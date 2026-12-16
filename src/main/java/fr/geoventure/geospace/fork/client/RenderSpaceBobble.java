@@ -16,7 +16,7 @@ import fr.geoventure.geocore.render.SubmitSink;
 import fr.geoventure.geocore.render.gem.Gem;
 import fr.geoventure.geocore.render.gem.GemBER;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -37,7 +37,7 @@ public final class RenderSpaceBobble extends GemBER<BlockSpaceBobble.Bobble, Ren
         public long time;
     }
 
-    private static final ResourceLocation[] SKINS = new ResourceLocation[Type.VALUES.length];
+    private static final Identifier[] SKINS = new Identifier[Type.VALUES.length];
 
     static {
         for (Type type : Type.VALUES) SKINS[type.ordinal()] = Ids.of("geospace", "textures/models/trinkets/" + type.texture + ".png");
@@ -71,14 +71,14 @@ public final class RenderSpaceBobble extends GemBER<BlockSpaceBobble.Bobble, Ren
         pose.pushPose();
         pose.translate(0.5D, 0D, 0.5D);
         pose.scale(0.25F, 0.25F, 0.25F);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(state.yaw));
         renderBobble(pose, sink, state.type, state.time, state.lightCoords);
         pose.popPose();
     }
 
     /** 1.7 {@code renderBobble(type)}. */
     static void renderBobble(PoseStack pose, SubmitSink sink, Type type, long time, int light) {
-        ResourceLocation skin = SKINS[type.ordinal()];
+        Identifier skin = SKINS[type.ordinal()];
         boolean guy = type != Type.MRKIMKIMORA;
         RenderBobble.renderFigure(pose, sink, skin, type.skinLayers, guy, type.label, time, light);
         if (!guy) {

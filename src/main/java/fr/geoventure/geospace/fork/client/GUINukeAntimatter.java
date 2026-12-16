@@ -8,11 +8,11 @@ import fr.geoventure.geocore.gui.GuiDraw;
 import fr.geoventure.geocore.gui.KeyInput;
 import fr.geoventure.geocore.gui.MouseInput;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -23,7 +23,7 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUINukeAntimatter extends CompatContainerScreen<ContainerNukeAntimatter> {
 
-    private static final ResourceLocation TEXTURE = fr.geoventure.geocore.Ids.of("geospace", "textures/gui/weapon/blombschematic.png");
+    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of("geospace", "textures/gui/weapon/blombschematic.png");
 
     private EditBox timer;
 
@@ -84,7 +84,7 @@ public class GUINukeAntimatter extends CompatContainerScreen<ContainerNukeAntima
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         GuiDraw.text(graphics, font, title, imageWidth / 2 - font.width(title) / 2, 6, 0xFF404040, false);
         GuiDraw.text(graphics, font, playerInventoryTitle, 8, imageHeight - 96 + 2, 0xFF404040, false);
 
@@ -102,7 +102,7 @@ public class GUINukeAntimatter extends CompatContainerScreen<ContainerNukeAntima
     }
 
     @Override
-    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         GuiDraw.blit(graphics, TEXTURE, leftPos, topPos, 0F, 0F, imageWidth, imageHeight, 256, 256);
         TileEntityAntimatter bomb = menu.getAntimatter();
         if (bomb != null && bomb.started) GuiDraw.blit(graphics, TEXTURE, leftPos + 80, topPos + 85, 176F, 26F, 18, 18, 256, 256);

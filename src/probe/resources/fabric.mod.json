@@ -1,6 +1,6 @@
 {
     "schemaVersion": 1,
-    "id": "ntmprobe",
+    "id": "geoprobe",
     "version": "${mod_version}",
     "name": "NTM Probe (dev only)",
     "description": "A second addon, never shipped: it hooks the same GEONTM extension points as NTM: Space so that two addons are tested together.",

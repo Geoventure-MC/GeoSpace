@@ -1,0 +1,8 @@
+{
+  "fluid.geoprobe.probe_gas": "Probe Gas",
+  "geoprobefluid.probe_gas": "Probe Gas",
+  "geoprobefluid.probe_fuel": "Probe Fuel",
+  "entity.geoprobe.probe_cow": "Probe Cow",
+  "effect.geoprobe.probe": "Probe",
+  "generator.geoprobe.probe": "Probe World"
+}

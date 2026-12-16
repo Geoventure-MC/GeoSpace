@@ -137,9 +137,9 @@ public final class CelestialSkyObjects {
         PoseStack pose = sky.pose();
         pose.pushPose();
         pose.translate(0.0F, 100.0F, 0.0F);
-        pose.mulPose(Axis.ZP.rotationDegrees((float) -angle));
-        pose.mulPose(Axis.XP.rotationDegrees(90.0F - body.rings[0]));
-        pose.mulPose(Axis.YP.rotationDegrees((float) angle));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees((float) -angle));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(90.0F - body.rings[0]));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees((float) angle));
         // 1.7 drew it with culling off: both windings, of which the camera sees one
         sky.texturedQuads(RINGS, Sky.Blend.ADDITIVE, body.rings[2], body.rings[3], body.rings[4], visibility, bothFaces(quad, 5));
         pose.popPose();
@@ -153,9 +153,9 @@ public final class CelestialSkyObjects {
         if (body.rings == null) return;
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(body.axialTilt - body.rings[0]));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(body.axialTilt - body.rings[0]));
         pose.translate(0, -100, 0);
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(-90.0F));
         float ringSize = 200;
         float offset = -20.0F;
         sky.texturedQuads(RINGS, Sky.Blend.ADDITIVE, body.rings[2], body.rings[3], body.rings[4], visibility,
@@ -293,7 +293,7 @@ public final class CelestialSkyObjects {
 
             pose.pushPose();
             pose.translate(randomX * -0.05, 0, randomZ * -0.05);
-            pose.mulPose(Axis.YP.rotationDegrees(randomRotation * d.destProgress * 0.05F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(randomRotation * d.destProgress * 0.05F));
             float q = (float) (size * random.nextDouble() * 0.1);
             sky.texturedQuads(surface, Sky.Blend.ADDITIVE, 1, 1, 1, 1,
                     -q, 100, -q, uMin, vMin, q, 100, -q, uMax, vMin, q, 100, q, uMax, vMax, -q, 100, q, uMin, vMax);
@@ -301,7 +301,7 @@ public final class CelestialSkyObjects {
 
             pose.pushPose();
             pose.translate(randomX * 0.04, 0, randomZ * 0.04);
-            pose.mulPose(Axis.YP.rotationDegrees(randomRotation * d.destProgress * 0.05F));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(randomRotation * d.destProgress * 0.05F));
             q = (float) (size * random.nextDouble() * 0.07);
             sky.texturedQuads(DESTROYED, Sky.Blend.ADDITIVE, 1, 1, 1, 1,
                     -q, 100, -q, uMin, vMin, q, 100, -q, uMax, vMin, q, 100, q, uMax, vMax, -q, 100, q, uMin, vMax);
@@ -384,9 +384,9 @@ public final class CelestialSkyObjects {
         float renderAltitude = Math.max(1.0F, altitude);
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(solarAngle * -360.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(inclination));
-        pose.mulPose(Axis.XP.rotationDegrees(orbitAngle));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(solarAngle * -360.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(inclination));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(orbitAngle));
         float size = 0.5F;
         sky.texturedQuads(SATELLITE, Sky.Blend.ADDITIVE, r, g, b, blinkAlpha(blinking, blinkPeriod),
                 -size, renderAltitude, -size, 0, 0,
@@ -403,8 +403,8 @@ public final class CelestialSkyObjects {
         float alpha = 0.35F * blinkAlpha(blinking, blinkPeriod);
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(solarAngle * -360.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees(inclination));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(solarAngle * -360.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(inclination));
         float[] loop = new float[72 * 3];
         for (int i = 0; i < 72; i++) {
             double angle = Math.PI * 2.0D * i / 72.0D;
@@ -448,11 +448,11 @@ public final class CelestialSkyObjects {
         double ticks = (double) (System.currentTimeMillis() % (1600 * 50)) / 50;
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(solarAngle * -360.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(-40.0F + (float) (seed % 800) * 0.1F - 5.0F));
-        pose.mulPose(Axis.YP.rotationDegrees((float) (seed % 50) * 0.1F - 20.0F));
-        pose.mulPose(Axis.ZP.rotationDegrees((float) (seed % 80) * 0.1F - 2.5F));
-        pose.mulPose(Axis.XP.rotationDegrees((float) ((ticks / 1600.0D) * -360.0D)));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(solarAngle * -360.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(-40.0F + (float) (seed % 800) * 0.1F - 5.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees((float) (seed % 50) * 0.1F - 20.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees((float) (seed % 80) * 0.1F - 2.5F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees((float) ((ticks / 1600.0D) * -360.0D)));
         float size = 0.8F;
         sky.texturedQuads(STATION, Sky.Blend.ADDITIVE, 0.8F, 1, 1, 1,
                 -size, 100, -size, 0, 0,

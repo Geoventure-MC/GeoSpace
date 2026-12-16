@@ -198,7 +198,7 @@ public final class StructureGameTests {
         int spacing = BodyStructures.spacing();
         for (BodyStructures.Body body : BodyStructures.Body.values()) {
             BiomeLayers17 layers = body.layered == null ? null : body.layered.layers().apply(SEED);
-            ConfigSpreadPlacement placement = new ConfigSpreadPlacement(Vec3i.ZERO, StructurePlacement.FrequencyReductionMethod.DEFAULT,
+            ConfigSpreadPlacement placement = new ConfigSpreadPlacement(Vec3i.ZERO, net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT,
                     1.0F, body.salt(), Optional.empty(), "ntm");
             Map<String, Integer> counts = new TreeMap<>();
             Map<String, String> first = new TreeMap<>();

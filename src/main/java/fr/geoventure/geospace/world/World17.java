@@ -87,7 +87,7 @@ final class World17 {
 
     /** Marks a block for its chunk's post-processing, which runs its shape update once the chunk is complete. */
     void postProcess(int x, int y, int z) {
-        if (exists(x, y, z)) level.getChunk(pos.set(x, y, z)).markPosForPostprocessing(pos.immutable());
+        if (exists(x, y, z)) level.getChunk(pos.set(x, y, z)).markPosForPostProcessing(pos.immutable());
     }
 
     /**
@@ -97,7 +97,7 @@ final class World17 {
     int heightValue(int x, int z) {
         for (int y = maxY - 1; y >= minY; y--) {
             BlockState state = get(x, y, z);
-            if (!state.isAir() && (state.blocksMotion() || !state.getFluidState().isEmpty())) return y + 1;
+            if (!state.isAir() && (state.isSolid() || !state.getFluidState().isEmpty())) return y + 1;
         }
         return 0;
     }
@@ -106,7 +106,7 @@ final class World17 {
     int topSolidOrLiquid(int x, int z) {
         for (int y = maxY - 1; y >= minY + (legacyBounds ? 1 : 0); y--) {
             BlockState state = get(x, y, z);
-            if (state.blocksMotion() && !state.is(BlockTags.LEAVES)
+            if (state.isSolid() && !state.is(BlockTags.LEAVES)
                     && !state.is(fr.geoventure.geospace.registry.LaytheTektoBlocks.RUBBER_LEAVES.get())
                     && !state.is(fr.geoventure.geospace.registry.LaytheTektoBlocks.PET_LEAVES.get())) return y + 1;
         }

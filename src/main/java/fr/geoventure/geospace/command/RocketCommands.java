@@ -112,7 +112,7 @@ public final class RocketCommands {
         ItemStack drive = new ItemStack(RocketItems.drive(body));
         RocketItems.DRIVE.set(drive, DriveData.EMPTY.withCoordinates(IntegerArgumentType.getInteger(context, "x"),
                 IntegerArgumentType.getInteger(context, "z")).withProcessed(true));
-        if (!player.getInventory().add(drive)) player.drop(drive, false);
+        if (!player.getInventory().add(drive)) player.drop(drive, false, net.minecraft.util.Prediction.SERVER_ONLY);
         context.getSource().sendSuccess(() -> Component.literal("Drive to " + body.key()), false);
         return 1;
     }

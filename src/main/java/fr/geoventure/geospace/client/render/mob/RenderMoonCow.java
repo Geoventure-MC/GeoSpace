@@ -19,7 +19,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 /**
@@ -41,7 +41,7 @@ public class RenderMoonCow extends CompatMobRenderer<EntityMoonCow, RenderMoonCo
     }
 
     @Override
-    protected ResourceLocation texture(State state) {
+    protected Identifier texture(State state) {
         return SpaceMobModels.MOON_COW;
     }
 
@@ -58,8 +58,8 @@ public class RenderMoonCow extends CompatMobRenderer<EntityMoonCow, RenderMoonCo
         RenderObjMob.livingFrame(state, poseStack, flipDegrees(), state.isBaby ? 0.5F : 1F);
         float f5 = 0.0625F;
         poseStack.translate(0F * f5, 4F * f5, -8F * f5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot));
-        poseStack.mulPose(Axis.XP.rotationDegrees(state.xRot));
+        fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.YP.rotationDegrees(state.yRot));
+        fr.geoventure.geocore.render.Poses.rotate(poseStack, Axis.XP.rotationDegrees(state.xRot));
         poseStack.translate(0F, 0F, -0.25F);
         poseStack.scale(0.7F, 0.7F, 0.7F);
         int light = state.lightCoords;

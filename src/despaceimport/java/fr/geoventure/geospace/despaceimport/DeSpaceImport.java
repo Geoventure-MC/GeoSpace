@@ -2,7 +2,7 @@ package fr.geoventure.geospace.despaceimport;
 
 import fr.geoventure.geospace.NtmSpace;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
@@ -29,7 +29,7 @@ public final class DeSpaceImport {
 
     @SubscribeEvent
     public static void register(RegisterEvent event) {
-        event.register(Registries.LOOT_NUMBER_PROVIDER_TYPE, ResourceLocation.fromNamespaceAndPath("geospace_de", "wand_loot_scaled"),
+        event.register(Registries.LOOT_NUMBER_PROVIDER_TYPE, Identifier.fromNamespaceAndPath("geospace_de", "wand_loot_scaled"),
                 () -> WandLootScaled.TYPE);
     }
 }

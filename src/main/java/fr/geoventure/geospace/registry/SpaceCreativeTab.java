@@ -15,7 +15,7 @@ import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -59,7 +59,7 @@ public final class SpaceCreativeTab {
             for (GeoNtmTab tab : GROUP_ORDER) {
                 for (ItemStack stack : ModTabs.displayStacks(ModTabs.get(tab).getKey())) {
                     if (stack.isEmpty()) continue;
-                    ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+                    Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
                     if (id == null || !NtmSpace.MOD_ID.equals(id.getNamespace())) continue;
                     acceptUnique(seen, entries, stack.copy());
                 }
@@ -67,7 +67,7 @@ public final class SpaceCreativeTab {
             // 2. Reste des items GeoSpace (œufs d'apparition, cultures, objets spéciaux)
             for (Item item : BuiltInRegistries.ITEM) {
                 if (item == Items.AIR || seen.containsKey(item)) continue;
-                ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+                Identifier id = BuiltInRegistries.ITEM.getKey(item);
                 if (id == null || !NtmSpace.MOD_ID.equals(id.getNamespace())) continue;
                 ItemStack stack = new ItemStack(item);
                 if (!stack.isEmpty()) acceptUnique(seen, entries, stack);

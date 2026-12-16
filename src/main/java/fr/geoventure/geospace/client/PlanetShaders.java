@@ -205,7 +205,7 @@ public final class PlanetShaders {
         float s = sunSize * 3.0F; // withShader(blackhole.frag, 3)
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(-90.0F));
         float[] params = new float[1];
         params[0] = time;
         sky.shaderQuads(BLACK_HOLE, Sky.Blend.ALPHA, true, params, new Sky.Texture[] {NOISE}, quad(s));
@@ -228,7 +228,7 @@ public final class PlanetShaders {
         PoseStack pose = sky.pose();
         pose.pushPose();
         pose.scale(194.5F, 70.5F, 94.5F);
-        pose.mulPose(Axis.ZP.rotationDegrees(90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(90.0F));
         sky.shaderQuads(FLESH, Sky.Blend.ALPHA, false, new float[] {fleshTime}, new Sky.Texture[] {NOISE}, geometry);
         pose.popPose();
         fleshTime = time * 0.05F;

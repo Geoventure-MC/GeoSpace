@@ -1,5 +1,7 @@
 package fr.geoventure.geospace.probe;
 
+import net.minecraft.world.entity.EntityTypes;
+
 import fr.geoventure.geontm.api.environment.Environment;
 import fr.geoventure.geontm.handler.ArmorUtil;
 import fr.geoventure.geontm.hazard.transformer.HazardTransformerRadiationNBT;
@@ -174,7 +176,7 @@ public final class ProbeHookGameTests {
         ServerLevel kerbin = helper.getLevel();
         List<String> errors = new ArrayList<>();
         BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
-        Entity cow = fr.geoventure.geocore.registry.Entities.createDetached(EntityType.COW, kerbin);
+        Entity cow = fr.geoventure.geocore.registry.Entities.createDetached(EntityTypes.COW, kerbin);
         try {
             // NTM: Space's own answers on Kerbin, asked of its listeners alone
             Verdict spaceBreath = Verdict.first(space(Environment.BREATHING), l -> l.breathe(kerbin, at, 0));
@@ -304,14 +306,14 @@ public final class ProbeHookGameTests {
         List<String> errors = new ArrayList<>();
         try {
             // RAD_IMMUNE: NTM: Space took the ocelot's immunity (DENY); the probe's ALLOW in its earlier phase gives it back
-            Entity ocelot = fr.geoventure.geocore.registry.Entities.createDetached(EntityType.OCELOT, level);
-            Entity zombie = fr.geoventure.geocore.registry.Entities.createDetached(EntityType.ZOMBIE, level);
+            Entity ocelot = fr.geoventure.geocore.registry.Entities.createDetached(EntityTypes.OCELOT, level);
+            Entity zombie = fr.geoventure.geocore.registry.Entities.createDetached(EntityTypes.ZOMBIE, level);
             boolean before = fr.geoventure.geontm.util.ContaminationUtil.isRadImmune(ocelot);
             ProbeMarks.entity("rad_immune", ocelot, Verdict.ALLOW);
             expect(errors, !before && fr.geoventure.geontm.util.ContaminationUtil.isRadImmune(ocelot)
                     && fr.geoventure.geontm.util.ContaminationUtil.isRadImmune(zombie), "RAD_IMMUNE: ocelot " + before + " / marked / zombie");
             // HAZMAT: anyone may say yes
-            var pig = (net.minecraft.world.entity.LivingEntity) fr.geoventure.geocore.registry.Entities.createDetached(EntityType.PIG, level);
+            var pig = (net.minecraft.world.entity.LivingEntity) fr.geoventure.geocore.registry.Entities.createDetached(EntityTypes.PIG, level);
             boolean bare = fr.geoventure.geontm.handler.ArmorUtil.checkForHazmat(pig);
             ProbeMarks.entity("hazmat", pig, true);
             expect(errors, !bare && fr.geoventure.geontm.handler.ArmorUtil.checkForHazmat(pig), "HAZMAT: " + bare);
@@ -337,8 +339,8 @@ public final class ProbeHookGameTests {
             int spaceLine = -1, probeLine = -1;
             for (int i = 0; i < lines.size(); i++) {
                 if (lines.get(i).getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
-                        && t.getKey().equals("geiger.ntmspace.playerAct")) spaceLine = i;
-                if (lines.get(i).getString().equals("ntmprobe geiger line")) probeLine = i;
+                        && t.getKey().equals("geiger.geospace.playerAct")) spaceLine = i;
+                if (lines.get(i).getString().equals("geoprobe geiger line")) probeLine = i;
             }
             expect(errors, spaceLine >= 0 && probeLine > spaceLine, "GEIGER_LINES: NTM: Space at " + spaceLine + ", probe at " + probeLine);
             // OFFERS: both addons' offers, the probe's after NTM: Space's

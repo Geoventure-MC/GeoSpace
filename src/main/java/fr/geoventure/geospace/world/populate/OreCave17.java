@@ -4,7 +4,7 @@ import fr.geoventure.geocore.Ids;
 import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.RandomSupport;
@@ -93,7 +93,7 @@ public final class OreCave17 {
                          Optional<BlockState> stalactite, Optional<BlockState> stalagmite,
                          RuleTest replaceable,
                          double threshold, int rangeMult, int maxRange, int yLevel,
-                         ResourceLocation domain, boolean exposedByFluid) {}
+                         Identifier domain, boolean exposedByFluid) {}
 
     /** Legacy producers own their ore-hash seed rather than a named domain; their domain is absent. */
     public Config configuration(Block stone) {
@@ -119,11 +119,11 @@ public final class OreCave17 {
         long seed = RandomSupport.mixStafford13(dimensionSeed ^ identifierSalt(config.domain()));
         var sampler = new Noise17Perlin(new Random(seed), 2);
         cave.generateBand(world, origin.getX() & ~15, origin.getZ() & ~15, world.worldRandom(),
-                state -> config.replaceable().test(state, random), sampler, level);
+                state -> config.replaceable().test(state, origin, random), sampler, level);
         return true;
     }
 
-    private static long identifierSalt(ResourceLocation id) {
+    private static long identifierSalt(Identifier id) {
         var hash = RandomSupport.seedFromHashOf(id.toString());
         return RandomSupport.mixStafford13(hash.seedLo() ^ Long.rotateLeft(hash.seedHi(), 29));
     }

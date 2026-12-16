@@ -760,6 +760,9 @@ public final class BedrockSatelliteGameTests {
                 "geontm:satellite_miner_lunar", "geontm:sat_gerald", "geontm:satellite_precision_laser", "geontm:satellite_detector",
                 "geontm:satellite_ray_scan", "geontm:satellite_science", "geospace:sat_dyson_relay", "geontm:sat_coord",
                 "geontm:sat_designator", "geontm:sat_relay");
+        // GEONTM's Perimetre hides some of its items from the creative tabs (sat_gerald among them): leave them out.
+        expected = expected.stream().filter(id -> !id.startsWith("geontm:")
+                || fr.geoventure.geontm.perimetre.Perimetre.visibleEnCreatif(id.substring("geontm:".length()))).toList();
         int start = ids.indexOf(expected.get(0));
         List<String> found = start < 0 ? List.of() : ids.subList(start, Math.min(ids.size(), start + expected.size()));
         if (!found.equals(expected)) {

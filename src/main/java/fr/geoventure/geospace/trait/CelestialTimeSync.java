@@ -7,7 +7,7 @@ import fr.geoventure.geocore.net.GeoCoreCodec;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.net.GeoCorePayload;
 import fr.geoventure.geocore.platform.Lifecycle;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -24,7 +24,7 @@ public final class CelestialTimeSync {
         public Payload {
             if (multiplier < 1) throw new IllegalArgumentException("Invalid celestial time multiplier: " + multiplier);
         }
-        @Override public ResourceLocation id() { return CODEC.id(); }
+        @Override public Identifier id() { return CODEC.id(); }
     }
 
     public static final GeoCoreCodec<Payload> CODEC = GeoCoreCodec.of(Payload.class,

@@ -5,7 +5,7 @@ import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.net.GeoCoreCodec;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.net.GeoCorePayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * The pilot's jump key (1.7 {@code rider.isJumping}, which the server read from the vehicle input packet). The input
@@ -18,7 +18,7 @@ public final class RocketInputs {
 
     public record Jump() implements GeoCorePayload {
         @Override
-        public ResourceLocation id() {
+        public Identifier id() {
             return CODEC.id();
         }
     }

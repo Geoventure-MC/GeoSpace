@@ -11,7 +11,7 @@ import fr.geoventure.harness.api.*;
  *   <li>breathing: a vanilla furnace with coal lights on Kerbin and stays unlit on the Mun (no air), while lava
  *       still lights it there (GEONTM {@code Environment.BREATHING} through GeoCore {@code Furnaces.IGNITION});</li>
  *   <li>a coal furnace lights on the Mun where the probe addon seals the spot: its hook phase is ordered before NTM:
- *       Space's ({@code /ntmprobe seal});</li>
+ *       Space's ({@code /geoprobe seal});</li>
  *   <li>a powered GEONTM fan blows an item away on Kerbin and moves nothing on the Mun (hbm-space: no air, no fan);</li>
  *   <li>screenshots: 00-mun-surface, 01-mun-furnaces, 02-kerbin-furnace, the Mun's sky 03-zenith and 04-horizons
  *       (stars, sun and flare, Kerbin with its phase, the other bodies as points).</li>
@@ -83,7 +83,7 @@ public final class MunSlice implements Scenario {
         furnace(c, 3, Y + 1, 0, "minecraft:coal");
         furnace(c, 3, Y + 1, 2, "minecraft:lava_bucket");
         // the probe addon's sealed spot: its hook phase runs before NTM: Space's, so a fire breathes there
-        c.cmd("ntmprobe seal 3 " + (Y + 1) + " 4");
+        c.cmd("geoprobe seal 3 " + (Y + 1) + " 4");
         furnace(c, 3, Y + 1, 4, "minecraft:coal");
         c.waitTicks(40);
         boolean munSealedLit = lit(c, 3, Y + 1, 4);

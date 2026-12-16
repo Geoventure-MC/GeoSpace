@@ -180,9 +180,9 @@ public final class WarSky implements Skyboxes.Skybox {
         if (railguns.isEmpty()) return;
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees(body.axialTilt));
-        pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
-        pose.mulPose(Axis.XP.rotationDegrees(solarAngle * 360.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(body.axialTilt));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(-90.0F));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(solarAngle * 360.0F));
         for (WarSatellites.Railgun railgun : railguns) railgun(sky, railgun.freq(), railgun.interp());
         pose.popPose();
     }
@@ -222,7 +222,7 @@ public final class WarSky implements Skyboxes.Skybox {
         beam(sky, false, (int) (time / 5) % 1000, 35, 0.2F, 6, (float) 0.2 * 0.1F, alped, length);
         pose.popPose();
 
-        pose.mulPose(Axis.ZP.rotationDegrees(-90));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.ZP.rotationDegrees(-90));
         sky.texturedQuads(RAILGUN, Sky.Blend.ALPHA, 1F, 1F, 1F, 1F, railgunQuads());
         pose.popPose();
     }
@@ -242,7 +242,7 @@ public final class WarSky implements Skyboxes.Skybox {
         if (length <= 0) return; // 1.7 drew zero-length prisms
         PoseStack pose = sky.pose();
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(180));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(180));
         Random rand = new Random(start);
         double segLength = length / segments;
         double lastX = 0, lastY = 0, lastZ = 0;
@@ -323,16 +323,16 @@ public final class WarSky implements Skyboxes.Skybox {
             pose.pushPose();
             pose.translate(projectile.getTranslateX() + 70, projectile.getTranslateY(), projectile.getTranslateZ() + 50);
             pose.scale(thing, thing, thing);
-            pose.mulPose(first);
-            pose.mulPose(second);
+            fr.geoventure.geocore.render.Poses.rotate(pose, first);
+            fr.geoventure.geocore.render.Poses.rotate(pose, second);
             plane(sky, SHOCKWAVE, Sky.Blend.ADDITIVE, alpd);
             pose.popPose();
 
             pose.pushPose();
             pose.translate(projectile.getTranslateX() + 70, projectile.getTranslateY(), projectile.getTranslateZ() + 50);
             pose.scale(thing * 0.4F, thing * 0.4F, thing * 0.4F);
-            pose.mulPose(first);
-            pose.mulPose(second);
+            fr.geoventure.geocore.render.Poses.rotate(pose, first);
+            fr.geoventure.geocore.render.Poses.rotate(pose, second);
             plane(sky, CENS, Sky.Blend.ADDITIVE, alpd);
             pose.popPose();
         }
@@ -369,8 +369,8 @@ public final class WarSky implements Skyboxes.Skybox {
             float scalar = (float) (quadratic / offsetLength);
             pose.scale(scalar, scalar, scalar);
 
-            pose.mulPose(Axis.YP.rotationDegrees(180.0F - viewY));
-            pose.mulPose(Axis.XP.rotationDegrees(-viewX));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(180.0F - viewY));
+            fr.geoventure.geocore.render.Poses.rotate(pose, Axis.XP.rotationDegrees(-viewX));
 
             if (meteor.type == MeteorType.SMOKE) {
                 // renderSmoke: glColor4f(0.6 dark, 0.6 dark, dark, 1) overrides the earlier glColor4d(1, 0, 0, 1)

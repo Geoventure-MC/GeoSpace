@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import fr.geoventure.geontm.world.feature.compat.OreConfiguration;
 
 /** Bedrock oil's shared column dressing against a loaded world, with the caller's explicit surface targets. */
 public final class OilSurfaceScarring {
@@ -19,7 +19,7 @@ public final class OilSurfaceScarring {
     public static void addBedrockOilSpot(WorldGenLevel level, RandomSource random, int x, int z, int width, int count,
                                         List<OreConfiguration.TargetBlockState> scars) {
         var pos = new BlockPos.MutableBlockPos();
-        int bottom = level.getMinBuildHeight();
+        int bottom = level.getMinY();
         int top = bottom + level.getHeight() - 1;
         var surface = new MapGenBedrockOil17.Surface() {
             @Override public boolean fullCube(int x, int y, int z) {
@@ -40,7 +40,7 @@ public final class OilSurfaceScarring {
             @Override public boolean scar(int x, int y, int z) {
                 var state = level.getBlockState(pos.set(x, y, z));
                 for (var scar : scars) {
-                    if (scar.target.test(state, random)) { level.setBlock(pos, scar.state, 2); return true; }
+                    if (scar.target.test(state, pos, random)) { level.setBlock(pos, scar.state, 2); return true; }
                 }
                 return false;
             }

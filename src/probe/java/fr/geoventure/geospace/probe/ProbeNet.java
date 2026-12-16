@@ -4,12 +4,12 @@ import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.net.GeoCoreCodec;
 import fr.geoventure.geocore.net.GeoCoreNetwork;
 import fr.geoventure.geocore.net.GeoCorePayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
  * The probe's own play payload beside NTM: Space's: declared in {@code declare()}, flushed once by GeoCore for every
- * mod. {@code /ntmprobe ping <n>} sends it; the client keeps the last value for the harness query.
+ * mod. {@code /geoprobe ping <n>} sends it; the client keeps the last value for the harness query.
  */
 public final class ProbeNet {
 
@@ -17,7 +17,7 @@ public final class ProbeNet {
 
     public record Ping(int value) implements GeoCorePayload {
         @Override
-        public ResourceLocation id() {
+        public Identifier id() {
             return CODEC.id();
         }
     }

@@ -14,6 +14,6 @@ public final class Altitude {
 
     /** {@code y} as those heights read it: lowered by how far this level's build top exceeds vanilla's. */
     public static double of(Level level, double y) {
-        return y - Math.max(0, level.getMaxBuildHeight() - VANILLA_TOP);
+        return y - Math.max(0, level.getMaxY() + 1 - VANILLA_TOP);
     }
 }

@@ -38,6 +38,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.LivingEntity;
@@ -158,7 +159,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
         LaunchPadRocket block = RocketBlocks.LAUNCH_PAD_ROCKET.get();
         var old = new LongOpenHashSet();
         LaunchPadRocket.visitTower(worldPosition, facing(), tower, (pos, ignored) -> old.add(pos.asLong()));
-        tower = Math.min(newHeight, level.getMaxBuildHeight() - worldPosition.getY() - 3);
+        tower = Math.min(newHeight, level.getMaxY() + 1 - worldPosition.getY() - 3);
         var next = new LongOpenHashSet();
         LaunchPadRocket.visitTower(worldPosition, facing(), tower, (pos, ignored) -> next.add(pos.asLong()));
         for (long pos : old) if (!next.contains(pos)) block.removeDynamicCell(level, worldPosition, BlockPos.of(pos));
@@ -444,7 +445,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
     // ---------------------------------------------------------------------------------------- sync and save
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
 
         buf.writeLong(power);
@@ -466,7 +467,7 @@ public class TileEntityLaunchPadRocket extends TileEntityMachineBase implements 
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
 
         power = buf.readLong();

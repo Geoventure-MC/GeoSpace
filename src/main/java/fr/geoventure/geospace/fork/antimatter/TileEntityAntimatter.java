@@ -15,6 +15,7 @@ import fr.geoventure.geocore.world.Compat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
@@ -219,7 +220,7 @@ public class TileEntityAntimatter extends TileEntityNukeBomb implements IControl
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buffer) {
+    public void serialize(RegistryFriendlyByteBuf buffer) {
         super.serialize(buffer);
         buffer.writeInt(timer);
         buffer.writeBoolean(started);
@@ -228,7 +229,7 @@ public class TileEntityAntimatter extends TileEntityNukeBomb implements IControl
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buffer) {
+    public void deserialize(RegistryFriendlyByteBuf buffer) {
         super.deserialize(buffer);
         timer = buffer.readInt();
         started = buffer.readBoolean();

@@ -54,7 +54,7 @@ public final class StationBlocks {
             Variants.uniform("cell", "false", "true")));
 
     private static BlockBehaviour.Properties dummyable(BlockBehaviour.Properties p) {
-        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos) -> false).noOcclusion();
+        return p.isSuffocating((state, world, pos) -> false).isViewBlocking((state, world, pos, viewBox) -> false).noOcclusion();
     }
 
     /** 1.7: {@code setBlockUnbreakable().setResistance(Float.POSITIVE_INFINITY)}, no creative tab. */

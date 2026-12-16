@@ -25,6 +25,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -175,8 +176,8 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
                 boolean fullyGrown = false;
                 if (Plants.isValidBonemealTarget(growable, level, at, plant)) { // should consume bonemeal, if not, assume fully grown
                     if (fertilizer > 0 && rand.nextInt(60) == 0) {
-                        if (growable.isBonemealSuccess(level, rand, at, plant)) { // does bonemeal apply
-                            growable.performBonemeal(level, rand, at, plant);
+                        if (growable.isBonemealSuccess(level, rand, at, plant, net.minecraft.world.level.block.BonemealSource.INTERACTION)) { // does bonemeal apply
+                            growable.performBonemeal(level, rand, at, plant, net.minecraft.world.level.block.BonemealSource.INTERACTION);
                             level.levelEvent(1505, at, 0); // 1.7 playAuxSFX(2005): the bone meal particles
                         }
                         // now consume the bonemeal
@@ -326,7 +327,7 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot >= 3; }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         for (FluidTankNTM tank : tanks) tank.serialize(buf);
         buf.writeLong(power);
@@ -334,7 +335,7 @@ public class TileEntityHydroponic extends TileEntityMachineBase implements MenuP
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         for (FluidTankNTM tank : tanks) tank.deserialize(buf);
         power = buf.readLong();

@@ -5,7 +5,7 @@ import fr.geoventure.geospace.entity.rocket.RocketEntities;
 import fr.geoventure.geospace.rocket.RocketStruct;
 import fr.geoventure.geocore.gui.GuiEntities;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
@@ -23,7 +23,7 @@ final class RocketPreview {
     private @Nullable EntityRideableRocket entity;
     private @Nullable RocketStruct shown;
 
-    void draw(GuiGraphics graphics, RocketStruct rocket, int x0, int y0, int x1, int y1, int originX, int originY,
+    void draw(GuiGraphicsExtractor graphics, RocketStruct rocket, int x0, int y0, int x1, int y1, int originX, int originY,
               double scale, double offset) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null) return;

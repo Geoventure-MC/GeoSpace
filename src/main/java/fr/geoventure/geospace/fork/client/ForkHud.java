@@ -5,8 +5,8 @@ import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.client.Hud;
 import fr.geoventure.geocore.gui.GuiDraw;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -19,17 +19,17 @@ public final class ForkHud {
 
     private ForkHud() {}
 
-    private static final ResourceLocation FLASHBANG = Ids.of("geospace", "textures/misc/overlay_flashbang.png");
-    private static final ResourceLocation TAINT_BAR = Ids.of("geospace", "textures/misc/overlay_taint_bar.png");
+    private static final Identifier FLASHBANG = Ids.of("geospace", "textures/misc/overlay_flashbang.png");
+    private static final Identifier TAINT_BAR = Ids.of("geospace", "textures/misc/overlay_taint_bar.png");
 
     public static void init() {
         Hud.addBeforeChat("geospace", "fork_effects", ForkHud::render);
     }
 
-    private static void render(GuiGraphics graphics) {
+    private static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
-        if (player == null || mc.options.hideGui) return;
+        if (player == null || mc.gui.hud.isHidden()) return;
         int width = mc.getWindow().getGuiScaledWidth();
         int height = mc.getWindow().getGuiScaledHeight();
 

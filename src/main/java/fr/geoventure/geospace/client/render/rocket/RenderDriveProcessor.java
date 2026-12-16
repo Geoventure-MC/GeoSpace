@@ -13,7 +13,7 @@ import fr.geoventure.geocore.render.CompatBER;
 import fr.geoventure.geocore.render.CompatRenderState;
 import fr.geoventure.geocore.render.CompatRenderTypes;
 import fr.geoventure.geocore.render.SubmitSink;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
 
@@ -52,7 +52,7 @@ public final class RenderDriveProcessor implements CompatBER<TileEntityMachineDr
     public void submit(State state, PoseStack pose, SubmitSink sink, CameraInfo camera) {
         pose.pushPose();
         pose.translate(0.5D, 0D, 0.5D);
-        pose.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        fr.geoventure.geocore.render.Poses.rotate(pose, Axis.YP.rotationDegrees(state.yaw));
 
         sink.submitCustomGeometry(pose, skin, (p, buffer) -> model.renderPart("Base", p, buffer, state.lightCoords, OverlayTexture.NO_OVERLAY));
         if (state.hasDrive) {

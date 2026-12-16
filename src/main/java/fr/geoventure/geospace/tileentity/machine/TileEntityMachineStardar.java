@@ -21,8 +21,9 @@ import fr.geoventure.geocore.world.Chunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -224,7 +225,7 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
     }
 
     /** Programs a body's dimension; only this body's ground may use the machine's own coordinates. */
-    public void setTarget(ResourceLocation target, boolean here) {
+    public void setTarget(Identifier target, boolean here) {
         for (var body : DriveBody.values()) {
             if (Ids.keyId(body.level()).equals(target)) {
                 processDrive(body.key(), worldPosition.getX(), worldPosition.getZ(), here);
@@ -304,7 +305,7 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
     }
 
     @Override
-    public void serialize(FriendlyByteBuf buf) {
+    public void serialize(RegistryFriendlyByteBuf buf) {
         super.serialize(buf);
         buf.writeFloat(targetYaw);
         buf.writeFloat(targetPitch);
@@ -315,7 +316,7 @@ public class TileEntityMachineStardar extends TileEntityMachineBase implements M
     }
 
     @Override
-    public void deserialize(FriendlyByteBuf buf) {
+    public void deserialize(RegistryFriendlyByteBuf buf) {
         super.deserialize(buf);
         targetYaw = buf.readFloat();
         targetPitch = buf.readFloat();

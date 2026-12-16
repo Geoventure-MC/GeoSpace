@@ -27,7 +27,7 @@ import net.minecraft.world.item.ItemStack;
  * protected against light (and not at all with {@code disableBlinding}); AUTISM's tooltip says "[Autism]", GLITCH's
  * shows a random item's name, changing every half second, or "WORLD" one time in ten. hbm-space gives AUTISM to
  * {@code sat_gerald} and GLITCH to the bobblehead of its metadata 25 (MICROWAVE in hbm-space's reordered list) - the
- * rows are in {@code data/geospace/value_maps/patches/hbm/item/hazards.json} ({@code tools/gen_fork_hazards.py}).
+ * rows are in {@code data/geospace/value_maps/patches/geontm/item/hazards.json} ({@code tools/gen_fork_hazards.py}).
  */
 public final class ForkHazards {
 
@@ -42,7 +42,7 @@ public final class ForkHazards {
     static void nausea(LivingEntity target, double level, int rate) {
         if (RadiationConfig.disableBlinding) return;
         if (!ArmorRegistry.hasProtection(target, EquipmentSlot.HEAD, HazardClass.LIGHT)) {
-            Effects.add(target, MobEffects.CONFUSION, (int) Math.ceil(level) + rate, 0);
+            Effects.add(target, MobEffects.NAUSEA, (int) Math.ceil(level) + rate, 0);
         }
     }
 

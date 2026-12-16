@@ -3,20 +3,20 @@ loaderVersion = "${forge_loader_range}"
 license = "${mod_license}"
 
 [[mods]]
-modId = "ntmprobe"
+modId = "geoprobe"
 version = "${mod_version}"
 displayName = "NTM Probe (dev only)"
 authors = "${mod_author}"
 description = '''A second addon, never shipped: it hooks the same GEONTM extension points as NTM: Space so that two addons are tested together.'''
 
-[[dependencies.ntmprobe]]
+[[dependencies.geoprobe]]
 modId = "geontm"
 mandatory = true
-versionRange = "[1.0.6,)"
+versionRange = "[${geontm_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
-[[dependencies.ntmprobe]]
+[[dependencies.geoprobe]]
 modId = "geospace"
 mandatory = true
 versionRange = "[${mod_version},)"
