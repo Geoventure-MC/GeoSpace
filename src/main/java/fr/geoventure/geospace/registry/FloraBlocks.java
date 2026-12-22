@@ -313,8 +313,13 @@ public final class FloraBlocks {
 
     /** vanilla's farmland shape with rubber silt for dirt. */
     private static fr.geoventure.geocore.dejson.Shape farmland(String top) {
-        return Models.parented("minecraft:block/template_farmland",
+        //? if >=26.3 {
+        return Models.parented("minecraft:block/template_cube_bottom_top_indented", Slots.of("bottom",
+                "geospace:blocks/rubber_silt", "side", "geospace:blocks/rubber_silt", "top", top));
+        //?} else {
+        /*return Models.parented("minecraft:block/template_farmland",
                 Slots.of("dirt", "geospace:blocks/rubber_silt", "top", top));
+        *///?}
     }
 
     private static RegistryObject<net.minecraft.world.level.block.Block> planks(String id) {
