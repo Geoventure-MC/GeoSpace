@@ -126,6 +126,8 @@ public final class SpaceGameTests {
         DysonGameTests.init();
         ForkGameTests.init();
         LeftoverGameTests.init();
+        //? if neoforge
+        AdAstraGameTests.init();
         SkyWeatherGameTests.init();
         CloudGameTests.init();
         SkyShaderGameTests.init();

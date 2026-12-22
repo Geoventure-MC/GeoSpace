@@ -12,7 +12,18 @@ public final class NeoForgeInit {
 
     public NeoForgeInit(IEventBus bus) {
         ModEntries.start(new SpaceEntry());
-        if (fr.geoventure.geocore.platform.Platform.isClient()) fr.geoventure.geospace.client.SpaceClient.init();
+        AdAstraAliases.init(bus);
+        if (fr.geoventure.geocore.platform.Platform.isClient()) {
+            fr.geoventure.geospace.client.SpaceClient.init();
+            Client.init(bus);
+        }
+    }
+
+    private static final class Client {
+        static void init(IEventBus bus) {
+            bus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
+                    e.registerEntityRenderer(AdAstraAliases.WRECK.get(), net.minecraft.client.renderer.entity.NoopRenderer::new));
+        }
     }
 }
 //?}
