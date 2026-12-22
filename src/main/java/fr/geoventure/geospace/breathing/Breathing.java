@@ -259,6 +259,7 @@ public final class Breathing {
         String id = String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));
         if (id.startsWith("geontm:entity_glyphid") || id.equals("geontm:entity_cyber_crab") || id.equals("geontm:entity_taint_crab")
                 || id.equals("geontm:entity_tesla_crab")) return;
+        if (entity.getType().builtInRegistryHolder().is(Sealing.CORROSION_IMMUNE)) return;
         Entity vehicle = entity.getVehicle();
         if (vehicle != null && SHELTERED_VEHICLE.test(vehicle)) return;
 

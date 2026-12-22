@@ -264,6 +264,19 @@ public final class RocketGameTests {
         helper.assertTrue(r1.hasSufficientFuel(kerbin, mun, false, false) && !r3.hasSufficientFuel(kerbin, mun, false, false),
                 "R1 reaches the Mun, R3 does not");
 
+        // Geoventure : desh only comes from the Mun, so the desh-free solid engine must make the first trip there and back
+        RocketStruct first = new RocketStruct(part(RocketParts.CAPSULE));
+        first.addStage(part("geospace:rp_f_20_12"), null, part("geontm:mp_thruster_20_solid"), 2, 1);
+        helper.assertTrue(first.validate() && first.hasSufficientFuel(kerbin, mun, false, false),
+                "solid rocket Kerbin->Mun needs " + first.getFuelRequired(0, kerbin, mun, false, false));
+        RocketStruct back = new RocketStruct(part(RocketParts.CAPSULE));
+        back.addStage(part("geospace:rp_f_20_3"), part("geospace:rp_l_20"), part("geontm:mp_thruster_20_solid"), 1, 1);
+        back.addStage(part("geospace:rp_f_20_12"), null, part("geontm:mp_thruster_20_solid"), 3, 3);
+        helper.assertTrue(back.validate() && back.hasSufficientFuel(kerbin, mun, false, false)
+                        && back.getFuelRequired(1, mun, kerbin, false, false) <= back.getFuelCapacity(1),
+                "two-stage solid rocket to the Mun and back: " + back.getFuelRequired(0, kerbin, mun, false, false) + ", "
+                        + back.getFuelRequired(1, mun, kerbin, false, false));
+
         // pods and bare capsules by rule
         RocketStruct pod = new RocketStruct(part(RocketParts.POD));
         helper.assertTrue(pod.hasSufficientFuel(kerbin, kerbin, true, false) && pod.hasSufficientFuel(kerbin, kerbin, false, true)

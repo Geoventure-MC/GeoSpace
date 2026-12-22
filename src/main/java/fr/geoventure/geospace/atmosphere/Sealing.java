@@ -41,6 +41,9 @@ public final class Sealing {
     public static final TagKey<Block> UNSEALABLE = TagKey.create(Registries.BLOCK, Ids.of(NtmSpace.MOD_ID, "unsealable"));
     public static final TagKey<EntityType<?>> SUFFOCATION_IMMUNE =
             TagKey.create(Registries.ENTITY_TYPE, Ids.of(NtmSpace.MOD_ID, "suffocation_immune"));
+    /** Mobs a corrosive atmosphere leaves alone ({@code #geospace:corrosion_immune}): empty here, for the pack and other mods. */
+    public static final TagKey<EntityType<?>> CORROSION_IMMUNE =
+            TagKey.create(Registries.ENTITY_TYPE, Ids.of(NtmSpace.MOD_ID, "corrosion_immune"));
     public static final TagKey<Item> SEALED_ARMOR = TagKey.create(Registries.ITEM, Ids.of(NtmSpace.MOD_ID, "sealed_armor"));
     /** 1.7 {@code ItemModInsert.withCorrosionProtection()}: chestplate inserts that stop a corrosive atmosphere. */
     public static final TagKey<Item> CORROSION_PROTECTION =
