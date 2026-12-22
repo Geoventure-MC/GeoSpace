@@ -113,6 +113,12 @@ tasks.processResources {
     exclude("fabric.mod.json", "data/$modId/forge/**", "META-INF/mods.toml")
     // 26.3 n'a plus de registre configured_feature : Dejson et src/main/resources-26.3 écrivent worldgen/feature.
     exclude("data/*/worldgen/configured_feature/**")
+    // 26.3 compiles every shader to SPIR-V: its copies (explicit locations, #include) replace the shared ones.
+    if (stonecutter.eval(mcVersion, ">=26.3")) {
+        val shaders263 = rootProject.file("src/shaders-26.3")
+        exclude { !it.file.toPath().startsWith(shaders263.toPath()) && File(shaders263, it.relativePath.pathString).isFile }
+        from(shaders263)
+    }
 }
 tasks.named<ProcessResources>("processProbeResources") {
     inputs.properties(modProps)
