@@ -39,6 +39,7 @@ public final class AdAstraGameTests {
     public static final GameTests.Function ITEMS = TESTS.function("ad_astra_items_load", 20, () -> AdAstraGameTests::items);
     public static final GameTests.Function BLOCKS = TESTS.function("ad_astra_blocks_load", 20, () -> AdAstraGameTests::blocks);
     public static final GameTests.Function WRECK = TESTS.function("ad_astra_rocket_returns_its_hold", 60, 4, () -> AdAstraGameTests::wreck);
+    public static final GameTests.Function MACHINE = TESTS.function("ad_astra_machine_returns_its_contents", 60, 4, () -> AdAstraGameTests::machine);
 
     private AdAstraGameTests() {}
 
@@ -117,6 +118,23 @@ public final class AdAstraGameTests {
             for (String id : List.of("geospace:rp_c_20", "geontm:plate_steel", "minecraft:bread"))
                 if (found.stream().noneMatch(i -> is(i.getItem(), id))) errors.add("non rendu : " + id);
             if (!wreck.isRemoved()) errors.add("l'épave reste");
+            found.forEach(Entity::discard);
+            done(helper, errors);
+        });
+    }
+
+    /** Le bloc-entité d'une machine, tel que le chunk de la 1.20.1 le contient. */
+    private static void machine(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
+        fr.geoventure.geocore.data.RetiredBlockEntities.collect(level, List.of(tag("{id:'ad_astra:coal_generator',x:" + at.getX() + ",y:" + at.getY() + ",z:" + at.getZ()
+                + ",Energy:500L,Items:[{Slot:0b,id:'minecraft:coal',Count:40b},{Slot:1b,id:'ad_astra:steel_plate',Count:7b}]}")));
+        helper.runAfterDelay(5, () -> {
+            List<String> errors = new ArrayList<>();
+            var found = level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(3));
+            if (found.stream().noneMatch(i -> is(i.getItem(), "minecraft:coal") && i.getItem().getCount() == 40)) errors.add("charbon : " + found);
+            if (found.stream().noneMatch(i -> is(i.getItem(), "geontm:plate_steel") && i.getItem().getCount() == 7)) errors.add("plaques : " + found);
+            if (found.size() != 2) errors.add("objets en trop : " + found);
             found.forEach(Entity::discard);
             done(helper, errors);
         });

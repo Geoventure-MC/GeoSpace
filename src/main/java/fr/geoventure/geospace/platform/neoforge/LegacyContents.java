@@ -2,10 +2,10 @@ package fr.geoventure.geospace.platform.neoforge;
 
 //? if neoforge {
 import com.mojang.serialization.Dynamic;
+import fr.geoventure.geocore.data.RetiredBlockEntities;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.SharedConstants;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -16,11 +16,6 @@ import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.ChunkDataEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
  * Rend les objets rangés dans les machines d'Ad Astra : leur bloc-entité n'existe plus, son contenu serait perdu au premier
@@ -30,31 +25,11 @@ public final class LegacyContents {
 
     private static final int DATA_VERSION_1_20_1 = 3465;
 
-    private record Drop(ServerLevel level, BlockPos pos, List<ItemStack> stacks) {}
-
-    private static final List<Drop> PENDING = new ArrayList<>();
-
     private LegacyContents() {}
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener((ChunkDataEvent.Load e) -> {
-            if (!(e.getChunk() instanceof LevelChunk chunk) || !(chunk.getLevel() instanceof ServerLevel level)) return;
-            for (CompoundTag tag : e.getData().blockEntities()) {
-                if (!tag.getStringOr("id", "").startsWith("ad_astra:")) continue;
-                chunk.markUnsaved(); // sans quoi l'ancien contenu serait relu, et rendu, à chaque chargement
-                List<ItemStack> stacks = read(tag.getListOrEmpty("Items"), level.registryAccess());
-                if (!stacks.isEmpty()) PENDING.add(new Drop(level,
-                        new BlockPos(tag.getIntOr("x", 0), tag.getIntOr("y", 0), tag.getIntOr("z", 0)), stacks));
-            }
-        });
-        // Pas pendant le chargement du chunk : une entité ajoutée là pourrait en charger un autre.
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
-            if (PENDING.isEmpty()) return;
-            List<Drop> drops = List.copyOf(PENDING);
-            PENDING.clear();
-            for (Drop d : drops) drop(d.level(), d.pos().getX() + 0.5, d.pos().getY() + 1.0, d.pos().getZ() + 0.5, d.stacks());
-        });
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> PENDING.clear());
+        RetiredBlockEntities.register("ad_astra", (level, pos, tag) -> drop(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5,
+                read(tag.getListOrEmpty("Items"), level.registryAccess())));
     }
 
     static void drop(ServerLevel level, double x, double y, double z, List<ItemStack> stacks) {
