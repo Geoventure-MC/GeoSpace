@@ -15,15 +15,15 @@ import java.util.Random;
  */
 public class ThatmoTerrain17 extends CelestialTerrain17 {
 
-    private final MapGenGreg caveGenV3 = new MapGenGreg();
-    private final MapGenRavine rgen = new MapGenRavine();
-    private final MapGenCrater smallCrater = new MapGenCrater(6);
+    protected final MapGenGreg caveGenV3 = new MapGenGreg();
+    protected final MapGenRavine rgen = new MapGenRavine();
+    protected final MapGenCrater smallCrater = new MapGenCrater(6);
 
-    private final long sessionSeed;
+    protected final long sessionSeed;
     /** Stands in for {@code Math.random()} in the surface pass; reseeded per chunk. */
-    private final Random mathRandom = new Random();
+    protected final Random mathRandom = new Random();
 
-    private final Biome17 biome = new BiomeThatmo();
+    protected final Biome17 biome = new BiomeThatmo();
 
     public ThatmoTerrain17(long seed, Random session) {
         super(seed);
@@ -63,8 +63,8 @@ public class ThatmoTerrain17 extends CelestialTerrain17 {
         return buffer;
     }
 
-    /** hbm-space's {@code BiomeGenThatmo}. */
-    private final class BiomeThatmo extends Biome17 {
+    /** geontm-space's {@code BiomeGenThatmo}. */
+    protected final class BiomeThatmo extends Biome17 {
 
         BiomeThatmo() {
             this.temperature = -1.0F;

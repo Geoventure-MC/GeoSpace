@@ -4,6 +4,7 @@ import fr.geoventure.geontm.inventory.gui.GuiUtil;
 import fr.geoventure.geospace.NtmSpace;
 import fr.geoventure.geospace.inventory.machine.ContainerMachineMilkReformer;
 import fr.geoventure.geospace.tileentity.machine.TileEntityMachineMilkReformer;
+import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -19,7 +20,7 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUIMilkReformer extends CompatContainerScreen<ContainerMachineMilkReformer> {
 
-    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_milk_reformer.png");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_milk_reformer.png");
 
     public GUIMilkReformer(ContainerMachineMilkReformer menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 238);

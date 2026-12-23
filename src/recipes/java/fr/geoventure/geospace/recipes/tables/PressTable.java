@@ -15,9 +15,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 /**
- * hbm-space {@code PressRecipes.registerDefaults}: the rows hbm-space adds, each with the order of the GEONTM row it follows
- * (the stable sort places it right after). The GaAs circuit is NTM: Space's {@code circuit_gaas}; zinc's wire comes from
- * the {@code Mats.orderedList} loop (hbm-space's {@code MAT_ZINC} has the WIRE autogen). The id is the output's path.
+ * geontm-space {@code PressRecipes.registerDefaults}: the rows geontm-space adds, each with the order of the GEONTM row it follows
+ * (the stable sort places it right after). The GaAs circuit is NTM: Space's {@code circuit_gaas}; the plates and zinc's wire come from
+ * the {@code Mats.orderedList} loops (geontm-space's {@code MAT_ZINC} has the WIRE autogen). The id is the output's path.
  * Replaces the former {@code gen_recipe_changes_metal.py}'s press rows.
  */
 public final class PressTable extends RecipeSource<Row> {
@@ -29,8 +29,8 @@ public final class PressTable extends RecipeSource<Row> {
     @Override
     protected void registerDefaults() {
         makeRecipe(StampType.CIRCUIT, tag("c:billets/gaas"), item("geospace:circuit_gaas"), 1, after("geontm:press/circuit_silicon"));
-        makeRecipe(StampType.PLATE, tag("c:ingots/nickel_pure"), item("geospace:plate_nickel"), 1, after("geontm:press/plate_titanium"));
-        makeRecipe(StampType.PLATE, tag("c:ingots/stainless"), item("geospace:plate_stainless"), 1, after("geontm:press/plate_steel"));
+        makeRecipe(StampType.PLATE, tag("c:ingots/nickel_pure"), item("geospace:plate_nickel"), 1, after("geontm:press/plate_lead"));
+        makeRecipe(StampType.PLATE, tag("c:ingots/stainless"), item("geospace:plate_stainless"), 1, after("geontm:press/plate_saturnite"));
         makeRecipe(StampType.WIRE, tag("c:ingots/zinc"), item("geospace:wire_fine_zinc"), 8, after("geontm:press/wire_fine_zirconium")); // before carbon
     }
 

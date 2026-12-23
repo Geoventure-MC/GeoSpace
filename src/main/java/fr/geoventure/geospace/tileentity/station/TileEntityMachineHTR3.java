@@ -44,13 +44,13 @@ public class TileEntityMachineHTR3 extends TileEntityMachineBase implements Prop
     public final FluidTankNTM[] tanks;
 
     public boolean isOn;
-    private float speed;
+    protected float speed;
     public double lastTime;
     public double time;
     public float soundtime;
-    private AudioWrapper audio;
+    protected AudioWrapper audio;
 
-    private boolean hasRegistered;
+    protected boolean hasRegistered;
 
     public int fuelCost;
 
@@ -63,10 +63,15 @@ public class TileEntityMachineHTR3 extends TileEntityMachineBase implements Prop
         moduleFluidPorts = new ModulePortManFluidAdaptive(this).setInputTanks(getReceivingTanks());
     }
 
+    /** The fuel ports, which 1.7 updates first each tick in orbit (GameTests call it outside orbit). */
+    public void updatePorts() {
+        moduleFluidPorts.update(getPorts());
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, TileEntityMachineHTR3 te) {
         if (!Orbit.inOrbit(level)) return;
 
-        te.moduleFluidPorts.update(te.getPorts());
+        te.updatePorts();
 
         if (!te.hasRegistered) {
             if (te.isFacingPrograde()) te.registerPropulsion();
@@ -149,7 +154,7 @@ public class TileEntityMachineHTR3 extends TileEntityMachineBase implements Prop
         return RocketFlames.forEffect(getContrailType(tanks[0].getTankType()));
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));
@@ -164,7 +169,7 @@ public class TileEntityMachineHTR3 extends TileEntityMachineBase implements Prop
         };
     }
 
-    private AudioWrapper createAudioLoop() {
+    protected AudioWrapper createAudioLoop() {
         return AudioSystem.getLoopedSound(StationSounds.HTR_LOOP.get(), SoundSource.BLOCKS, worldPosition.getX(), worldPosition.getY(),
                 worldPosition.getZ(), 0.25F, 27.5F, 1.0F, 20);
     }

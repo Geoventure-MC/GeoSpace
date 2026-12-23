@@ -46,8 +46,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class TileEntityOrbitalStation extends TileEntityMachineBase implements IFluidStandardReceiverMK2 {
 
-    private @Nullable OrbitalStation station;
-    private @Nullable StationDock docked;
+    protected @Nullable OrbitalStation station;
+    protected @Nullable StationDock docked;
 
     public final FluidTankNTM[] tanks;
 
@@ -145,7 +145,7 @@ public class TileEntityOrbitalStation extends TileEntityMachineBase implements I
         moduleFluidPorts.update(getPorts());
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition);

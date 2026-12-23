@@ -58,11 +58,11 @@ public final class RecipeChangeMetalGameTests {
         pressRow(errors, StampType.PLATE, "geospace:ingot_nickel", "geospace:plate_nickel", 1);
         pressRow(errors, StampType.PLATE, "geospace:ingot_stainless", "geospace:plate_stainless", 1);
         pressRow(errors, StampType.WIRE, "geospace:ingot_zinc", "geospace:wire_fine_zinc", 8);
-        // 1.7 order: titanium, nickel, aluminium / steel, stainless, lead
+        // 1.7 loops Mats.orderedList: lead, nickel, steel / saturnite, stainless
         List<String> outputs = new ArrayList<>();
         for (PressRecipes.PressRecipe r : PressRecipes.getRecipes()) outputs.add(id(r.output()));
-        follows(errors, outputs, "geontm:plate_titanium", "geospace:plate_nickel");
-        follows(errors, outputs, "geontm:plate_steel", "geospace:plate_stainless");
+        follows(errors, outputs, "geontm:plate_lead", "geospace:plate_nickel");
+        follows(errors, outputs, "geontm:plate_saturnite", "geospace:plate_stainless");
         follows(errors, outputs, "geontm:wire_fine_zirconium", "geospace:wire_fine_zinc");
         RecipeChangeGameTests.finish(helper, errors);
     }
@@ -212,6 +212,12 @@ public final class RecipeChangeMetalGameTests {
         // construction: id, tier, first input (stack that must match, count), output id, output count
         construction(errors, "plate_nickel", 3, "geospace:ingot_nickel", 1, 1, "geospace:plate_nickel", 1);
         construction(errors, "plate_stainless", 3, "geospace:ingot_stainless", 1, 1, "geospace:plate_stainless", 1);
+        List<String> outputs = new ArrayList<>();
+        for (AnvilRecipes.AnvilConstructionRecipe r : AnvilRecipes.getConstruction()) {
+            outputs.add(r.output.isEmpty() ? "" : id(r.output.get(0).stack));
+        }
+        follows(errors, outputs, "geontm:plate_lead", "geospace:plate_nickel");
+        follows(errors, outputs, "geontm:plate_saturnite", "geospace:plate_stainless");
         construction(errors, "wire_fine_zinc", 4, "geospace:ingot_zinc", 1, 1, "geospace:wire_fine_zinc", 8);
         construction(errors, "coke_coal", 3, "geospace:powder_coke_coal", 1, 1, "geontm:coke_coal", 1);
         construction(errors, "coke_lignite", 3, "geospace:powder_coke_lignite", 1, 1, "geontm:coke_lignite", 1);

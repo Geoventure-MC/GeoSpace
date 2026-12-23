@@ -5,6 +5,7 @@ import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geospace.NtmSpace;
 import fr.geoventure.geospace.inventory.rocket.ContainerLaunchPadRocket;
 import fr.geoventure.geospace.tileentity.rocket.TileEntityLaunchPadRocket;
+import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import fr.geoventure.geocore.gui.MouseInput;
@@ -25,15 +26,15 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUILaunchPadRocket extends CompatContainerScreen<ContainerLaunchPadRocket> {
 
-    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_launchpad_rocket.png");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_launchpad_rocket.png");
 
-    private final RocketPreview preview = new RocketPreview();
+    protected final RocketPreview preview = new RocketPreview();
 
     public GUILaunchPadRocket(ContainerLaunchPadRocket menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 188, 236);
     }
 
-    private boolean checkClick(double x, double y, int left, int top, int width, int height) {
+    protected boolean checkClick(double x, double y, int left, int top, int width, int height) {
         return leftPos + left <= x && leftPos + left + width > x && topPos + top < y && topPos + top + height >= y;
     }
 

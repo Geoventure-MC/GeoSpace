@@ -18,7 +18,7 @@ geospace/recipe/chemical_plant 33
 geospace/recipe/coker 2
 geospace/recipe/combination 270
 geospace/recipe/cracking 6
-geospace/recipe/crafting 222
+geospace/recipe/crafting 225
 geospace/recipe/crucible 3
 geospace/recipe/cryo_distill 8
 geospace/recipe/crystallizer 1587

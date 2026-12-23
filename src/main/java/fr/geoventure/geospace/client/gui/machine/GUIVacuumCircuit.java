@@ -6,6 +6,7 @@ import fr.geoventure.geontm.tileentity.IUpgradeInfoProvider;
 import fr.geoventure.geospace.NtmSpace;
 import fr.geoventure.geospace.inventory.machine.ContainerVacuumCircuit;
 import fr.geoventure.geospace.tileentity.machine.TileEntityMachineVacuumCircuit;
+import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import java.util.Optional;
@@ -22,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class GUIVacuumCircuit extends CompatContainerScreen<ContainerVacuumCircuit> implements IUpgradeInfoProviderSource {
 
-    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_vac_cir_station.png");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_vac_cir_station.png");
 
     public GUIVacuumCircuit(ContainerVacuumCircuit menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 204);

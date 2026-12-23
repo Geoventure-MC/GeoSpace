@@ -19,18 +19,18 @@ public class LaytheTerrain17 extends LayeredBodyTerrain17 {
     /** hbm-space's {@code WorldConfig.laytheOilSpawn} default. */
     public static final int OIL_SPAWN = 100;
 
-    private final MapGenGreg caveGenV3 = new MapGenGreg();
-    private final MapGenRavine rgen = new MapGenRavine();
-    private final MapGenRoots17 roots = new MapGenRoots17();
+    protected final MapGenGreg caveGenV3 = new MapGenGreg();
+    protected final MapGenRavine rgen = new MapGenRavine();
+    protected final MapGenRoots17 roots = new MapGenRoots17();
 
-    private final MapGenTiltedSpires17 spires = new MapGenTiltedSpires17(2, 14, 0.75F);
-    private final MapGenTiltedSpires17 snowires = new MapGenTiltedSpires17(2, 14, 0.75F);
+    protected final MapGenTiltedSpires17 spires = new MapGenTiltedSpires17(2, 14, 0.75F);
+    protected final MapGenTiltedSpires17 snowires = new MapGenTiltedSpires17(2, 14, 0.75F);
 
-    private final MapGenBubble oil = new MapGenBubble(OIL_SPAWN);
+    protected final MapGenBubble oil = new MapGenBubble(OIL_SPAWN);
 
-    private final long sessionSeed;
+    protected final long sessionSeed;
     /** Stands in for {@code Math.random()} in the polar surface pass; reseeded per chunk. */
-    private final Random mathRandom = new Random();
+    protected final Random mathRandom = new Random();
 
     /** {@code laytheIsland}, "Laythe Islands". */
     public final Biome17 islands = new Laythe(0.256F, 0.05F);
@@ -101,8 +101,8 @@ public class LaytheTerrain17 extends LayeredBodyTerrain17 {
         return buffer;
     }
 
-    /** hbm-space's {@code BiomeGenBaseLaythe}: vanilla's surface pass, but silt where vanilla laid gravel. */
-    private static class Laythe extends Biome17 {
+    /** geontm-space's {@code BiomeGenBaseLaythe}: vanilla's surface pass, but silt where vanilla laid gravel. */
+    protected static class Laythe extends Biome17 {
 
         Laythe(float rootHeight, float heightVariation) {
             this.temperature = 0.2F;
@@ -187,8 +187,8 @@ public class LaytheTerrain17 extends LayeredBodyTerrain17 {
         }
     }
 
-    /** hbm-space's {@code BiomeGenLaythePolar}: snow over ice; the first stone below y 65 becomes snow or packed ice. */
-    private final class Polar extends Laythe {
+    /** geontm-space's {@code BiomeGenLaythePolar}: snow over ice; the first stone below y 65 becomes snow or packed ice. */
+    protected final class Polar extends Laythe {
 
         Polar(float rootHeight, float heightVariation) {
             super(rootHeight, heightVariation);

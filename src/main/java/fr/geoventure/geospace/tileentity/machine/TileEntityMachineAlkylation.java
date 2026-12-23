@@ -90,7 +90,7 @@ public class TileEntityMachineAlkylation extends TileEntityMachineBase implement
         power -= out.power();
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = ports(worldPosition, MachineCore.facing(getBlockState()));

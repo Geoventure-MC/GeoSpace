@@ -3,6 +3,7 @@ package fr.geoventure.geospace.fork.client;
 import fr.geoventure.geontm.packet.ControlEventPayload;
 import fr.geoventure.geospace.fork.antimatter.ContainerNukeAntimatter;
 import fr.geoventure.geospace.fork.antimatter.TileEntityAntimatter;
+import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import fr.geoventure.geocore.gui.KeyInput;
@@ -23,9 +24,9 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUINukeAntimatter extends CompatContainerScreen<ContainerNukeAntimatter> {
 
-    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of("geospace", "textures/gui/weapon/blombschematic.png");
+    protected static final Identifier TEXTURE = Ids.of("geospace", "textures/gui/weapon/blombschematic.png");
 
-    private EditBox timer;
+    protected EditBox timer;
 
     public GUINukeAntimatter(ContainerNukeAntimatter menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title, 176, 222);
@@ -45,7 +46,7 @@ public class GUINukeAntimatter extends CompatContainerScreen<ContainerNukeAntima
         addRenderableWidget(timer);
     }
 
-    private void sendTimer(String text) {
+    protected void sendTimer(String text) {
         TileEntityAntimatter bomb = menu.getAntimatter();
         if (bomb == null) return;
         double parsed;

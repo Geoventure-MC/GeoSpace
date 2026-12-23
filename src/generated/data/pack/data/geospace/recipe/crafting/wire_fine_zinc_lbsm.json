@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#c:ingots/zinc"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "geospace:wire_fine_zinc",
+    "count": 24
+  },
+  "geocore:requires": [
+    "lbsm_simple_crafting"
+  ]
+}

@@ -3,7 +3,8 @@
   "name": "plsm.weldstainless",
   "input_items": [
     {
-      "ingredient": "#c:plates_cast/stainless_steel",
+      "material": "stainless",
+      "shape": "castplate",
       "count": 2
     }
   ],

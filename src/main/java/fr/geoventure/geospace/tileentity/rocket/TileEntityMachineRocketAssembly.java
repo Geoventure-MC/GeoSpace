@@ -20,10 +20,12 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -43,7 +45,7 @@ import org.jspecify.annotations.Nullable;
  * <p>Slots: 0 payload, 1..15 stages (3 each, stage 1 at 1..3), 16 result, 17..26 drives (2 each). 1.7 limited every slot
  * to 8 items. The platforms are cells of this multiblock (indexed to the core, torn down with it).
  */
-public class TileEntityMachineRocketAssembly extends TileEntityMachineBase implements MenuProvider {
+public class TileEntityMachineRocketAssembly extends TileEntityMachineBase implements MenuProvider, WorldlyContainer {
 
     public static final int SLOT_CAPSULE = 0;
     public static final int SLOT_RESULT = 1 + RocketStruct.MAX_STAGES * 3;
@@ -59,11 +61,11 @@ public class TileEntityMachineRocketAssembly extends TileEntityMachineBase imple
 
     public RocketStruct rocket = new RocketStruct();
 
-    private int previousHeight = 0;
-    private int spire;
-    private int[] platforms = new int[0];
+    protected int previousHeight = 0;
+    protected int spire;
+    protected int[] platforms = new int[0];
 
-    private boolean platformFailed = false;
+    protected boolean platformFailed = false;
 
     public int currentStage;
 
@@ -91,6 +93,22 @@ public class TileEntityMachineRocketAssembly extends TileEntityMachineBase imple
 
     public int[] platforms() {
         return platforms;
+    }
+
+    /** 1.7 gives automation no slot here, and the drive slots hold ghost copies. */
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return new int[0];
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
+        return false;
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return false;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TileEntityMachineRocketAssembly te) {
@@ -138,7 +156,7 @@ public class TileEntityMachineRocketAssembly extends TileEntityMachineBase imple
         return rocket;
     }
 
-    private void rebuildPlatforms(Level level) {
+    protected void rebuildPlatforms(Level level) {
         MachineRocketAssembly block = RocketBlocks.MACHINE_ROCKET_ASSEMBLY.get();
         BlockPos core = worldPosition;
         int x = core.getX(), y = core.getY(), z = core.getZ();
@@ -191,12 +209,12 @@ public class TileEntityMachineRocketAssembly extends TileEntityMachineBase imple
 
 
     /** 1.7 {@code setBlock(..., machine_rocket_assembly, meta)} under {@code safeRem}: a cell of this VAB. */
-    private void placeCell(Level level, MachineRocketAssembly block, BlockPos at) {
+    protected void placeCell(Level level, MachineRocketAssembly block, BlockPos at) {
         block.placeDynamicCell(level, worldPosition, at);
     }
 
     /** 1.7 {@code setBlockToAir} under {@code safeRem}. */
-    private void removeCell(Level level, MachineRocketAssembly block, BlockPos at) {
+    protected void removeCell(Level level, MachineRocketAssembly block, BlockPos at) {
         block.removeDynamicCell(level, worldPosition, at);
     }
 

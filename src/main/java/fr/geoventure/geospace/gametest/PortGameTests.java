@@ -1,5 +1,7 @@
 package fr.geoventure.geospace.gametest;
 
+import fr.geoventure.geontm.blocks.ModPowerGenBlocks;
+import fr.geoventure.geontm.blocks.machine.ModMachineBlocks;
 import fr.geoventure.geontm.blocks.multiblock.BlockMultiblockCore;
 import fr.geoventure.geontm.blocks.multiblock.MultiblockHandlerXR;
 import fr.geoventure.geontm.inventory.fluid.Fluids;
@@ -9,16 +11,23 @@ import fr.geoventure.geontm.tileentity.MachineCore;
 import fr.geoventure.geontm.tileentity.TileEntityLoadedBase;
 import fr.geoventure.geontm.tileentity.TilePort.PortDef;
 import fr.geoventure.geontm.uninos.INetworkProvider;
+import fr.geoventure.geontm.uninos.PortNode;
 import fr.geoventure.geontm.uninos.PortNodes;
 import fr.geoventure.geontm.uninos.networkproviders.FluidNetProvider;
 import fr.geoventure.geontm.uninos.networkproviders.PowerNetProvider;
 import fr.geoventure.geospace.fluid.SpaceFluids;
 import fr.geoventure.geospace.registry.AtmosphereContent;
 import fr.geoventure.geospace.registry.AtmosphereMachines;
+import fr.geoventure.geospace.registry.DriveProcessorBlocks;
 import fr.geoventure.geospace.registry.DysonContent;
+import fr.geoventure.geospace.registry.LeftoverContent;
+import fr.geoventure.geospace.registry.RocketBlocks;
 import fr.geoventure.geospace.registry.SpaceMachines;
 import fr.geoventure.geospace.registry.SpaceMachinesB;
 import fr.geoventure.geospace.registry.SpaceMachinesC;
+import fr.geoventure.geospace.registry.StationBlocks;
+import fr.geoventure.geospace.registry.StationLauncherBlocks;
+import fr.geoventure.geospace.registry.TransporterBlocks;
 import fr.geoventure.geospace.tileentity.atmosphere.TileEntityAtmosphericCompressor;
 import fr.geoventure.geospace.tileentity.atmosphere.TileEntityAtmosphericEmitter;
 import fr.geoventure.geospace.tileentity.dyson.TileEntityDysonConverterHE;
@@ -29,6 +38,12 @@ import fr.geoventure.geospace.tileentity.machine.TileEntityMachineCryoDistill;
 import fr.geoventure.geospace.tileentity.machine.TileEntityMachineMagma;
 import fr.geoventure.geospace.tileentity.machine.TileEntityMachineMilkReformer;
 import fr.geoventure.geospace.tileentity.machine.TileEntityRadiator;
+import fr.geoventure.geospace.tileentity.station.TileEntityMachineHTR3;
+import fr.geoventure.geospace.tileentity.station.TileEntityMachineLPW2Space;
+import fr.geoventure.geospace.tileentity.station.TileEntityOrbitalStation;
+import fr.geoventure.geospace.tileentity.station.TileEntityOrbitalStationLauncher;
+import fr.geoventure.geospace.tileentity.station.TileEntityXenonThruster;
+import fr.geoventure.geospace.tileentity.transporter.TileEntityTransporterBase;
 import fr.geoventure.geocore.gametest.GameTests;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -41,6 +56,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * Every 1.7 connection point of the progression machines ends up on one of the machine's ports, in 1.7's role: a duct
@@ -94,6 +111,38 @@ public final class PortGameTests {
                 new Role("power out", power, false, (c, d) -> PortDef.connections(TileEntityDysonConverterHE.ports(c, d))));
     }
 
+    static {
+        released("air_vent", AtmosphereContent.AIR_VENT::get);
+        released("air_scrubber", AtmosphereMachines.AIR_SCRUBBER::get);
+        released("atmo_vent", AtmosphereMachines.ATMO_VENT::get);
+        released("atmo_emitter", AtmosphereMachines.ATMO_EMITTER::get);
+        released("atmo_tower", AtmosphereMachines.ATMO_TOWER::get);
+        released("algae_film", LeftoverContent.ALGAE_FILM::get);
+        released("alkylation", SpaceMachines.MACHINE_ALKYLATION::get);
+        released("cryo_distill", SpaceMachines.MACHINE_CRYO_DISTILL::get);
+        released("milk_reformer", SpaceMachines.MACHINE_MILK_REFORMER::get);
+        released("hydroponic", SpaceMachinesB.HYDROBAY::get);
+        released("vacuum_circuit", SpaceMachinesB.MACHINE_VACUUM_CIRCUIT::get);
+        released("magma", SpaceMachinesC.MACHINE_MAGMA::get);
+        released("solar", SpaceMachinesC.MACHINE_SOLAR::get);
+        released("radiator", SpaceMachinesC.MACHINE_RADIATOR::get);
+        released("gas_dock", SpaceMachinesC.GAS_DOCK::get);
+        released("dyson_launcher", DysonContent.DYSON_LAUNCHER::get);
+        released("dyson_converter_he", DysonContent.DYSON_CONVERTER_HE::get);
+        released("drive_processor", DriveProcessorBlocks.MACHINE_DRIVE_PROCESSOR::get);
+        released("launch_pad_rocket", RocketBlocks.LAUNCH_PAD_ROCKET::get);
+        released("transporter", TransporterBlocks.TRANSPORTER_ROCKET::get);
+        released("station", StationBlocks.ORBITAL_STATION::get);
+        released("station_port", StationBlocks.ORBITAL_STATION_PORT::get);
+        released("station_launcher", StationLauncherBlocks.ORBITAL_STATION_LAUNCHER::get);
+        released("htr3", StationBlocks.MACHINE_HTR3::get);
+        released("htrf4neo", StationBlocks.MACHINE_HTRF4NEO::get);
+        released("xenon_thruster", StationBlocks.MACHINE_XENON_THRUSTER::get);
+        released("lpw2", ModPowerGenBlocks.MACHINE_LPW2::get);
+        released("leviathan", ModPowerGenBlocks.MACHINE_CHUNGUS::get);
+        released("condenser_powered", ModMachineBlocks.machine_condenser_powered::get);
+    }
+
     private PortGameTests() {}
 
     public static void init() {}
@@ -120,6 +169,64 @@ public final class PortGameTests {
             }
             helper.assertTrue(missing.isEmpty(), "1.7 points without a port: " + missing);
         });
+    }
+
+    private static void released(String name, Supplier<? extends Block> block) {
+        TESTS.function("ports_released_" + name, 60, 28, () -> helper -> checkReleased(helper, block.get()));
+    }
+
+    /** 1.7 {@code onChunkUnload} and {@code invalidate}: no port node outlives its machine, by either way out. */
+    private static void checkReleased(GameTestHelper helper, Block block) {
+        ServerLevel level = helper.getLevel();
+        BlockPos core = helper.absolutePos(GameTests.paddedCentre(28, 4));
+        if (block instanceof BlockMultiblockCore multiblock) {
+            MultiblockHandlerXR.placeAssembled(level, core, multiblock, Direction.NORTH);
+        } else {
+            level.setBlock(core, block.defaultBlockState(), 3);
+        }
+        refreshPorts(level.getBlockEntity(core));
+        helper.runAfterDelay(5, () -> {
+            BlockEntity te = level.getBlockEntity(core);
+            refreshPorts(te);
+            helper.assertTrue(owned(level, te) > 0, "the machine has ports");
+            te.setRemoved();
+            helper.assertTrue(owned(level, te) == 0, "an unloaded machine leaves " + owned(level, te) + " port nodes");
+            te.clearRemoved();
+        });
+        helper.runAfterDelay(12, () -> {
+            BlockEntity te = level.getBlockEntity(core);
+            refreshPorts(te);
+            helper.assertTrue(owned(level, te) > 0, "a machine loaded again has its ports back");
+            level.removeBlock(core, false);
+            helper.assertTrue(owned(level, te) == 0, "a broken machine leaves " + owned(level, te) + " port nodes");
+            helper.succeed();
+        });
+    }
+
+    /** The station machines update their ports only in orbit; an untyped tank has no port. */
+    private static void refreshPorts(BlockEntity te) {
+        if (te instanceof TileEntityOrbitalStation station) station.updatePorts();
+        if (te instanceof TileEntityMachineHTR3 thruster) thruster.updatePorts();
+        if (te instanceof TileEntityMachineLPW2Space thruster) thruster.updatePorts();
+        if (te instanceof TileEntityXenonThruster thruster) thruster.updatePorts();
+        if (te instanceof TileEntityOrbitalStationLauncher launcher) {
+            launcher.tanks[0].setTankType(Fluids.HYDROGEN);
+            launcher.updateServer();
+        }
+        if (te instanceof TileEntityTransporterBase pad && pad.tanks[0].getTankType() == Fluids.NONE) {
+            pad.tanks[0].setTankType(Fluids.WATER);
+            pad.tanks[pad.inputTankMax()].setTankType(Fluids.WATER);
+        }
+    }
+
+    private static int owned(ServerLevel level, BlockEntity te) {
+        int count = 0;
+        for (INetworkProvider type : PortNodes.types(level)) {
+            for (PortNode node : PortNodes.nodes(level, type)) {
+                if (node.owner == te || te instanceof TileEntityTransporterBase pad && node.owner == pad.fuelReceiver()) count++;
+            }
+        }
+        return count;
     }
 
     /**

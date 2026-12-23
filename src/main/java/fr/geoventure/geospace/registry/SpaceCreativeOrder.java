@@ -168,9 +168,11 @@ public final class SpaceCreativeOrder {
         // ModItems:5752, 6649-6653, 7177: charge variants and the remaining item anchors.
         ModTabs.displayStacks(GeoNtmTab.CONTROL, SpaceMobs.CORE_ANGEL, () -> SpaceMobs.CORE_ANGEL.get().creativeStacks());
         ModTabs.insertAfter(GeoNtmTab.CONTROL, "geontm:cube_power", "geospace:core_angel");
+        // port: geontm-space hides the anti-satellite pair (it has no icon there); it is listed after the modules as in GEONTM.
         // 1.7 ModItems: the two science modules, the ID chip, then the satellites in registration order.
         ModTabs.insertAfter(GeoNtmTab.MISSILES, "geontm:satellite_science_assembler", "geontm:satellite_science_sensor",
-                "geontm:sat_chip", "geontm:satellite_spy", "geontm:satellite_scanner", "geontm:satellite_radar",
+                "geontm:satellite_asat", "geontm:satellite_asat_ammo", "geontm:sat_chip",
+                "geontm:satellite_spy", "geontm:satellite_scanner", "geontm:satellite_radar",
                 "geontm:satellite_death_ray", "geontm:satellite_relay", "geontm:satellite_xenium_resonator",
                 "geontm:satellite_miner_astro", "geontm:satellite_miner_lunar", "geontm:sat_gerald",
                 "geontm:satellite_precision_laser", "geontm:satellite_detector", "geontm:satellite_ray_scan",

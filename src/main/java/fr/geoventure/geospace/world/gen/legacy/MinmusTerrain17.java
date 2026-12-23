@@ -18,12 +18,12 @@ public class MinmusTerrain17 extends LayeredBodyTerrain17 {
     /** hbm-space's {@code WorldConfig.minmusBrineSpawn} default. */
     public static final int BRINE_SPAWN = 100;
 
-    private final Caves17 caveGenerator = new VanillaCaves17(Block17.MINMUS_STONE).withLava(Block17.MINMUS_SMOOTH);
+    protected final Caves17 caveGenerator = new VanillaCaves17(Block17.MINMUS_STONE).withLava(Block17.MINMUS_SMOOTH);
 
-    private final MapGenCrater smallCrater = new MapGenCrater(5);
-    private final MapGenCrater largeCrater = new MapGenCrater(96);
+    protected final MapGenCrater smallCrater = new MapGenCrater(5);
+    protected final MapGenCrater largeCrater = new MapGenCrater(96);
 
-    private final MapGenBubble brine = new MapGenBubble(BRINE_SPAWN);
+    protected final MapGenBubble brine = new MapGenBubble(BRINE_SPAWN);
 
     public final Biome17 hills = new Hills();
     public final Biome17 basins = new Basins();
@@ -62,8 +62,8 @@ public class MinmusTerrain17 extends LayeredBodyTerrain17 {
         return buffer;
     }
 
-    /** hbm-space's {@code BiomeGenBaseMinmus}. */
-    private abstract static class Minmus extends Biome17 {
+    /** geontm-space's {@code BiomeGenBaseMinmus}. */
+    protected abstract static class Minmus extends Biome17 {
 
         Minmus(float rootHeight, float heightVariation) {
             this.temperature = -1.0F;
@@ -75,8 +75,8 @@ public class MinmusTerrain17 extends LayeredBodyTerrain17 {
         }
     }
 
-    /** hbm-space's {@code BiomeGenMinmusBasin} ("Minmus Basins"): smooth rock on top, vanilla's surface pass. */
-    private static final class Basins extends Minmus {
+    /** geontm-space's {@code BiomeGenMinmusBasin} ("Minmus Basins"): smooth rock on top, vanilla's surface pass. */
+    protected static final class Basins extends Minmus {
 
         Basins() {
             super(-1.0F, 0.02F);
@@ -90,8 +90,8 @@ public class MinmusTerrain17 extends LayeredBodyTerrain17 {
         }
     }
 
-    /** hbm-space's {@code BiomeGenMinmusHills} ("Minmus Hills"). */
-    private static final class Hills extends Minmus {
+    /** geontm-space's {@code BiomeGenMinmusHills} ("Minmus Hills"). */
+    protected static final class Hills extends Minmus {
 
         Hills() {
             super(0.325F, 0.08F);

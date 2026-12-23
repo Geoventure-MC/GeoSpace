@@ -28,11 +28,13 @@ import fr.geoventure.geocore.data.DataOut;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -54,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * full tanks; it spawns the rideable rocket hanging under the port, docked, and empties the machine. No power (1.7's
  * power code is commented out). Stack limit 8.
  */
-public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase implements MenuProvider, IControlReceiver,
+public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase implements MenuProvider, WorldlyContainer, IControlReceiver,
         IFluidStandardReceiverMK2 {
 
     public static final int SLOT_DRIVE = 0;
@@ -68,7 +70,7 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
 
     public RocketStruct rocket = new RocketStruct();
 
-    private @Nullable EntityRideableRocket docked;
+    protected @Nullable EntityRideableRocket docked;
 
     public FluidTankNTM[] tanks;
     public SolidFuelTank solidFuel = new SolidFuelTank();
@@ -206,17 +208,17 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
         return docked;
     }
 
-    private boolean hasDrive() {
+    protected boolean hasDrive() {
         return getItem(SLOT_DRIVE).getItem() instanceof ItemVOTVdrive;
     }
 
-    private boolean areTanksFull() {
+    protected boolean areTanksFull() {
         for (FluidTankNTM tank : tanks) if (tank.getTankType() != Fluids.NONE && tank.getFill() < tank.getMaxFill()) return false;
         if (solidFuel.level < solidFuel.max) return false;
         return true;
     }
 
-    private boolean canReachDestination() {
+    protected boolean canReachDestination() {
         // Check that the drive is processed
         if (!ItemVOTVdrive.getProcessed(getItem(SLOT_DRIVE))) {
             return false;
@@ -276,6 +278,22 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
         return true;
     }
 
+    /** 1.7 gives automation no slot here, and the drive slots hold ghost copies. */
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return new int[0];
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
+        return false;
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return false;
+    }
+
     /** 1.7 {@code isBreaking}: the drive slots hold ghost copies, which are not dropped. */
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
@@ -283,12 +301,12 @@ public class TileEntityOrbitalStationLauncher extends TileEntityMachineBase impl
         super.preRemoveSideEffects(pos, state);
     }
 
-    private void updateTanks() {
+    protected void updateTanks() {
         if (!rocket.validate()) return;
         TileEntityLaunchPadRocket.updateStorageTanks(rocket, tanks, solidFuel, false);
     }
 
-    private PortDef[] cachedPorts;
+    protected PortDef[] cachedPorts;
 
     public PortDef[] getPorts() {
         if (cachedPorts == null) cachedPorts = TileEntityOrbitalStation.ports(worldPosition);

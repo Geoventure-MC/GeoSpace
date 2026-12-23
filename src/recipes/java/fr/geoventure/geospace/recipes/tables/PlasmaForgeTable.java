@@ -3,7 +3,6 @@ package fr.geoventure.geospace.recipes.tables;
 import static fr.geoventure.geontm.inventory.OreDictManager.*;
 
 import fr.geoventure.geontm.inventory.RecipesCommon.ComparableStack;
-import fr.geoventure.geontm.inventory.RecipesCommon.TagStack;
 import fr.geoventure.geontm.inventory.fluid.FluidStack;
 import fr.geoventure.geontm.inventory.fluid.Fluids;
 import fr.geoventure.geontm.inventory.material.MaterialShapes;
@@ -18,10 +17,6 @@ import fr.geoventure.geontm.items.ModSingularityItems;
 import fr.geoventure.geontm.items.ModUpgradeItems;
 import fr.geoventure.geospace.inventory.material.SpaceAlloyMaterials;
 import fr.geoventure.geospace.registry.DysonContent;
-import fr.geoventure.geocore.Ids;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -45,7 +40,7 @@ public final class PlasmaForgeTable extends GenericTableSource<PlasmaForgeRecipe
         // after plsm.weldosmiridium
         this.register(at(orderOf("geontm:plasma_forge/weldosmiridium"), (PlasmaForgeRecipe) new PlasmaForgeRecipe("plsm.weldstainless").setInputEnergy(500_000).setup(125, 20_000L)
                 .outputItems(new ItemStack(ModAutogenItems.get(MaterialShapes.WELDEDPLATE, STAINLESS), 1))
-                .inputItems(new TagStack(TagKey.create(Registries.ITEM, Ids.of("c", "plates_cast/stainless_steel")), 2)).setGroup(autoPlate, this)));
+                .inputItems(STAINLESS.plateCast().count(2)).setGroup(autoPlate, this)));
 
         // after plsm.dfcstabilizer
         this.register(at(dyson, (PlasmaForgeRecipe) new PlasmaForgeRecipe("plsm.dysonlauncher").setInputEnergy(50_000_000).setup(1_200, 10_000_000).outputItems(new ItemStack(DysonContent.DYSON_LAUNCHER.get()))

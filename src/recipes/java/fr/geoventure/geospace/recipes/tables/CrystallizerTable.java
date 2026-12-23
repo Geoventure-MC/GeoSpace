@@ -69,7 +69,7 @@ public final class CrystallizerTable extends RecipeSource<Row> {
         remove("geontm:crystallizer/minecraft_cobblestone_peroxide");
         registerRecipe("cobblestone", tag("c:cobblestones"), new CrystallizerRecipe(item("geontm:reinforced_stone"), utilityTime), after("geontm:crystallizer/minecraft_cobblestone_peroxide"));
 
-        // mineral_dust -> mineral_fragment metas 0..5, one acid each (after 1.7's legacy bedrock-ore loop)
+        // mineral_dust -> mineral_fragment metas 0..5, one acid each (after the scrap plastic rows)
         registerRecipe("mineral_dust_peroxide", comp("geospace:mineral_dust"), new CrystallizerRecipe(item("geospace:mineral_fragment_peroxide"), mineralTime), after("geontm:crystallizer/scrap_plastic_card_processor_peroxide"));
         registerRecipe("mineral_dust_nitric_acid", comp("geospace:mineral_dust"), new CrystallizerRecipe(item("geospace:mineral_fragment_nitric"), mineralTime), nitric, after("geontm:crystallizer/scrap_plastic_card_processor_peroxide"));
         registerRecipe("mineral_dust_sulfuric_acid", comp("geospace:mineral_dust"), new CrystallizerRecipe(item("geospace:mineral_fragment_sulfuric"), mineralTime), sulfur, after("geontm:crystallizer/scrap_plastic_card_processor_peroxide"));

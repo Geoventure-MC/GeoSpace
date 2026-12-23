@@ -4,6 +4,7 @@ import fr.geoventure.geontm.inventory.gui.GuiUtil;
 import fr.geoventure.geospace.NtmSpace;
 import fr.geoventure.geospace.inventory.machine.ContainerHydroponic;
 import fr.geoventure.geospace.tileentity.machine.TileEntityHydroponic;
+import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public class GUIHydroponic extends CompatContainerScreen<ContainerHydroponic> {
 
-    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_hydrobay.png");
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/machine/gui_hydrobay.png");
 
     public GUIHydroponic(ContainerHydroponic menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 186);

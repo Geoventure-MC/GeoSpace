@@ -5,6 +5,7 @@ import com.google.gson.JsonPrimitive;
 import fr.geoventure.geontm.inventory.RecipesCommon.AStack;
 import fr.geoventure.geontm.inventory.fluid.FluidStack;
 import fr.geoventure.geontm.inventory.fluid.Fluids;
+import fr.geoventure.geontm.inventory.material.MaterialShapes;
 import fr.geoventure.geontm.inventory.recipes.AnnihilatorRecipes;
 import fr.geoventure.geontm.inventory.recipes.ArcWelderRecipes;
 import fr.geoventure.geontm.inventory.recipes.OutgasserRecipes;
@@ -15,9 +16,11 @@ import fr.geoventure.geontm.inventory.recipes.SolderingRecipes;
 import fr.geoventure.geontm.inventory.recipes.loader.GenericRecipe;
 import fr.geoventure.geontm.inventory.recipes.loader.ItemSpec;
 import fr.geoventure.geontm.inventory.recipes.loader.RecipeText;
+import fr.geoventure.geontm.items.ModAutogenItems;
 import fr.geoventure.geontm.items.machine.ItemFluidIcon;
 import fr.geoventure.geontm.items.machine.ItemRBMKPellet;
 import com.mojang.serialization.JsonOps;
+import fr.geoventure.geospace.inventory.material.SpaceAlloyMaterials;
 import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gametest.GameTests;
 import java.util.ArrayList;
@@ -253,7 +256,11 @@ public final class RecipeChangeNuclearGameTests {
     private static void plasmaForge(GameTestHelper helper) {
         List<String> errors = new ArrayList<>();
         checkForge(errors, "plsm.weldstainless", "geospace:plate_welded_stainless", 125, 20_000L, 500_000L, null, 0,
-                "#c:plates_cast/stainless_steel x2");
+                "mat:stainless/CASTPLATE x2");
+        ItemStack cast = new ItemStack(ModAutogenItems.get(MaterialShapes.CASTPLATE, SpaceAlloyMaterials.STAINLESS), 2);
+        if (!PlasmaForgeRecipes.INSTANCE.getRecipe("plsm.weldstainless").inputItem[0].matchesRecipe(cast, true)) {
+            errors.add("plsm.weldstainless refuses cast stainless plates");
+        }
         String osm = "mat:osmiridium/WELDEDPLATE x16", cmb = "mat:combine_steel/WELDEDPLATE x16";
         checkForge(errors, "plsm.dysonlauncher", "geospace:dyson_launcher", 1_200, 10_000_000L, 50_000_000L, "geontm:stellar_flux", 8_000,
                 osm, cmb, "mat:stainless/WELDEDPLATE x16", "geontm:circuit_controller_advanced x8");

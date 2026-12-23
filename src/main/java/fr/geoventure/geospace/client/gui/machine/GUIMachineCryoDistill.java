@@ -4,6 +4,7 @@ import fr.geoventure.geontm.inventory.gui.GuiUtil;
 import fr.geoventure.geospace.NtmSpace;
 import fr.geoventure.geospace.inventory.machine.ContainerMachineCryoDistill;
 import fr.geoventure.geospace.tileentity.machine.TileEntityMachineCryoDistill;
+import fr.geoventure.geocore.Ids;
 import fr.geoventure.geocore.gui.CompatContainerScreen;
 import fr.geoventure.geocore.gui.GuiDraw;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,8 +19,8 @@ import net.minecraft.world.entity.player.Inventory;
  */
 public class GUIMachineCryoDistill extends CompatContainerScreen<ContainerMachineCryoDistill> {
 
-    private static final Identifier TEXTURE = fr.geoventure.geocore.Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_cryodistill.png");
-    private static final int[] TANK_X = {44, 80, 98, 116, 134};
+    protected static final Identifier TEXTURE = Ids.of(NtmSpace.MOD_ID, "textures/gui/processing/gui_cryodistill.png");
+    protected static final int[] TANK_X = {44, 80, 98, 116, 134};
 
     public GUIMachineCryoDistill(ContainerMachineCryoDistill menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 238);
