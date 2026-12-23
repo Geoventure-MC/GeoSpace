@@ -819,5 +819,18 @@
   "item.geospace.bomb_caller_airliner": "Airstrike Designator",
   "block.geospace.hydrobay_lamp": "Industrial Greenhouse",
   "item.geospace.atmosphere_editor": "Atmosphere Editor",
-  "itemGroup.geospace.main": "GeoSpace"
+  "itemGroup.geospace.main": "GeoSpace",
+  "container.air": "Air Pump",
+  "container.airScrubber": "Air Scrubber",
+  "container.algaeFilm": "Algae Film",
+  "container.alkylation": "Alkylation Unit",
+  "container.gasDock": "Gas Dock",
+  "container.htr": "High Temperature Reactor",
+  "container.htrfneo": "Fusion Thruster",
+  "container.milkreformer": "Milk Reformer",
+  "container.orbitalStation": "Orbital Station",
+  "container.orbitalStationComputer": "Station Computer",
+  "container.orbitalStationLauncher": "Orbital Launcher",
+  "container.transporter": "Transporter",
+  "container.xenonThruster": "Xenon Thruster"
 }

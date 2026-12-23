@@ -819,5 +819,18 @@
   "geospacefluid.hydrazine": "Hydrazine",
   "geospacefluid.magma": "Magma",
   "wavelengths.waveRange.xray": "10nm-10pm",
-  "itemGroup.geospace.main": "GeoSpace"
+  "itemGroup.geospace.main": "GeoSpace",
+  "container.air": "Pompe à air",
+  "container.airScrubber": "Épurateur d'air",
+  "container.algaeFilm": "Film d'algues",
+  "container.alkylation": "Unité d'alkylation",
+  "container.gasDock": "Quai à gaz",
+  "container.htr": "Réacteur à haute température",
+  "container.htrfneo": "Propulseur à fusion",
+  "container.milkreformer": "Reformeur de lait",
+  "container.orbitalStation": "Station orbitale",
+  "container.orbitalStationComputer": "Ordinateur de station",
+  "container.orbitalStationLauncher": "Lanceur orbital",
+  "container.transporter": "Transporteur",
+  "container.xenonThruster": "Propulseur au xénon"
 }

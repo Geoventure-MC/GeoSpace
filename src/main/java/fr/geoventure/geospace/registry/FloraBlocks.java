@@ -238,7 +238,7 @@ public final class FloraBlocks {
         for (String coke : new String[] {"powder_coke_coal", "powder_coke_lignite", "powder_coke_petroleum"}) {
             t.put("geospace:" + coke, 200 * 16);
         }
-        for (String log : new String[] {"pvc_log", "vinyl_log", "lattice_log", "bf_log", "primed_log", "eu_log", "laythe_root"}) {
+        for (String log : new String[] {"pvc_log", "vinyl_log", "lattice_log", "bf_log", "primed_log", "eu_log", "laythe_root", "pvc_planks", "vinyl_planks"}) {
             t.put("geospace:" + log, 300);
         }
         return java.util.Collections.unmodifiableMap(t);

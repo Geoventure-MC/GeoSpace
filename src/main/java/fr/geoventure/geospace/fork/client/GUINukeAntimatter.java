@@ -76,7 +76,7 @@ public class GUINukeAntimatter extends CompatContainerScreen<ContainerNukeAntima
     @Override
     protected boolean keyPressed(KeyInput event) {
         // a focused field consumes the inventory key too, as 1.7's keyTyped did
-        if (event.key() != 256 && event.key() != 258 && timer != null && timer.isFocused()) {
+        if (event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE && event.key() != com.mojang.blaze3d.platform.InputConstants.KEY_TAB && timer != null && timer.isFocused()) {
             event.keyPressed(timer);
             return true;
         }

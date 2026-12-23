@@ -906,7 +906,7 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     protected boolean mouseClicked(MouseInput event, boolean doubleClick) {
         int mouseX = (int) event.x(), mouseY = (int) event.y();
         int button = event.button();
-        if (button == 0) leftDown = true;
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) leftDown = true;
 
         if (checkClick(mouseX, mouseY, 129, 143)) {
             GuiUtil.playClickSound();
@@ -946,11 +946,11 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
         }
 
         if (landingMode) {
-            if (button == 1) {
+            if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) {
                 exitLandingMode();
                 return true;
             }
-            if (button == 0) {
+            if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
                 draggingSurface = true;
                 sX = mX = lX = mouseX;
                 sY = mY = lY = mouseY;
@@ -958,13 +958,13 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
             return true;
         }
 
-        if (button == 1) {
+        if (button == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) {
             beginUnfocusAnimation();
             draggingMap = false;
             return true;
         }
 
-        if (button != 0) return true;
+        if (button != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return true;
 
         BodyRenderInfo clickedBody = findBodyUnderCursor(mouseX, mouseY);
         if (clickedBody != null) {
@@ -1008,14 +1008,14 @@ public class GUIMachineStardar extends CompatContainerScreen<ContainerStardar> {
     protected boolean mouseReleased(MouseInput event) {
         int mouseX = (int) event.x(), mouseY = (int) event.y();
         int which = event.button();
-        if (which == 0) {
+        if (which == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
             leftDown = false;
             draggingMap = false;
             // 1.7 cleared this before handleLandingMouseInput looked at it, so its fling ((mX - lX) * 0.8) never ran
             draggingSurface = false;
         }
 
-        if (!landingMode || which == 1) return false;
+        if (!landingMode || which == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) return false;
 
         if (Math.abs(sX - mouseX) > 2 || Math.abs(sY - mouseY) > 2) return false;
         if (!isMouseInsideMap(mouseX, mouseY)) return false;

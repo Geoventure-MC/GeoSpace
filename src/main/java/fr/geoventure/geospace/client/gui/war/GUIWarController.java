@@ -106,8 +106,8 @@ public class GUIWarController extends CompatContainerScreen<ContainerMachineWarC
     @Override
     protected boolean keyPressed(KeyInput event) {
         int key = event.key();
-        if (key == 256) return false; // Escape: the screen closes (1.7 super.keyTyped)
-        if (key == 257 || key == 335) {
+        if (key == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) return false; // Escape: the screen closes (1.7 super.keyTyped)
+        if (key == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN || key == com.mojang.blaze3d.platform.InputConstants.KEY_NUMPADENTER) {
             processCommand(typed().trim());
             textField.setValue(""); // Clear after processing
             return true;
