@@ -232,6 +232,7 @@
   "block.geospace.eu_log": "Bûche anti-masse",
   "block.geospace.astroturf": "Gazon synthétique",
   "block.geospace.geysir_electric": "Geyser de décharge",
+  "entity.geospace.legacy_wreck": "Épave",
   "entity.geospace.entity_meme_ufo": "Mini OVNI",
   "item.geospace.entity_meme_ufo_spawn_egg": "Œuf d'apparition de Mini OVNI",
   "entity.geospace.entity_war_behemoth": "Béhémoth de guerre",
